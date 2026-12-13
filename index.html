@@ -23,6 +23,7 @@ a{color:#fafafa}a:hover{color:#ffffff}
 .mx-word{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(26px);animation:mx-word 1.1s cubic-bezier(.2,.7,.2,1) forwards}
 @keyframes mx-word{to{opacity:1;filter:blur(0);transform:none}}
 .mx-fade{opacity:0;transform:translateY(18px);animation:mx-word 1s cubic-bezier(.2,.7,.2,1) forwards}
+.mx-tag-glass{padding:9px 18px !important;color:#fafafa !important;border:1px solid rgba(255,255,255,.28) !important;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,.05) 55%,rgba(255,255,255,.12)) !important;-webkit-backdrop-filter:blur(14px) saturate(170%);backdrop-filter:blur(14px) saturate(170%);box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 -1px 0 rgba(255,255,255,.08),0 10px 30px -10px rgba(0,0,0,.6);text-shadow:0 1px 6px rgba(0,0,0,.35)}
 .mx-tag{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d4d4d4}
 .mx-tag-dark{border-color:rgba(0,0,0,.14);background:rgba(0,0,0,.03);color:#3f3f3f}
 .mx-pulse{width:6px;height:6px;border-radius:50%;background:#fafafa;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:mx-pulse 2s ease-out infinite}
@@ -710,7 +711,7 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
   <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(180deg, rgba(0,0,0,0), #000000 92%)"></div>
 
   <div style="position: relative; max-width: 980px; padding: 0 20px; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px; opacity: calc(1 - var(--p, 0) * 1.7); transform: translateY(calc(var(--p, 0) * -70px))">
-    <span class="mx-tag mx-fade" style="animation-delay: 0.3s"><span class="mx-pulse" aria-hidden="true"></span>Video editing studio</span>
+    <span class="mx-tag mx-tag-glass mx-fade" style="animation-delay: 0.3s"><span class="mx-pulse" aria-hidden="true"></span>Video editing studio</span>
     <h1 id="hero-h" style="margin: 0; font-size: clamp(44px, 7vw, 104px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em">
       <span class="mx-word" style="animation-delay: 0.45s">We</span> <span class="mx-word" style="animation-delay: 0.53s">turn</span> <span class="mx-word" style="animation-delay: 0.61s">raw</span> <span class="mx-word" style="animation-delay: 0.69s">footage</span><br>
       <span class="mx-word" style="animation-delay: 0.77s">into</span> <span class="mx-word" style="animation-delay: 0.85s">videos</span> <span class="mx-word mx-serif" style="animation-delay: 0.97s; font-size: 1.1em">people can’t skip.</span>
@@ -2182,7 +2183,7 @@ class Component extends DCLogic {
   }
 }
 
-DCMount({ Component: Component, props: {"heroVideo": "", "logoStrength": 0.24, "showDots": true}, template: document.getElementById('dc-template'), target: document.getElementById('app') });
+DCMount({ Component: Component, props: {"heroVideo": "", "logoStrength": 0.32, "showDots": true}, template: document.getElementById('dc-template'), target: document.getElementById('app') });
 </script>
 </body>
 </html>
