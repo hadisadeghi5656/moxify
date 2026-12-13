@@ -7,7 +7,7 @@
 <meta name="description" content="Moxify is a video editing studio: short form, podcast and launch videos edited from your raw footage, ready to upload.">
 <link rel="icon" href="assets/b/959e2935e246aa4d9b37709bbb1b0455.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Geist:wght@300;400;500;600&amp;family=Geist+Mono:wght@400;500&amp;family=Fragment+Mono&amp;display=swap">
 <style>
 body{margin:0;background:#000}
 a{color:#fafafa}a:hover{color:#ffffff}
@@ -569,6 +569,139 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 .mx-teamcol .mx-role svg{width:22px;height:22px}
 .mx-teamcol .mx-role span{font-size:11px !important;line-height:1.2}
 }
+/* ===== vareno-style skin (trial 2026-12-13): fonts, frame HUD, rulers, reticle, square cream buttons, counter intro ===== */
+.mx-root{background:#080807 !important;color:#fffbf2 !important;font-family:'Geist','Inter Tight',system-ui,sans-serif !important}
+.mx-root section[style*="background: #000000"]{background-color:#080807 !important}
+.mx-chat{font-family:'Geist','Inter Tight',system-ui,sans-serif}
+.mx-root h1,.mx-root h2,.mx-root h3,.mx-hero-title{font-family:'Instrument Serif',Georgia,serif !important;font-weight:400 !important;text-transform:uppercase;letter-spacing:-.025em !important;line-height:.92 !important}
+.mx-root h2[id$="-h"]{font-size:clamp(46px,6.2vw,100px) !important}
+#hero-h{font-size:clamp(50px,8vw,124px) !important}
+.mx-hero-title{font-size:clamp(58px,11vw + 6px,150px) !important;line-height:.88 !important}
+.mx-root h3{letter-spacing:-.01em !important;line-height:1 !important}
+.mx-root h1 .mx-serif,.mx-root h2 .mx-serif,.mx-hero-title .mx-serif{font-size:1em !important;letter-spacing:-.025em}
+.mx-root [style*="letter-spacing: 0.2em"],.mx-root [style*="letter-spacing: 0.16em"],.mx-root [style*="letter-spacing: 0.24em"],.mx-root [style*="letter-spacing: 0.22em"],.mx-root [style*="letter-spacing: 0.18em"],.mx-root [style*="letter-spacing: 0.14em"],.mx-vtext,.mx-mnow-n,.mx-qz-cap,.mx-qz-tag,.mx-dir-meta{font-family:'Geist Mono',ui-monospace,monospace !important}
+.mx-belt-item{font-family:'Instrument Serif',Georgia,serif !important;font-weight:400 !important;text-transform:uppercase;letter-spacing:-.01em !important}
+.mx-hero-brand{font-family:'Geist Mono',ui-monospace,monospace;font-weight:500;letter-spacing:.3em}
+/* labels */
+.mx-root .mx-tag,.mx-root .mx-tag-glass{padding:0 !important;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;font-family:'Geist Mono',ui-monospace,monospace;font-size:12px;font-weight:500;letter-spacing:.06em;color:#bdbab3 !important;gap:9px}
+.mx-root .mx-tag:not(:has(.mx-pulse))::before{content:'';width:5px;height:5px;border-radius:50%;background:#fffbf2;flex:none}
+.mx-root .mx-light .mx-tag{color:#55524c !important}
+.mx-root .mx-light .mx-tag:not(:has(.mx-pulse))::before{background:#0a0a0a}
+.mx-pulse{width:5px;height:5px;background:#fffbf2;animation:none;box-shadow:none}
+/* buttons: square, mono, cream */
+.mx-root .mx-btn,.mx-chat .mx-btn{height:50px !important;padding:0 20px !important;gap:12px !important;border-radius:2px;background:#ffeec8;color:#080807 !important;font-family:'Geist Mono',ui-monospace,monospace;font-size:13px !important;font-weight:500;letter-spacing:.04em;text-transform:uppercase;box-shadow:none !important;transform:none !important;transition:background-color .35s ease,color .35s ease,border-color .35s ease}
+.mx-root .mx-btn::before,.mx-root .mx-btn::after{display:none !important}
+.mx-root .mx-btn:hover{background:#fff8ea}
+.mx-root .mx-btn-sm{height:44px !important;padding:0 16px !important;font-size:12px !important}
+.mx-root .mx-arrow,.mx-root .mx-btn .mx-arrow,.mx-root .mx-btn-sm .mx-arrow{width:16px !important;height:16px !important;border-radius:0;background:none !important;color:inherit !important;box-shadow:none !important}
+.mx-root .mx-arrow svg{width:14px;height:14px}
+.mx-root .mx-btn-ink{background:#080807;color:#fffbf2 !important}
+.mx-root .mx-btn-ink:hover{background:#26241f}
+.mx-root .mx-btn-glass,.mx-root .mx-navcta{background:transparent !important;color:#fffbf2 !important;border:1px solid rgba(255,251,242,.28) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.mx-root .mx-btn-glass:hover,.mx-root .mx-navcta:hover{background:rgba(255,251,242,.06) !important;border-color:rgba(255,251,242,.6) !important}
+.mx-root .mx-glow{height:50px;padding:0 20px;border-radius:2px;background:transparent;border:1px solid rgba(255,251,242,.28);font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;transform:none !important;transition:background-color .35s ease,border-color .35s ease}
+.mx-root .mx-glow::before,.mx-root .mx-glow::after{display:none !important}
+.mx-root .mx-glow:hover{background:rgba(255,251,242,.06);border-color:rgba(255,251,242,.6)}
+.mx-root .mx-glow-text{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:#fffbf2}
+.mx-root .mx-glow-text::after{content:' →'}
+.mx-root .mx-glow{white-space:nowrap}
+.mx-hbtn{border-radius:2px !important;font-family:'Geist Mono',ui-monospace,monospace !important;font-size:13px !important;font-weight:500 !important;letter-spacing:.04em !important;text-transform:uppercase;height:50px !important;min-width:0 !important;padding:0 22px !important}
+.mx-hbtn-primary,.mx-hbtn-primary:hover,.mx-hbtn-primary:focus{background:#ffeec8 !important;color:#080807 !important;transition:background-color .35s ease}
+.mx-hbtn-primary:hover{background:#fff8ea !important}
+.mx-hbtn-ghost{background:transparent !important;box-shadow:inset 0 0 0 1px rgba(255,251,242,.3) !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;color:#fffbf2}
+.mx-hbtn-ghost::before{background:#ffeec8 !important}
+.mx-hbtn-ghost:hover{color:#080807 !important}
+.mx-qz-btn{border-radius:2px !important;font-family:'Geist Mono',ui-monospace,monospace !important;font-size:12.5px !important;letter-spacing:.04em;text-transform:uppercase}
+/* header: full width, no pill */
+.mx-root .mx-navbar{width:100% !important;max-width:none !important;margin-top:0 !important;min-height:84px !important;padding:0 34px !important;border:0 !important;border-radius:0 !important;background:linear-gradient(180deg,rgba(8,8,7,.86),rgba(8,8,7,.5) 55%,rgba(8,8,7,0)) !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.mx-root .mx-navbar::before,.mx-root .mx-navbar::after{display:none !important}
+.mx-root .mx-navbar .mx-roll{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#bdbab3 !important;gap:8px}
+.mx-root .mx-navbar .mx-roll:hover{color:#fffbf2 !important}
+.mx-navnum{color:#6f6c66}
+.mx-root .mx-navbar .mx-navlogo{font-family:'Instrument Serif',Georgia,serif;font-size:28px !important;font-weight:400 !important;letter-spacing:.02em !important;text-transform:uppercase;color:#fffbf2 !important;gap:10px !important}
+.mx-root .mx-navbar .mx-navlogo img{height:24px !important}
+.mx-root .mx-navbar .mx-navlogo .mx-roll-in{height:1.05em;line-height:1.05}
+.mx-root .mx-theme{border-radius:2px;background:transparent;border:1px solid rgba(255,251,242,.22);color:#fffbf2;transition:border-color .3s ease,background-color .3s ease}
+.mx-root .mx-theme:hover{transform:none;background:rgba(255,251,242,.06);border-color:rgba(255,251,242,.6)}
+.mx-root .mx-navcta{height:46px !important;padding:0 16px !important}
+/* video behind the big logo */
+.mx-topreel{position:absolute;inset:0;z-index:0;pointer-events:none;background:#080807}
+.mx-topreel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.mx-topreel::after{content:'';position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 45%,rgba(8,8,7,.1),rgba(8,8,7,.7) 85%),linear-gradient(180deg,rgba(8,8,7,.5),rgba(8,8,7,0) 26%)}
+/* media cards: viewfinder corners instead of glow */
+.mx-root .mx-vcard::before{display:block !important;inset:12px;padding:0;border-radius:0;z-index:3;opacity:.75;animation:none !important;-webkit-mask:none !important;mask:none !important;filter:none;background:linear-gradient(#fffbf2,#fffbf2) 0 0/14px 1px no-repeat,linear-gradient(#fffbf2,#fffbf2) 0 0/1px 14px no-repeat,linear-gradient(#fffbf2,#fffbf2) 100% 0/14px 1px no-repeat,linear-gradient(#fffbf2,#fffbf2) 100% 0/1px 14px no-repeat,linear-gradient(#fffbf2,#fffbf2) 0 100%/14px 1px no-repeat,linear-gradient(#fffbf2,#fffbf2) 0 100%/1px 14px no-repeat,linear-gradient(#fffbf2,#fffbf2) 100% 100%/14px 1px no-repeat,linear-gradient(#fffbf2,#fffbf2) 100% 100%/1px 14px no-repeat;transition:inset .5s cubic-bezier(.2,.7,.2,1),opacity .5s}
+.mx-root .mx-vcard:hover::before{inset:8px;opacity:1}
+.mx-root .mx-vcard::after{display:none !important}
+/* opening: counter */
+.mx-intro.mx-intro-v{background:#080807;display:flex;align-items:center;justify-content:center;animation:mx-introv-out .5s ease 1.2s forwards}
+@keyframes mx-introv-out{to{opacity:0;visibility:hidden;pointer-events:none}}
+.mx-intro-box{display:flex;flex-direction:column;align-items:center;gap:10px;color:#fffbf2}
+.mx-intro-brand{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.4em;padding-left:.4em;color:#bdbab3}
+.mx-intro-num{font-family:'Geist Mono',ui-monospace,monospace;font-size:clamp(40px,4vw,56px);font-weight:400;line-height:1;letter-spacing:.04em;color:#d8d4cb;font-variant-numeric:tabular-nums}
+.mx-intro-cap{font-family:'Fragment Mono',ui-monospace,monospace;font-size:9px;letter-spacing:.18em;text-transform:uppercase;color:#6f6c66}
+/* frame overlay: corners, rulers, HUD */
+.mx-vf{position:fixed;inset:0;z-index:105;pointer-events:none;color:#fffbf2;mix-blend-mode:difference;font-family:'Fragment Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.06em;text-transform:uppercase;opacity:0;animation:mx-vf-in .8s ease 1.5s forwards}
+@keyframes mx-vf-in{to{opacity:1}}
+.mx-vf-c{position:absolute;width:14px;height:14px;border:0 solid rgba(255,251,242,.6)}
+.mx-vf-tl{left:10px;top:10px;border-left-width:1px;border-top-width:1px}
+.mx-vf-tr{right:10px;top:10px;border-right-width:1px;border-top-width:1px}
+.mx-vf-bl{left:10px;bottom:10px;border-left-width:1px;border-bottom-width:1px}
+.mx-vf-br{right:10px;bottom:10px;border-right-width:1px;border-bottom-width:1px}
+.mx-vf-rul{position:absolute;top:120px;bottom:70px;width:40px;overflow:hidden;color:rgba(255,251,242,.32);-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.mx-vf-l{left:12px}
+.mx-vf-r{right:12px;text-align:right}
+.mx-vf-rul>div{will-change:transform}
+.mx-vf-rul i{display:flex;align-items:center;gap:5px;height:46px;font-style:normal;font-size:8.5px;letter-spacing:.04em}
+.mx-vf-r i{flex-direction:row-reverse}
+.mx-vf-rul b{display:block;width:6px;height:1px;background:currentColor;flex:none}
+.mx-vf-rul em{font-style:normal}
+.mx-vf-hud{position:absolute;left:34px;right:34px;bottom:16px;display:flex;align-items:center;justify-content:space-between;color:rgba(255,251,242,.72)}
+.mx-vf-hud b{font-weight:400}
+.mx-vf-rec,.mx-vf-af{display:inline-flex;align-items:center;gap:7px}
+.mx-vf-rec i{width:5px;height:5px;border-radius:50%;background:#ff3b30;animation:mx-rec 1.6s steps(1) infinite}
+@keyframes mx-rec{50%{opacity:.15}}
+.mx-vf-af{margin-right:90px}
+.mx-vf-af i{width:5px;height:5px;background:#ffeec8}
+.mx-vf-af.is-busy i{animation:mx-rec .5s steps(1) infinite}
+.is-open .mx-vf-mid,.is-home .mx-vf-mid{}
+/* focus reticle */
+.mx-af{position:fixed;inset:0;z-index:150;pointer-events:none;opacity:0;transition:opacity .3s;mix-blend-mode:difference;color:#fffbf2}
+.mx-af.is-on{opacity:1}
+.mx-af-box{position:absolute;left:0;top:0;width:44px;height:44px;background:linear-gradient(currentColor,currentColor) 0 0/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 0 0/1px 9px no-repeat,linear-gradient(currentColor,currentColor) 100% 0/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 100% 0/1px 9px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 0 100%/1px 9px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/9px 1px no-repeat,linear-gradient(currentColor,currentColor) 100% 100%/1px 9px no-repeat}
+.mx-af-dot{position:absolute;left:-2px;top:-2px;width:4px;height:4px;border-radius:50%;background:currentColor}
+.mx-af-lab{position:absolute;left:0;top:0;font-family:'Fragment Mono',ui-monospace,monospace;font-size:9px;letter-spacing:.08em;white-space:nowrap;transform:translate3d(-200px,-200px,0)}
+.mx-af.is-lock .mx-af-lab{color:#ffeec8}
+@media (max-width:760px){
+.mx-root .mx-navbar{min-height:64px !important;padding:0 14px !important}
+.mx-root .mx-navbar .mx-navlogo{font-size:22px !important}
+.mx-root .mx-navbar .mx-navlogo img{height:20px !important}
+.mx-root .mx-navr .mx-theme{width:38px;height:38px}
+.mx-root .mx-navbar .mx-navcta{height:38px !important;padding:0 11px !important;font-size:11px !important;gap:8px !important}
+.mx-root .mx-teammid h2[id$="-h"]{font-size:30px !important}
+.mx-root .mx-btn{height:46px !important;padding:0 16px !important;font-size:12px !important}
+.mx-hbtn{height:46px !important;padding:0 18px !important;font-size:12px !important}
+.mx-root .mx-tag{font-size:10.5px}
+.mx-root h2[id$="-h"]{font-size:44px !important}
+#hero-h{font-size:46px !important}
+.mx-vf{mix-blend-mode:normal}
+.mx-vf-rul{width:22px;top:90px;bottom:60px}
+.mx-vf-l{left:3px}.mx-vf-r{right:3px}
+.mx-vf-rul em{display:none}
+.mx-vf-mid{display:none}
+.mx-vf-hud{left:16px;right:16px;bottom:12px;font-size:8.5px}
+.mx-vf-af{margin-right:84px}
+.mx-vf-c{width:10px;height:10px}
+.mx-vf-tl,.mx-vf-tr{top:6px}.mx-vf-bl,.mx-vf-br{bottom:6px}.mx-vf-tl,.mx-vf-bl{left:6px}.mx-vf-tr,.mx-vf-br{right:6px}
+}
+@media (prefers-reduced-motion: reduce){.mx-vf{animation:none;opacity:1}.mx-vf-rec i{animation:none}}
+.mx-root .mx-stat-num{font-family:'Instrument Serif',Georgia,serif;font-weight:400 !important;letter-spacing:-.03em !important;font-size:clamp(64px,7.4vw,112px) !important;line-height:.9 !important}
+.mx-root .mx-offset{height:50px !important;padding:0 20px !important;border-radius:2px;border-color:rgba(0,0,0,.6);font-family:'Geist Mono',ui-monospace,monospace;font-size:13px !important;font-weight:500;letter-spacing:.04em;text-transform:uppercase;transform:none !important;transition:background-color .35s ease}
+.mx-root .mx-offset::after{display:none}
+.mx-root .mx-offset:hover{background:rgba(0,0,0,.06)}
+.mx-root .mx-offset-light{border-color:rgba(255,251,242,.28)}
+.mx-root .mx-offset-light:hover{background:rgba(255,251,242,.06);border-color:rgba(255,251,242,.6)}
+.mx-root .mx-faq-q{font-family:'Instrument Serif',Georgia,serif;font-size:28px !important;font-weight:400 !important;letter-spacing:-.01em}
+@media (max-width:760px){.mx-root .mx-faq-q{font-size:21px !important}.mx-root .mx-stat-num{font-size:48px !important}}
 </style>
 </head>
 <body>
@@ -609,10 +742,8 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 </svg>
 
 <sc-if value="{{showIntro}}" hint-placeholder-val="{{ false }}">
-<div class="mx-intro" aria-hidden="true">
-  <div class="mx-intro-cells"><span style="animation-delay: 972ms"></span><span style="animation-delay: 1010ms"></span><span style="animation-delay: 1048ms"></span><span style="animation-delay: 934ms"></span><span style="animation-delay: 820ms"></span><span style="animation-delay: 1086ms"></span><span style="animation-delay: 896ms"></span><span style="animation-delay: 858ms"></span><span style="animation-delay: 1124ms"></span></div>
-  <span class="mx-intro-gl" style="left: 33.333%; top: 0; bottom: 0; width: 1px"></span><span class="mx-intro-gl" style="left: 66.666%; top: 0; bottom: 0; width: 1px"></span><span class="mx-intro-gl" style="top: 33.333%; left: 0; right: 0; height: 1px"></span><span class="mx-intro-gl" style="top: 66.666%; left: 0; right: 0; height: 1px"></span>
-  <span class="mx-intro-logo"><span class="mx-logo" style="display: block; width: 100%; height: 100%; background: #ffffff"></span></span>
+<div class="mx-intro mx-intro-v" aria-hidden="true">
+  <div class="mx-intro-box"><span class="mx-intro-brand">MOXIFY</span><span class="mx-intro-num">000</span><span class="mx-intro-cap">Syncing timeline</span></div>
 </div>
 </sc-if>
 <div class="mx-home">
@@ -699,10 +830,10 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
       <span class="mx-roll-in"><span>MOXIFY</span><span aria-hidden="true">MOXIFY</span></span>
     </a>
     <div class="mx-hide-sm" style="display: flex; align-items: center; gap: 30px; font-size: 15px">
-      <a href="#work" class="mx-roll"><span class="mx-roll-in"><span>Work</span><span aria-hidden="true">Work</span></span></a>
-      <a href="#method" class="mx-roll"><span class="mx-roll-in"><span>Method</span><span aria-hidden="true">Method</span></span></a>
-      <a href="#reviews" class="mx-roll"><span class="mx-roll-in"><span>Reviews</span><span aria-hidden="true">Reviews</span></span></a>
-      <a href="#services" class="mx-roll"><span class="mx-roll-in"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a>
+      <a href="#work" class="mx-roll"><span class="mx-navnum">01</span><span class="mx-roll-in"><span>Work</span><span aria-hidden="true">Work</span></span></a>
+      <a href="#method" class="mx-roll"><span class="mx-navnum">02</span><span class="mx-roll-in"><span>Method</span><span aria-hidden="true">Method</span></span></a>
+      <a href="#reviews" class="mx-roll"><span class="mx-navnum">03</span><span class="mx-roll-in"><span>Reviews</span><span aria-hidden="true">Reviews</span></span></a>
+      <a href="#services" class="mx-roll"><span class="mx-navnum">04</span><span class="mx-roll-in"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a>
     </div>
     <div class="mx-navr" style="display: flex; align-items: center; gap: 10px">
     <button type="button" class="mx-theme mx-back" onClick="{{goHome}}" aria-label="Back to the start page" title="Back to the start page">
@@ -722,6 +853,11 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 </header>
 
 <section id="top" data-mx-scroll="hero" aria-labelledby="hero-h" style="position: relative; height: {{heroH}}px; overflow: hidden; display: flex; align-items: center; justify-content: center">
+  <div class="mx-topreel" aria-hidden="true">
+    <sc-if value="{{hasReel}}" hint-placeholder-val="{{ false }}">
+      <video dcx-src="{{heroVideo}}" muted="{{ true }}" autoplay="{{ true }}" loop="{{ true }}" playsinline="{{ true }}" preload="metadata"></video>
+    </sc-if>
+  </div>
   <sc-if value="{{showDots}}" hint-placeholder-val="{{ true }}">
     <div class="mx-dots" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0"></div>
   </sc-if>
@@ -1188,10 +1324,14 @@ class Component extends DCLogic {
     document.addEventListener('mouseout', this._onLeave);
     this.chatInit();
     this.quizMount();
+    this.vfInit();
   }
 
   componentDidUpdate() {
     this.observe();
+    this.introCount();
+    const tv = this.root ? this.root.querySelector('.mx-topreel video') : null;
+    if (tv && !tv._mxReady) { tv._mxReady = true; tv.muted = true; if (tv.play) tv.play().catch(() => {}); }
     this.quizMount();
     const v = this.root ? this.root.querySelector('.mx-reel video') : null;
     if (v && !v._mxReady) { v._mxReady = true; v.muted = true; if (v.play) v.play().catch(() => {}); }
@@ -1209,8 +1349,123 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
     clearTimeout(this._chatT); clearTimeout(this._chatTease); clearTimeout(this._qzT); cancelAnimationFrame(this._qzRaf);
     if (this._chatEl) { this._chatEl.remove(); this._chatEl = null; }
+    if (this._vfOff) { this._vfOff(); this._vfOff = null; }
     if (this._chatScrim) { this._chatScrim.remove(); this._chatScrim = null; }
     if (this._chatVV && window.visualViewport) { window.visualViewport.removeEventListener('resize', this._chatVV); window.visualViewport.removeEventListener('scroll', this._chatVV); }
+  }
+
+  introCount() {
+    const el = this.root ? this.root.querySelector('.mx-intro-num') : null;
+    if (!el || el._mxCount) return;
+    el._mxCount = true;
+    const t0 = performance.now(), dur = 1100;
+    const tick = (t) => {
+      if (!this._alive) return;
+      const k = Math.min(1, (t - t0) / dur);
+      const e = k < 1 ? 1 - Math.pow(1 - k, 2.2) : 1;
+      const n = Math.round(e * 100);
+      el.textContent = (n < 10 ? '00' : n < 100 ? '0' : '') + n;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  vfInit() {
+    if (this._vfOff) return;
+    const doc = document;
+    const phone = () => window.innerWidth <= 760;
+    const vf = doc.createElement('div');
+    vf.className = 'mx-vf';
+    vf.setAttribute('aria-hidden', 'true');
+    const S = 46, N = 30;
+    let ticks = '';
+    for (let i = 0; i < N; i++) ticks += '<i><b></b><em></em></i>';
+    vf.innerHTML =
+      '<span class="mx-vf-c mx-vf-tl"></span><span class="mx-vf-c mx-vf-tr"></span><span class="mx-vf-c mx-vf-bl"></span><span class="mx-vf-c mx-vf-br"></span>' +
+      '<div class="mx-vf-rul mx-vf-l"><div>' + ticks + '</div></div><div class="mx-vf-rul mx-vf-r"><div>' + ticks + '</div></div>' +
+      '<div class="mx-vf-hud"><span class="mx-vf-rec"><i></i>REC <b>00:00:00:00</b></span><span class="mx-vf-mid">4K UHD · 24 FPS · 1/50 · REC.709</span><span class="mx-vf-af"><i></i><b>AF LOCK</b></span></div>';
+    doc.body.appendChild(vf);
+    const rulers = vf.querySelectorAll('.mx-vf-rul>div');
+    const labels = [];
+    rulers.forEach((r) => labels.push(r.querySelectorAll('em')));
+    const tc = vf.querySelector('.mx-vf-rec b'), af = vf.querySelector('.mx-vf-af b'), afBox = vf.querySelector('.mx-vf-af');
+    let base = null, raf = 0, focusT = 0;
+    const draw = () => {
+      raf = 0;
+      const y = (window.scrollY || 0) * 0.4;
+      const b = Math.floor(y / S), off = y - b * S;
+      if (b !== base) {
+        base = b;
+        labels.forEach((list) => { for (let i = 0; i < list.length; i++) list[i].textContent = String((b + i - 3) * 10); });
+      }
+      const tr = 'translate3d(0,' + (-off).toFixed(1) + 'px,0)';
+      rulers.forEach((r) => { r.style.transform = tr; });
+    };
+    const onScroll = () => {
+      if (!raf) raf = requestAnimationFrame(draw);
+      if (!focusT) { af.textContent = 'FOCUSING'; afBox.classList.add('is-busy'); }
+      clearTimeout(focusT);
+      focusT = setTimeout(() => { focusT = 0; af.textContent = 'AF LOCK'; afBox.classList.remove('is-busy'); }, 420);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    draw();
+    const t0 = Date.now();
+    const p2 = (n) => (n < 10 ? '0' : '') + n;
+    const clock = setInterval(() => {
+      if (doc.hidden) return;
+      const ms = Date.now() - t0, sec = Math.floor(ms / 1000);
+      tc.textContent = p2(Math.floor(sec / 3600)) + ':' + p2(Math.floor(sec / 60) % 60) + ':' + p2(sec % 60) + ':' + p2(Math.floor((ms % 1000) / 1000 * 24));
+    }, phone() ? 125 : 42);
+
+    /* focus reticle cursor, mouse only */
+    const fine = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+    let cur = null, onMove = null, onOut = null, craf = 0;
+    if (fine && !this._reduce) {
+      cur = doc.createElement('div');
+      cur.className = 'mx-af';
+      cur.setAttribute('aria-hidden', 'true');
+      cur.innerHTML = '<span class="mx-af-box"></span><span class="mx-af-dot"></span><span class="mx-af-lab">AF-S</span>';
+      doc.body.appendChild(cur);
+      const box = cur.querySelector('.mx-af-box'), dot = cur.querySelector('.mx-af-dot'), lab = cur.querySelector('.mx-af-lab');
+      const st = { x: -200, y: -200, tx: -200, ty: -200, w: 44, h: 44, tw: 44, th: 44, mx: -200, my: -200, lock: false, on: false };
+      const step = () => {
+        craf = 0;
+        const k = 0.22;
+        st.x += (st.tx - st.x) * k; st.y += (st.ty - st.y) * k;
+        st.w += (st.tw - st.w) * k; st.h += (st.th - st.h) * k;
+        box.style.transform = 'translate3d(' + (st.x - st.w / 2).toFixed(1) + 'px,' + (st.y - st.h / 2).toFixed(1) + 'px,0)';
+        box.style.width = st.w.toFixed(1) + 'px'; box.style.height = st.h.toFixed(1) + 'px';
+        lab.style.transform = 'translate3d(' + (st.x + st.w / 2 - 2).toFixed(1) + 'px,' + (st.y - st.h / 2 - 16).toFixed(1) + 'px,0)';
+        dot.style.transform = 'translate3d(' + st.mx.toFixed(1) + 'px,' + st.my.toFixed(1) + 'px,0)';
+        if (Math.abs(st.tx - st.x) + Math.abs(st.ty - st.y) + Math.abs(st.tw - st.w) + Math.abs(st.th - st.h) > 0.3) craf = requestAnimationFrame(step);
+      };
+      const kick = () => { if (!craf) craf = requestAnimationFrame(step); };
+      onMove = (e) => {
+        if (e.pointerType && e.pointerType !== 'mouse') return;
+        if (!st.on) { st.on = true; cur.classList.add('is-on'); if (st.x < -100) { st.x = e.clientX; st.y = e.clientY; } }
+        st.mx = e.clientX; st.my = e.clientY;
+        const t = e.target && e.target.closest ? e.target.closest('a, button, [role="button"], .mx-qz-opt') : null;
+        if (t && !t.closest('.mx-chat-panel')) {
+          const r = t.getBoundingClientRect();
+          st.tx = r.left + r.width / 2; st.ty = r.top + r.height / 2; st.tw = r.width + 14; st.th = r.height + 14;
+          if (!st.lock) { st.lock = true; cur.classList.add('is-lock'); lab.textContent = 'AF LOCK'; }
+        } else {
+          st.tx = e.clientX; st.ty = e.clientY; st.tw = 44; st.th = 44;
+          if (st.lock) { st.lock = false; cur.classList.remove('is-lock'); lab.textContent = 'AF-S'; }
+        }
+        kick();
+      };
+      onOut = (e) => { if (!e.relatedTarget) { st.on = false; cur.classList.remove('is-on'); } };
+      window.addEventListener('pointermove', onMove, { passive: true });
+      doc.addEventListener('mouseout', onOut);
+    }
+    this._vfOff = () => {
+      window.removeEventListener('scroll', onScroll);
+      clearInterval(clock); clearTimeout(focusT); cancelAnimationFrame(raf); cancelAnimationFrame(craf);
+      if (onMove) window.removeEventListener('pointermove', onMove);
+      if (onOut) doc.removeEventListener('mouseout', onOut);
+      vf.remove(); if (cur) cur.remove();
+    };
   }
 
   observe() {
@@ -1304,7 +1559,7 @@ class Component extends DCLogic {
   cursorStep(root) {
     const c = this._cur;
     const home = ((this.state && this.state.site) || 'home') === 'home';
-    const on = !!(c && c.on && home && !this._reduce);
+    const on = false && !!(c && c.on && home && !this._reduce);
     if (on !== !!this._curOn) { root.classList.toggle('mx-cur-on', on); this._curOn = on; }
     if (!on) return;
     c.dx += (c.x - c.dx) * 0.5; c.dy += (c.y - c.dy) * 0.5;
