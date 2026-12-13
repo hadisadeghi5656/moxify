@@ -495,6 +495,26 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 #method .mx-steps li>span:nth-child(2){font-size:8.5px !important;margin-top:3px !important}
 #method .mx-steps p{display:block !important;font-size:9px !important;line-height:1.4 !important}
 }
+/* method on phones: its own layout (big hex, current step card, 4-step progress) */
+.mx-mnow{display:none}
+@media (max-width:600px){
+#method .mx-mside{display:none !important}
+#method>div{padding:78px 20px 18px !important}
+#method>div>div>div:first-child>div:last-child{display:none !important}
+#method>div>div[style*="max-width: 1240px"]{gap:18px !important}
+#method .mx-mhex{margin:0 auto}
+#method .mx-mhex>div{gap:6px !important}
+#method .mx-mhex>div>span:first-child{font-size:9.5px !important;letter-spacing:.2em !important}
+#method .mx-mfly{font-size:34px !important}
+#method .mx-mnow{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;min-height:118px;box-sizing:border-box;padding:16px 18px;border:1px solid #1f1f1f;border-radius:18px;background:#0a0a0a}
+#method .mx-mnow-n{font-size:10px;letter-spacing:.2em;color:#8a8a8a}
+#method .mx-mnow-t{font-size:19px;font-weight:500}
+#method .mx-mnow-p{font-size:13.5px;line-height:1.5;color:#a3a3a3;max-width:330px}
+#method .mx-steps{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:6px !important}
+#method .mx-steps li{gap:0 !important}
+#method .mx-steps h3,#method .mx-steps p{display:none !important}
+#method .mx-steps li>span:nth-child(2){font-size:9.5px !important;margin-top:7px !important;text-align:center}
+}
 /* perf: card glows only spin while hovered (they are invisible otherwise) */
 .mx-vcard::before,.mx-vcard::after{animation-play-state:paused}
 .mx-vcard:hover::before,.mx-vcard:hover::after{animation-play-state:running}
@@ -894,8 +914,8 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
             </g>
           </svg>
           <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
-            <span style="font-size: 11px; letter-spacing: 0.2em; color: #8a8a8a">STAGE 0{{flyNum}} / 04</span>
-            <span class="mx-serif mx-mfly" style="font-size: clamp(30px, 3.4vw, 48px); line-height: 1">{{flyTitle}}</span>
+            <span style="font-size: 11px; letter-spacing: 0.2em; color: #fafafa">STAGE 0{{flyNum}} / 04</span>
+            <span class="mx-serif mx-mfly" style="font-size: clamp(30px, 3.4vw, 48px); line-height: 1; color: #fafafa">{{flyTitle}}</span>
           </div>
         </div>
         <div class="mx-mside" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center">
@@ -912,6 +932,7 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
           </div>
         </div>
       </div>
+      <div class="mx-mnow" aria-hidden="true"><span class="mx-mnow-n">STEP {{flyStep.num}} / 04</span><span class="mx-mnow-t">{{flyStep.title}}</span><span class="mx-mnow-p">{{flyStep.text}}</span></div>
       <ol class="mx-steps" style="list-style: none; margin: 0; padding: 0">
         <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
           <li style="display: flex; flex-direction: column; gap: 8px; opacity: {{s.o}}; transition: opacity 0.5s">
@@ -1495,10 +1516,10 @@ class Component extends DCLogic {
       ctaLogoH: ctaLogoH,
       ctaLogoW: Math.round(ctaLogoH * 317 / 435),
       stageH: stageH,
-      mStageH: vw < 600 ? Math.min(stageH, 620) : stageH,
-      mStageTop: vw < 600 ? Math.max(0, Math.round((stageH - Math.min(stageH, 620)) / 2) + 20) : 0,
-      methodH: vw < 600 ? Math.round(Math.min(stageH, 620) * 1.9) : Math.round(stageH * 3.2),
-      hexSize: vw < 600 ? Math.max(110, Math.min(150, vw - 254)) : Math.min(400, Math.round(stageH * 0.4)),
+      mStageH: stageH,
+      mStageTop: 0,
+      methodH: vw < 600 ? Math.round(stageH * 2.6) : Math.round(stageH * 3.2),
+      hexSize: vw < 600 ? Math.max(170, Math.min(230, vw - 150, Math.round(stageH * 0.34))) : Math.min(400, Math.round(stageH * 0.4)),
       tabs: tabs,
       tabX: tab * 100,
       cards: cards,
@@ -1508,6 +1529,7 @@ class Component extends DCLogic {
       flyTitle: stageLabels[fly],
       outputs: outputs,
       steps: steps,
+      flyStep: steps[fly],
       process: process,
       faqs: faqs,
       stats: [
