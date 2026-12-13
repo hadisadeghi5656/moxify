@@ -2144,6 +2144,8 @@ class Component extends DCLogic {
         if (!this._alive || el.classList.contains('is-open')) return;
         tease.classList.add('is-on'); el.classList.add('has-unread');
         fab.classList.remove('is-hello'); void fab.offsetWidth; fab.classList.add('is-hello');
+        clearTimeout(this._chatTeaseOff);
+        this._chatTeaseOff = setTimeout(() => { if (this._alive) tease.classList.remove('is-on'); }, 5000);
       }, delay || 1400);
     };
     if (this.state && this.state.site === 'open') this._chatHello(2500);
