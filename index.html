@@ -525,12 +525,10 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 #reviews .mx-rv{opacity:1;transform:none;filter:none;transition:none}
 .is-opening .mx-site{animation:none}
 }
-.mx-chat-scrim{display:none}
-@media (max-width:760px){
 .mx-chat-scrim{display:block;position:fixed;top:0;left:0;right:0;bottom:0;z-index:109;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;pointer-events:none;touch-action:none;transition:opacity .3s,visibility 0s .3s}
 .mx-chat-scrim.is-on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,visibility 0s}
 .mx-chat-panel{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px -10px rgba(0,0,0,.9) !important}
-}
+@media (min-width:761px){.mx-chat-panel{width:min(440px,calc(100vw - 24px));height:min(680px,calc(100vh - 150px))}}
 @media (max-width:600px){
 .mx-teamwrap{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:10px !important;align-items:center !important}
 .mx-teamcol{gap:16px !important;max-width:none !important;min-width:0}
