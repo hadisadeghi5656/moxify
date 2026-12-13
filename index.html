@@ -512,6 +512,19 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 @keyframes mx-word{to{opacity:1;transform:none}}
 @keyframes mx-hw{to{opacity:1;transform:none}}
 }
+/* phones: no motion in the hero and reviews, static scroll hint under the buttons, simpler Explore swap */
+@media (max-width:760px){
+#top{--p:0 !important}
+#top .mx-wipe{animation:none}
+#top .mx-word,#top .mx-fade{animation:none;opacity:1;transform:none;filter:none}
+#top .mx-pulse{animation:none}
+#top .mx-scrollhint{bottom:auto;top:calc(50% + 190px);gap:8px !important}
+#top .mx-scrollhint span:last-child{height:28px !important}
+#reviews{--p:1 !important;--q:.5 !important}
+#reviews .mx-twinkle,#reviews .mx-float,#reviews .mx-spin{animation:none}
+#reviews .mx-rv{opacity:1;transform:none;filter:none;transition:none}
+.is-opening .mx-site{animation:none}
+}
 @media (max-width:600px){
 .mx-teamwrap{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:10px !important;align-items:center !important}
 .mx-teamcol{gap:16px !important;max-width:none !important;min-width:0}
@@ -705,7 +718,7 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
     </div>
   </div>
 
-  <div aria-hidden="true" class="mx-fade" style="position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.24em; color: #8a8a8a; animation-delay: 1.6s">
+  <div aria-hidden="true" class="mx-fade mx-scrollhint" style="position: absolute; bottom: 28px; left: 0; right: 0; margin: 0 auto; width: max-content; display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.24em; color: #8a8a8a; animation-delay: 1.6s">
     <span>SCROLL</span>
     <span style="width: 1px; height: 44px; background: linear-gradient(180deg, #fafafa, rgba(255,255,255,0))"></span>
   </div>
@@ -1237,11 +1250,11 @@ class Component extends DCLogic {
   wipe(swap, done) {
     const cv = document.createElement('canvas');
     cv.className = 'mx-xwipe'; cv.setAttribute('aria-hidden', 'true');
-    cv.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2147483000;display:block;pointer-events:none';
+    cv.style.cssText = 'position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100%;z-index:2147483000;display:block;pointer-events:none';
     const ctx = cv.getContext && cv.getContext('2d');
     if (!ctx) { swap(); done(); return; }
     document.body.appendChild(cv);
-    const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    const W = cv.clientWidth || window.innerWidth, H = cv.clientHeight || window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const ORDER = [[1, 1], [2, 1], [2, 0], [1, 0], [0, 0], [0, 1], [0, 2], [1, 2], [2, 2]];
     const STEP = 34, HOLD = 30, FADE = 220;
