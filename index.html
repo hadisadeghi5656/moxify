@@ -7,7 +7,7 @@
 <meta name="description" content="Moxify is a video editing studio: short form, podcast and launch videos edited from your raw footage, ready to upload.">
 <link rel="icon" href="assets/b/959e2935e246aa4d9b37709bbb1b0455.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
 <style>
 body{margin:0;background:#000}
 a{color:#fafafa}a:hover{color:#ffffff}
@@ -574,6 +574,41 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 .mx-teamcol .mx-role svg{width:22px;height:22px}
 .mx-teamcol .mx-role span{font-size:11px !important;line-height:1.2}
 }
+/* header in the vareno style: full width, no pill, numbered mono nav, square outlined buttons */
+.mx-root .mx-navbar{width:100% !important;max-width:none !important;margin-top:0 !important;min-height:84px !important;padding:0 34px !important;border:0 !important;border-radius:0 !important;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.45) 60%,rgba(0,0,0,0)) !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
+.mx-root .mx-navbar::before,.mx-root .mx-navbar::after{display:none !important}
+.mx-root .mx-navbar .mx-roll{font-family:'Geist Mono',ui-monospace,monospace;font-size:13px;font-weight:500;letter-spacing:.04em;text-transform:uppercase;color:#bdbab3 !important;gap:8px}
+.mx-root .mx-navbar .mx-roll:hover{color:#fffbf2 !important}
+.mx-navnum{color:#6f6c66}
+.mx-root .mx-navbar .mx-navlogo{font-family:'Instrument Serif',Georgia,serif;font-size:28px !important;font-weight:400 !important;letter-spacing:.02em !important;color:#fffbf2 !important;gap:10px !important}
+.mx-root .mx-navbar .mx-navlogo img{height:24px !important}
+.mx-root .mx-navbar .mx-navlogo .mx-roll-in{height:1.05em;line-height:1.05}
+.mx-root .mx-navbar .mx-theme{border-radius:2px;background:transparent;border:1px solid rgba(255,251,242,.22);color:#fffbf2;transition:border-color .3s ease,background-color .3s ease}
+.mx-root .mx-navbar .mx-theme:hover{transform:none;background:rgba(255,251,242,.06);border-color:rgba(255,251,242,.6)}
+.mx-root .mx-navbar .mx-navcta{height:46px !important;padding:0 16px !important;gap:12px !important;border-radius:2px;background:transparent !important;color:#fffbf2 !important;border:1px solid rgba(255,251,242,.28);font-family:'Geist Mono',ui-monospace,monospace;font-size:13px !important;font-weight:500;letter-spacing:.04em;text-transform:uppercase;box-shadow:none !important;transform:none !important;transition:background-color .35s ease,border-color .35s ease}
+.mx-root .mx-navbar .mx-navcta::before{display:none}
+.mx-root .mx-navbar .mx-navcta:hover{background:rgba(255,251,242,.06) !important;border-color:rgba(255,251,242,.6)}
+.mx-root .mx-navbar .mx-navcta .mx-arrow{width:16px !important;height:16px !important;border-radius:0;background:none;color:inherit}
+.mx-root .mx-navbar .mx-navcta .mx-arrow svg{width:14px;height:14px}
+@media (max-width:760px){
+.mx-root .mx-navbar{min-height:64px !important;padding:0 14px !important}
+.mx-root .mx-navbar .mx-navlogo{font-size:22px !important}
+.mx-root .mx-navbar .mx-navlogo img{height:20px !important}
+.mx-root .mx-navbar .mx-theme{width:38px;height:38px}
+.mx-root .mx-navbar .mx-navcta{height:38px !important;padding:0 11px !important;font-size:11px !important;gap:8px !important}
+}
+/* scroll-linked degree rulers on both edges, very faint */
+.mx-rul-wrap{position:fixed;inset:0;z-index:45;pointer-events:none}
+.mx-rul{position:absolute;top:120px;bottom:70px;width:40px;overflow:hidden;color:#fff;opacity:.13;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.mx-rul-l{left:12px}
+.mx-rul-r{right:12px}
+.mx-rul>div{will-change:transform}
+.mx-rul i{display:flex;align-items:center;gap:5px;height:46px;font-style:normal;font-family:'Geist Mono',ui-monospace,monospace;font-size:8.5px;letter-spacing:.04em}
+.mx-rul-r i{flex-direction:row-reverse}
+.mx-rul b{display:block;width:6px;height:1px;background:currentColor;flex:none}
+.mx-rul em{font-style:normal}
+.is-home .mx-rul-wrap,.mx-intro~.mx-rul-wrap{}
+@media (max-width:760px){.mx-rul{width:20px;top:90px;bottom:60px}.mx-rul-l{left:3px}.mx-rul-r{right:3px}.mx-rul em{display:none}}
 </style>
 </head>
 <body>
@@ -704,10 +739,10 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
       <span class="mx-roll-in"><span>MOXIFY</span><span aria-hidden="true">MOXIFY</span></span>
     </a>
     <div class="mx-hide-sm" style="display: flex; align-items: center; gap: 30px; font-size: 15px">
-      <a href="#work" class="mx-roll"><span class="mx-roll-in"><span>Work</span><span aria-hidden="true">Work</span></span></a>
-      <a href="#method" class="mx-roll"><span class="mx-roll-in"><span>Method</span><span aria-hidden="true">Method</span></span></a>
-      <a href="#reviews" class="mx-roll"><span class="mx-roll-in"><span>Reviews</span><span aria-hidden="true">Reviews</span></span></a>
-      <a href="#services" class="mx-roll"><span class="mx-roll-in"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a>
+      <a href="#work" class="mx-roll"><span class="mx-navnum">01</span><span class="mx-roll-in"><span>Work</span><span aria-hidden="true">Work</span></span></a>
+      <a href="#method" class="mx-roll"><span class="mx-navnum">02</span><span class="mx-roll-in"><span>Method</span><span aria-hidden="true">Method</span></span></a>
+      <a href="#reviews" class="mx-roll"><span class="mx-navnum">03</span><span class="mx-roll-in"><span>Reviews</span><span aria-hidden="true">Reviews</span></span></a>
+      <a href="#services" class="mx-roll"><span class="mx-navnum">04</span><span class="mx-roll-in"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a>
     </div>
     <div class="mx-navr" style="display: flex; align-items: center; gap: 10px">
     <button type="button" class="mx-theme mx-back" onClick="{{goHome}}" aria-label="Back to the start page" title="Back to the start page">
@@ -1195,6 +1230,7 @@ class Component extends DCLogic {
     document.addEventListener('mouseout', this._onLeave);
     this.chatInit();
     this.quizMount();
+    this.rulerInit();
   }
 
   componentDidUpdate() {
@@ -1218,8 +1254,40 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
     clearTimeout(this._chatT); clearTimeout(this._chatTease); clearTimeout(this._qzT); cancelAnimationFrame(this._qzRaf);
     if (this._chatEl) { this._chatEl.remove(); this._chatEl = null; }
+    if (this._rulOff) { this._rulOff(); this._rulOff = null; }
     if (this._chatScrim) { this._chatScrim.remove(); this._chatScrim = null; }
     if (this._chatVV && window.visualViewport) { window.visualViewport.removeEventListener('resize', this._chatVV); window.visualViewport.removeEventListener('scroll', this._chatVV); }
+  }
+
+  rulerInit() {
+    if (this._rulOff) return;
+    const S = 46, N = 30;
+    let ticks = '';
+    for (let i = 0; i < N; i++) ticks += '<i><b></b><em></em></i>';
+    const wrap = document.createElement('div');
+    wrap.className = 'mx-rul-wrap';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = '<div class="mx-rul mx-rul-l"><div>' + ticks + '</div></div><div class="mx-rul mx-rul-r"><div>' + ticks + '</div></div>';
+    document.body.appendChild(wrap);
+    const strips = wrap.querySelectorAll('.mx-rul>div');
+    const labels = [];
+    strips.forEach((r) => labels.push(r.querySelectorAll('em')));
+    let base = null, raf = 0;
+    const draw = () => {
+      raf = 0;
+      const y = (window.scrollY || 0) * 0.4;
+      const b = Math.floor(y / S), off = y - b * S;
+      if (b !== base) {
+        base = b;
+        labels.forEach((list) => { for (let i = 0; i < list.length; i++) list[i].textContent = String((b + i - 3) * 10); });
+      }
+      const tr = 'translate3d(0,' + (-off).toFixed(1) + 'px,0)';
+      strips.forEach((r) => { r.style.transform = tr; });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    draw();
+    this._rulOff = () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); wrap.remove(); };
   }
 
   observe() {
