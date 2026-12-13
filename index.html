@@ -201,6 +201,10 @@ section .mx-twinkle{color:var(--acc) !important}
 @keyframes mx-cap-out{to{opacity:0;transform:scale(1.6);filter:blur(6px)}}
 .mx-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;transform:translateY(10px);animation:mx-word .9s cubic-bezier(.2,.7,.1,1) 2.05s forwards}
 .mx-hero-belt{opacity:0;animation:mx-fadein 1s ease 2.3s forwards}
+/* landing fills exactly one screen, the belt sits on its bottom edge */
+#home.mx-hero{min-height:0 !important;height:100vh;height:100svh}
+#home.mx-hero>div:nth-child(2){min-height:0}
+@media (max-height:640px){#home.mx-hero>div:nth-child(2){gap:24px !important;padding-top:56px !important;padding-bottom:20px !important}}
 @keyframes mx-fadein{to{opacity:1}}
 .mx-hbtn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:150px;height:52px;padding:0 28px;border:0;border-radius:999px;font-family:inherit;font-size:16px;font-weight:500;letter-spacing:-.01em;cursor:pointer;transition:box-shadow .35s cubic-bezier(.2,.7,.1,1),transform .35s cubic-bezier(.2,.7,.1,1),color .3s}
 .mx-hbtn:active{transform:scale(.98)}
