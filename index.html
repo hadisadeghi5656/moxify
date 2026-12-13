@@ -580,6 +580,18 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 .mx-root .mx-navbar .mx-roll{gap:7px}
 .mx-navnum{font-size:11px;color:#6e6e6e;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.mx-root .mx-navbar{min-height:64px !important;padding:0 14px !important}}
+/* scroll-linked degree rulers on both edges, very faint */
+.mx-rul-wrap{position:fixed;inset:0;z-index:45;pointer-events:none}
+.mx-rul{position:absolute;top:120px;bottom:70px;width:40px;overflow:hidden;color:#fff;opacity:.13;-webkit-mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(180deg,transparent,#000 14%,#000 86%,transparent)}
+.mx-rul-l{left:12px}
+.mx-rul-r{right:12px}
+.mx-rul>div{will-change:transform}
+.mx-rul i{display:flex;align-items:center;gap:5px;height:46px;font-style:normal;font-family:'Geist Mono',ui-monospace,monospace;font-size:8.5px;letter-spacing:.04em}
+.mx-rul-r i{flex-direction:row-reverse}
+.mx-rul b{display:block;width:6px;height:1px;background:currentColor;flex:none}
+.mx-rul em{font-style:normal}
+.is-home .mx-rul-wrap,.mx-intro~.mx-rul-wrap{}
+@media (max-width:760px){.mx-rul{width:20px;top:90px;bottom:60px}.mx-rul-l{left:3px}.mx-rul-r{right:3px}.mx-rul em{display:none}}
 /* bottom-edge camera HUD: REC timecode, capture specs, AF LOCK / FOCUSING */
 .mx-hud{position:fixed;left:34px;right:34px;bottom:14px;z-index:45;pointer-events:none;display:flex;align-items:center;justify-content:space-between;font-family:'Geist Mono',ui-monospace,monospace;font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6);text-shadow:0 1px 6px rgba(0,0,0,.85);opacity:0;animation:mx-hud-in .8s ease 1.6s forwards}
 @keyframes mx-hud-in{to{opacity:1}}
@@ -796,22 +808,6 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 </section>
 
 <section id="reviews" data-mx-scroll="pass" aria-labelledby="reviews-h" style="--acc: #25D366; background: #000000; padding: 150px 20px 170px; border-radius: 40px 40px 0 0; margin-top: -40px; position: relative">
-  <div class="mx-deco" aria-hidden="true">
-    <span class="mx-serif mx-hide-sm" style="position: absolute; left: 4%; top: 40px; font-size: 360px; line-height: 1; color: rgba(255,255,255,0.07); transform: translateY(calc((var(--q, 0.5) - 0.5) * -120px))">“</span>
-    <span class="mx-serif mx-hide-sm" style="position: absolute; right: 4%; bottom: -120px; font-size: 360px; line-height: 1; color: rgba(255,255,255,0.07); transform: translateY(calc((var(--q, 0.5) - 0.5) * 120px))">”</span>
-    <div class="mx-hide-sm" style="position: absolute; left: -150px; bottom: 90px; width: 360px; height: 360px; color: #fafafa; opacity: 0.4; transform: rotate(calc(var(--q, 0.5) * 80deg)); -webkit-mask-image: linear-gradient(45deg, #000 10%, transparent 75%); mask-image: linear-gradient(45deg, #000 10%, transparent 75%)">
-      <svg class="mx-spin" width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hexset" width="100%" height="100%"></use></svg>
-    </div>
-    <div class="mx-hide-sm mx-float" style="position: absolute; right: 7%; top: 120px; width: 90px; height: 90px; color: #fafafa; opacity: 0.5">
-      <svg width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hex" width="100%" height="100%"></use></svg>
-    </div>
-    <div class="mx-hide-sm mx-float" style="position: absolute; right: 11%; top: 230px; width: 40px; height: 40px; color: #fafafa; opacity: 0.35; animation-delay: 2s">
-      <svg width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hex" width="100%" height="100%"></use></svg>
-    </div>
-    <span class="mx-vtext mx-hide-sm" style="position: absolute; right: 30px; top: 50%; color: #6e6e6e">Reviews ✦ Moxify</span>
-    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 22%; top: 120px; color: #fafafa"><use href="#mx-plus"></use></svg>
-    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 12%; top: 58%; color: #fafafa; animation-delay: 1.4s"><use href="#mx-plus"></use></svg>
-  </div>
   <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px">
     <span class="mx-tag mx-rv">Reviews</span>
     <h2 id="reviews-h" class="mx-rv" style="margin: 0; text-align: center; font-size: clamp(40px, 5.4vw, 76px); font-weight: 500; line-height: 1; letter-spacing: -0.04em">What clients <span class="mx-serif" style="font-size: 1.1em">say</span></h2>
@@ -1206,6 +1202,7 @@ class Component extends DCLogic {
     this.chatInit();
     this.quizMount();
     this.hudInit();
+    this.rulerInit();
   }
 
   componentDidUpdate() {
@@ -1230,9 +1227,42 @@ class Component extends DCLogic {
     clearTimeout(this._chatT); clearTimeout(this._chatTease); clearTimeout(this._qzT); cancelAnimationFrame(this._qzRaf);
     if (this._chatEl) { this._chatEl.remove(); this._chatEl = null; }
     if (this._hudOff) { this._hudOff(); this._hudOff = null; }
+    if (this._rulOff) { this._rulOff(); this._rulOff = null; }
     if (this._chatScrim) { this._chatScrim.remove(); this._chatScrim = null; }
     if (this._chatVV && window.visualViewport) { window.visualViewport.removeEventListener('resize', this._chatVV); window.visualViewport.removeEventListener('scroll', this._chatVV); }
   }
+
+  rulerInit() {
+    if (this._rulOff) return;
+    const S = 46, N = 30;
+    let ticks = '';
+    for (let i = 0; i < N; i++) ticks += '<i><b></b><em></em></i>';
+    const wrap = document.createElement('div');
+    wrap.className = 'mx-rul-wrap';
+    wrap.setAttribute('aria-hidden', 'true');
+    wrap.innerHTML = '<div class="mx-rul mx-rul-l"><div>' + ticks + '</div></div><div class="mx-rul mx-rul-r"><div>' + ticks + '</div></div>';
+    document.body.appendChild(wrap);
+    const strips = wrap.querySelectorAll('.mx-rul>div');
+    const labels = [];
+    strips.forEach((r) => labels.push(r.querySelectorAll('em')));
+    let base = null, raf = 0;
+    const draw = () => {
+      raf = 0;
+      const y = (window.scrollY || 0) * 0.4;
+      const b = Math.floor(y / S), off = y - b * S;
+      if (b !== base) {
+        base = b;
+        labels.forEach((list) => { for (let i = 0; i < list.length; i++) list[i].textContent = String((b + i - 3) * 10); });
+      }
+      const tr = 'translate3d(0,' + (-off).toFixed(1) + 'px,0)';
+      strips.forEach((r) => { r.style.transform = tr; });
+    };
+    const onScroll = () => { if (!raf) raf = requestAnimationFrame(draw); };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    draw();
+    this._rulOff = () => { window.removeEventListener('scroll', onScroll); cancelAnimationFrame(raf); wrap.remove(); };
+  }
+
 
   hudInit() {
     if (this._hudOff) return;
