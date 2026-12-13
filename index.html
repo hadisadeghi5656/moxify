@@ -1,0 +1,2156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Moxify — Video editing studio</title>
+<meta name="description" content="Moxify is a video editing studio: short form, podcast and launch videos edited from your raw footage, ready to upload.">
+<link rel="icon" href="assets/b/959e2935e246aa4d9b37709bbb1b0455.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+body{margin:0;background:#000}
+a{color:#fafafa}a:hover{color:#ffffff}
+@property --mx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.mx-serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
+.mx-logo{-webkit-mask:url(assets/b/959e2935e246aa4d9b37709bbb1b0455.svg) center/contain no-repeat;mask:url(assets/b/959e2935e246aa4d9b37709bbb1b0455.svg) center/contain no-repeat}
+.mx-wipe{-webkit-mask-image:linear-gradient(100deg,#000 44%,transparent 56%),linear-gradient(180deg,#000 30%,transparent 82%);mask-image:linear-gradient(100deg,#000 44%,transparent 56%),linear-gradient(180deg,#000 30%,transparent 82%);-webkit-mask-size:260% 100%,100% 100%;mask-size:260% 100%,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-position:0% 0,0 0;mask-position:0% 0,0 0;animation:mx-wipe 2.6s cubic-bezier(.65,0,.35,1) .2s both}
+@keyframes mx-wipe{from{-webkit-mask-position:100% 0,0 0;mask-position:100% 0,0 0}to{-webkit-mask-position:0% 0,0 0;mask-position:0% 0,0 0}}
+.mx-wipe-scroll{-webkit-mask-image:linear-gradient(100deg,#000 44%,transparent 56%),linear-gradient(180deg,#000 25%,transparent 85%);mask-image:linear-gradient(100deg,#000 44%,transparent 56%),linear-gradient(180deg,#000 25%,transparent 85%);-webkit-mask-size:260% 100%,100% 100%;mask-size:260% 100%,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-position:calc(100% - var(--p,1) * 100%) 0,0 0;mask-position:calc(100% - var(--p,1) * 100%) 0,0 0}
+.mx-shine{background:linear-gradient(115deg,rgba(255,255,255,0) 40%,rgba(255,255,255,.55) 50%,rgba(255,255,255,0) 60%);background-size:300% 100%;animation:mx-shine 7s cubic-bezier(.45,0,.25,1) 2.4s infinite;background-position:130% 0}
+@keyframes mx-shine{0%{background-position:130% 0}55%,100%{background-position:-30% 0}}
+.mx-dots{background-image:radial-gradient(rgba(255,255,255,.14) 1px,transparent 1.4px);background-size:28px 28px;-webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%);mask-image:radial-gradient(ellipse 70% 60% at 50% 40%,#000 20%,transparent 75%)}
+.mx-word{display:inline-block;opacity:0;filter:blur(14px);transform:translateY(26px);animation:mx-word 1.1s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes mx-word{to{opacity:1;filter:blur(0);transform:none}}
+.mx-fade{opacity:0;transform:translateY(18px);animation:mx-word 1s cubic-bezier(.2,.7,.2,1) forwards}
+.mx-tag{display:inline-flex;align-items:center;gap:10px;padding:7px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#d4d4d4}
+.mx-tag-dark{border-color:rgba(0,0,0,.14);background:rgba(0,0,0,.03);color:#3f3f3f}
+.mx-pulse{width:6px;height:6px;border-radius:50%;background:#fafafa;box-shadow:0 0 0 0 rgba(255,255,255,.6);animation:mx-pulse 2s ease-out infinite}
+@keyframes mx-pulse{70%{box-shadow:0 0 0 8px rgba(255,255,255,0)}100%{box-shadow:0 0 0 0 rgba(255,255,255,0)}}
+.mx-roll{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#cfcfcf !important}
+.mx-roll:hover{color:#ffffff !important}
+.mx-roll-in{display:block;height:1.3em;line-height:1.3;overflow:hidden}
+.mx-roll-in span{display:block;transition:transform .55s cubic-bezier(.65,0,.35,1)}
+.mx-roll:hover .mx-roll-in span{transform:translateY(-100%)}
+.mx-btn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;align-items:center;gap:14px;height:54px;padding:0 8px 0 26px;border-radius:999px;background:#fafafa;color:#000 !important;text-decoration:none;font-size:16px;font-weight:500;transition:box-shadow .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1)}
+.mx-btn::before{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(110deg,transparent 30%,rgba(0,0,0,.14) 50%,transparent 70%);transform:translateX(-120%);transition:transform 1.2s cubic-bezier(.165,.84,.44,1)}
+.mx-btn:hover::before{transform:translateX(120%)}
+.mx-btn:hover{box-shadow:0 0 0 6px rgba(255,255,255,.08),0 20px 60px -12px rgba(255,255,255,.35);transform:translateY(-2px)}
+.mx-btn-sm{height:42px;font-size:14px;padding:0 6px 0 18px;gap:10px}
+.mx-btn-sm .mx-arrow{width:30px;height:30px}
+.mx-btn-ink{background:#000;color:#fafafa !important}
+.mx-btn-ink::before{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.22) 50%,transparent 70%)}
+.mx-btn-ink .mx-arrow{background:#fafafa;color:#000}
+.mx-btn-ink:hover{box-shadow:0 0 0 6px rgba(0,0,0,.06),0 20px 50px -14px rgba(0,0,0,.45)}
+.mx-btn-glass{height:62px;padding:0 32px 0 8px;font-size:17px;color:#fafafa !important;border:0;background:radial-gradient(120% 90% at 28% -15%,rgba(255,255,255,.3),rgba(255,255,255,0) 55%),linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02));-webkit-backdrop-filter:blur(6px) saturate(180%) brightness(1.1);backdrop-filter:blur(6px) saturate(180%) brightness(1.1);backdrop-filter:url(#mx-liquid) blur(2px) saturate(180%) brightness(1.12);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.6),inset -1px -1px 0 rgba(255,255,255,.28),inset 0 0 0 1px rgba(255,255,255,.1),inset 3px 6px 16px rgba(255,255,255,.14),inset -8px -12px 22px rgba(255,255,255,.07),0 12px 34px -8px rgba(0,0,0,.6);text-shadow:0 1px 8px rgba(0,0,0,.35);transition:transform .8s cubic-bezier(.34,1.56,.64,1),box-shadow .5s}
+.mx-btn-glass::before{background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.28) 50%,transparent 70%)}
+.mx-btn-glass::after{content:'';position:absolute;inset:0;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,#ffffff,rgba(255,255,255,.18) 30%,rgba(255,255,255,0) 55%,rgba(255,255,255,.2) 80%,rgba(255,255,255,.7));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.mx-btn-glass:hover{transform:scale(1.045);box-shadow:inset 1.5px 1.5px 0 rgba(255,255,255,.75),inset -1px -1px 0 rgba(255,255,255,.35),inset 0 0 0 1px rgba(255,255,255,.14),inset 4px 8px 20px rgba(255,255,255,.2),inset -8px -12px 24px rgba(255,255,255,.1),0 18px 44px -10px rgba(0,0,0,.7)}
+.mx-btn-glass:active{transform:scale(.97);transition-duration:.25s}
+.mx-btn-glass .mx-arrow{width:48px;height:48px;background:radial-gradient(circle at 35% 28%,#ffffff,#eeeeee 55%,#cfcfcf);color:#000;box-shadow:0 6px 16px rgba(0,0,0,.4),inset 0 -2px 4px rgba(0,0,0,.14),inset 0 1px 0 #fff}
+.mx-arrow{position:relative;width:38px;height:38px;border-radius:50%;background:#000;color:#fafafa;overflow:hidden;flex:none}
+.mx-arrow svg{position:absolute;top:50%;left:50%;transition:transform .55s cubic-bezier(.65,0,.35,1)}
+.mx-arrow svg:first-child{transform:translate(-50%,-50%)}
+.mx-arrow svg:last-child{transform:translate(-260%,-50%)}
+.mx-btn:hover .mx-arrow svg:first-child{transform:translate(160%,-50%)}
+.mx-btn:hover .mx-arrow svg:last-child{transform:translate(-50%,-50%)}
+.mx-glow{position:relative;isolation:isolate;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 28px;border-radius:999px;background:#0a0a0a;color:#fafafa !important;text-decoration:none;font-size:16px;font-weight:500;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+.mx-glow::before{content:'';position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--mx-a),#ff2d55 0deg,#ffcc00 28deg,#34c759 56deg,rgba(52,199,89,0) 95deg,rgba(10,132,255,0) 265deg,#0a84ff 304deg,#bf5af2 332deg,#ff2d55 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);animation:mx-turn 2.8s linear infinite}
+.mx-glow::after{content:'';position:absolute;inset:-8px;border-radius:inherit;z-index:-1;background:conic-gradient(from var(--mx-a),rgba(255,45,85,.75) 0deg,rgba(255,204,0,.6) 28deg,rgba(52,199,89,.55) 56deg,transparent 95deg,transparent 265deg,rgba(10,132,255,.7) 304deg,rgba(191,90,242,.7) 332deg,rgba(255,45,85,.75) 360deg);filter:blur(14px);opacity:.55;animation:mx-turn 2.8s linear infinite;transition:opacity .5s}
+.mx-glow:hover{transform:translateY(-2px)}
+.mx-glow:hover::after{opacity:1}
+.mx-glow-text{background:linear-gradient(180deg,rgba(255,255,255,.6),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mx-spark{flex:none;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mx-glow:hover .mx-spark{transform:rotate(90deg) scale(1.15)}
+@keyframes mx-turn{to{--mx-a:360deg}}
+.mx-offset{position:relative;display:inline-flex;align-items:center;gap:10px;height:54px;padding:0 26px;border:1px solid #000;border-radius:14px;color:#000 !important;text-decoration:none;font-size:16px;font-weight:500;transition:transform .45s cubic-bezier(.2,.7,.2,1)}
+.mx-offset::after{content:'';position:absolute;inset:-1px;border:1px solid rgba(0,0,0,.4);border-radius:inherit;transform:translate(7px,7px);transition:transform .45s cubic-bezier(.2,.7,.2,1);pointer-events:none}
+.mx-offset:hover{transform:translate(7px,7px)}
+.mx-offset:hover::after{transform:translate(0,0)}
+.mx-offset-light{border-color:#fafafa;color:#fafafa !important}
+.mx-offset-light::after{border-color:rgba(255,255,255,.45)}
+.mx-btn:focus-visible,.mx-glow:focus-visible,.mx-offset:focus-visible,.mx-roll:focus-visible,.mx-tab:focus-visible,.mx-faq-q:focus-visible{outline:2px solid #fafafa;outline-offset:4px}
+.mx-light .mx-btn:focus-visible,.mx-light .mx-offset:focus-visible{outline-color:#000}
+.mx-marquee{animation:mx-scroll 36s linear infinite}
+@keyframes mx-scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.mx-vcard{transition:transform .7s cubic-bezier(.2,.7,.2,1),border-color .5s}
+.mx-vcard:hover{transform:translateY(-8px);border-color:rgba(255,255,255,.38) !important}
+.mx-vcard{isolation:isolate}
+.mx-vcard::before{content:'';position:absolute;inset:-1.5px;border-radius:inherit;padding:1.5px;z-index:2;pointer-events:none;background:conic-gradient(from var(--mx-a),rgba(255,255,255,.95) 0deg,rgba(255,255,255,0) 80deg,rgba(255,255,255,0) 280deg,rgba(255,255,255,.95) 360deg);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);opacity:0;transition:opacity .5s;animation:mx-turn 2.8s linear infinite}
+.mx-vcard::after{content:'';position:absolute;inset:-8px;border-radius:inherit;z-index:-1;pointer-events:none;background:conic-gradient(from var(--mx-a),rgba(255,255,255,.5) 0deg,transparent 80deg,transparent 280deg,rgba(255,255,255,.5) 360deg);filter:blur(18px);opacity:0;transition:opacity .6s;animation:mx-turn 2.8s linear infinite}
+.mx-vcard:hover::before{opacity:.9}
+.mx-vcard:hover::after{opacity:.18}
+.mx-vbg{transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.mx-vcard:hover .mx-vbg{transform:scale(1.07)}
+.mx-vplay{transition:transform .6s cubic-bezier(.2,.7,.2,1),background-color .4s}
+.mx-vcard:hover .mx-vplay{transform:scale(1.14);background-color:#fafafa;color:#000}
+.mx-bg1{background:radial-gradient(120% 80% at 25% 15%,#4a4a4a,#121212 55%,#050505)}
+.mx-bg2{background:radial-gradient(110% 90% at 80% 20%,#5a5a5a,#161616 50%,#060606)}
+.mx-bg3{background:radial-gradient(130% 70% at 50% 90%,#3d3d3d,#101010 55%,#040404)}
+.mx-bg4{background:linear-gradient(160deg,#2f2f2f,#0b0b0b 60%),#0b0b0b}
+.mx-tab{transition:color .45s}
+.mx-svc{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.mx-svc:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.mx-faq-q{transition:color .3s}
+.mx-faq-q:hover{color:#ffffff !important}
+.mx-js .mx-rv{opacity:0;transform:translateY(44px);filter:blur(10px);transition:opacity 1.1s cubic-bezier(.2,.7,.2,1),transform 1.1s cubic-bezier(.2,.7,.2,1),filter 1.1s cubic-bezier(.2,.7,.2,1)}
+.mx-js .mx-rv.is-in{opacity:1;transform:none;filter:none}
+.mx-spin{animation:mx-spin 80s linear infinite}
+@keyframes mx-spin{to{transform:rotate(360deg)}}
+.mx-glass{position:relative}
+.mx-glass::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 30%,rgba(255,255,255,0) 60%,rgba(255,255,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
+.mx-glass::before{content:'';position:absolute;left:24px;right:24px;top:-1px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+header .mx-roll{color:#f2f2f2 !important}
+.mx-role{transform:rotate(var(--r,0deg));transition:transform .8s cubic-bezier(.34,1.56,.64,1),border-color .4s}
+.mx-role:hover{transform:rotate(0deg) translateY(-6px);border-color:rgba(255,255,255,.4) !important}
+.mx-lg{transition:color .4s}
+.mx-lg:hover{color:#fafafa !important}
+.mx-wall{columns:3 300px;column-gap:20px}
+.mx-wall figure{break-inside:avoid}
+.mx-tier{transition:transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .6s}
+.mx-tier:hover{transform:translateY(-8px);box-shadow:0 30px 60px -30px rgba(0,0,0,.35)}
+.mx-stat-num{background:linear-gradient(180deg,#fff,rgba(255,255,255,.45));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mx-root{transition:background-color .6s ease}
+.mx-root>*{transition:filter .6s ease}
+.mx-light-mode{background:#ffffff !important;color:#0a0a0a}
+.mx-light-mode>:not(header):not(.mx-progress):not(svg){filter:invert(1) hue-rotate(180deg)}
+.mx-light-mode img[width="40"]{filter:invert(1) hue-rotate(180deg)}
+.mx-light-mode .mx-progress{background:#0a0a0a !important}
+.mx-theme{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fafafa;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .4s,transform .6s cubic-bezier(.34,1.56,.64,1)}
+.mx-theme:hover{background:rgba(255,255,255,.18);transform:rotate(18deg) scale(1.06)}
+.mx-theme:focus-visible{outline:2px solid #fafafa;outline-offset:3px}
+.mx-theme svg{animation:mx-icon-in .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes mx-icon-in{from{transform:rotate(-90deg) scale(.4);opacity:0}}
+.mx-deco{position:absolute;top:0;left:0;right:0;bottom:0;overflow:clip;pointer-events:none;border-radius:inherit}
+.mx-orb{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.11),rgba(255,255,255,0) 65%)}
+.mx-orb-ink{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(0,0,0,.07),rgba(0,0,0,0) 65%)}
+.mx-dotpatch{background-image:radial-gradient(currentColor 1px,transparent 1.5px);background-size:18px 18px;-webkit-mask-image:radial-gradient(circle,#000 25%,transparent 70%);mask-image:radial-gradient(circle,#000 25%,transparent 70%)}
+.mx-vtext{writing-mode:vertical-rl;transform:rotate(180deg);font-size:11px;letter-spacing:.32em;text-transform:uppercase;white-space:nowrap}
+.mx-spin-r{animation:mx-spin 60s linear infinite reverse}
+.mx-float{animation:mx-float 9s ease-in-out infinite}
+@keyframes mx-float{50%{transform:translateY(-16px)}}
+.mx-twinkle{animation:mx-twinkle 3.6s ease-in-out infinite}
+@keyframes mx-twinkle{50%{opacity:.25}}
+.mx-flow{position:relative;flex:1 1 auto;min-width:30px;height:1px;margin:0 16px;background:#262626}
+.mx-flow>span{position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,rgba(255,255,255,.25),#fafafa);transform-origin:0 50%}
+.mx-flow::after{content:'';position:absolute;top:-2px;left:0;width:5px;height:5px;border-radius:50%;background:#fafafa;animation:mx-packet 2.6s cubic-bezier(.65,0,.35,1) infinite}
+@keyframes mx-packet{0%{left:0;opacity:0}15%,85%{opacity:1}100%{left:100%;opacity:0}}
+.mx-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px}
+.mx-svc-glyph{transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.mx-tier:hover .mx-svc-glyph{transform:scale(1.08)}
+@media (max-width: 900px){.mx-steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}}
+@media (max-width: 700px){.mx-steps p{display:none}}
+@media (prefers-reduced-motion: reduce){.mx-flow::after{animation:none;opacity:0}}
+.mx-row-v{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}
+.mx-vov{transition:opacity .3s}
+.mx-vid.is-playing .mx-vov{opacity:0}
+.mx-row-h{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.mx-row-h .mx-cap{font-size:14px}
+.mx-post{background:#111;border:1px solid #262626;border-radius:18px;padding:10px;display:grid;gap:10px;align-content:start;transition:border-color .4s,transform .5s cubic-bezier(.2,.7,.2,1),box-shadow .5s}
+.mx-post:hover{border-color:rgba(255,255,255,.3);transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.5)}
+.mx-cap{margin:0;padding:0 2px;font-size:13px;line-height:1.45;color:#cfcfcf;text-align:left;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mx-vid{position:relative;border-radius:12px;overflow:hidden;background:#000;cursor:pointer}
+.mx-play{width:54px;height:54px;border-radius:50%;background:rgba(255,255,255,.92);display:flex;align-items:center;justify-content:center;transition:transform .3s cubic-bezier(.2,.7,.2,1),background-color .3s}
+.mx-post:hover .mx-play{transform:scale(1.08);background:#fff}
+.mx-post:hover .mx-vbg{transform:scale(1.05)}
+.mx-svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.mx-shot img{transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.mx-tier:hover .mx-shot img{transform:scale(1.04)}
+.mx-more:hover{text-decoration:underline !important}
+@media (max-width: 1080px){.mx-row-v{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(200px,32%);overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px}.mx-row-v .mx-post{scroll-snap-align:start}}
+@media (max-width: 980px){.mx-svc-grid{grid-template-columns:minmax(0,1fr);max-width:640px}}
+@media (max-width: 820px){.mx-row-h{grid-template-columns:minmax(0,1fr)}}
+@media (max-width: 600px){.mx-row-v{grid-auto-columns:64%}}
+section,footer{--acc:#fafafa}
+section .mx-serif,footer .mx-serif{color:var(--acc)}
+section .mx-tag{border-color:color-mix(in srgb,var(--acc) 55%,transparent);background:color-mix(in srgb,var(--acc) 12%,transparent);color:var(--acc)}
+section .mx-pulse{background:var(--acc);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 60%,transparent)}
+section .mx-twinkle{color:var(--acc) !important}
+.mx-light .mx-tag{color:var(--acc)}
+.mx-post:hover .mx-play{background:var(--acc)}
+.mx-post:hover{border-color:color-mix(in srgb,var(--acc) 55%,transparent)}
+.mx-flow>span{background:linear-gradient(90deg,color-mix(in srgb,var(--acc) 25%,transparent),var(--acc)) !important}
+.mx-flow::after{background:var(--acc)}
+.mx-vcard:hover{border-color:color-mix(in srgb,var(--acc) 60%,transparent) !important}
+.mx-faq-q[aria-expanded="true"]>span:last-child{background:var(--acc) !important;border-color:var(--acc) !important}
+.is-home .mx-site{display:none}
+.is-open .mx-home{display:none}
+.is-opening .mx-site{position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;overflow:hidden;background:#000;border-radius:28px 28px 0 0;animation:mx-siteup .9s cubic-bezier(.76,0,.24,1) both}
+@keyframes mx-siteup{from{transform:translateY(100%)}to{transform:none}}
+@keyframes mx-sitein{from{opacity:.6}to{opacity:1}}
+.mx-light-mode>.mx-home{filter:none !important}
+.mx-light-mode .mx-site>header{filter:invert(1) hue-rotate(180deg)}
+.mx-reel{position:absolute;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;background:#000}
+.mx-reel video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.06)}
+.mx-reel::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.28) 32%,rgba(0,0,0,.32) 62%,rgba(0,0,0,.82) 100%)}
+.mx-reel-fallback{position:absolute;top:-20%;left:-20%;right:-20%;bottom:-20%;background:radial-gradient(40% 50% at 30% 40%,rgba(255,255,255,.22),transparent 70%),radial-gradient(35% 45% at 72% 60%,rgba(255,255,255,.14),transparent 70%),radial-gradient(60% 40% at 50% 100%,rgba(255,255,255,.1),transparent 70%),#050505;animation:mx-drift 14s ease-in-out infinite alternate}
+@keyframes mx-drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4%,-3%) scale(1.06)}100%{transform:translate(-3%,2%) scale(1.02)}}
+.mx-grain{position:absolute;top:-50%;left:-50%;right:-50%;bottom:-50%;z-index:2;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent .9px),radial-gradient(rgba(255,255,255,.6) .5px,transparent .8px);background-size:3px 3px,5px 5px;background-position:0 0,1px 2px;animation:mx-grain .9s steps(5) infinite}
+@keyframes mx-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
+.mx-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;z-index:1;height:clamp(72px,12vh,140px);background:linear-gradient(rgba(0,0,0,0),#000);pointer-events:none}
+.mx-hero-title{margin:0;font-size:clamp(44px,9.6vw + 6px,120px);font-weight:500;line-height:.96;letter-spacing:-.048em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
+.mx-hw{display:inline-block;opacity:0;transform:scale(.35);filter:blur(12px);animation:mx-hw .75s cubic-bezier(.2,.7,.1,1) forwards}
+@keyframes mx-hw{to{opacity:1;transform:none;filter:none}}
+.mx-hero-caps{position:absolute;top:50%;left:50%;width:min(94vw,1100px);transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:.5em clamp(16px,5vw,76px);font-size:clamp(15px,1.25vw + 4px,22px);font-weight:500;line-height:1;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.5);pointer-events:none}
+.mx-hero-caps span{display:inline-block;opacity:0;animation:mx-cap-in .16s ease-out forwards,mx-cap-out .3s ease-in 2.9s forwards}
+@keyframes mx-cap-in{from{opacity:0;transform:scale(.9)}to{opacity:1;transform:none}}
+@keyframes mx-cap-out{to{opacity:0;transform:scale(1.6);filter:blur(6px)}}
+.mx-hero-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;opacity:0;transform:translateY(10px);animation:mx-word .9s cubic-bezier(.2,.7,.1,1) 2.05s forwards}
+.mx-hero-belt{opacity:0;animation:mx-fadein 1s ease 2.3s forwards}
+@keyframes mx-fadein{to{opacity:1}}
+.mx-hbtn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;min-width:150px;height:52px;padding:0 28px;border:0;border-radius:999px;font-family:inherit;font-size:16px;font-weight:500;letter-spacing:-.01em;cursor:pointer;transition:box-shadow .35s cubic-bezier(.2,.7,.1,1),transform .35s cubic-bezier(.2,.7,.1,1),color .3s}
+.mx-hbtn:active{transform:scale(.98)}
+.mx-hbtn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mx-hbtn-primary,.mx-hbtn-primary:hover,.mx-hbtn-primary:focus{background:#fff;color:#000}
+.mx-hroll{display:block;height:1.25em;line-height:1.25;overflow:hidden}
+.mx-hroll span{display:block;transition:transform .5s cubic-bezier(.2,.7,.1,1)}
+.mx-hroll span::after{content:attr(data-label);display:block}
+.mx-hbtn:hover .mx-hroll span{transform:translateY(-50%)}
+.mx-hbtn-ghost{color:#fff;background:rgba(0,0,0,.18);box-shadow:inset 0 0 0 1px rgba(255,255,255,.5);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.mx-hbtn-ghost::before{content:'';position:absolute;top:0;left:0;right:0;bottom:0;z-index:-1;background:#fff;transform:scaleY(0);transform-origin:50% 100%;transition:transform .45s cubic-bezier(.2,.7,.1,1)}
+.mx-hbtn-ghost:hover{color:#000;box-shadow:inset 0 0 0 1px #fff}
+.mx-hbtn-ghost:hover::before{transform:scaleY(1)}
+.mx-belt-mask{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.mx-belt-track{display:flex;width:max-content;animation:mx-belt 40s linear infinite}
+.mx-belt-mask:hover .mx-belt-track{animation-play-state:paused}
+@keyframes mx-belt{to{transform:translateX(-50%)}}
+.mx-belt-item{display:inline-flex;align-items:center;padding-right:clamp(28px,4vw,56px);font-size:clamp(20px,1.6vw + 8px,30px);font-weight:600;letter-spacing:-.035em;white-space:nowrap;color:#fff}
+.mx-dir{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:clamp(48px,7vw,120px);row-gap:32px;align-items:start}
+.mx-dir-meta{margin:0;color:rgba(255,255,255,.5);font-size:17px;line-height:1.35}
+.mx-dir-col h3{margin:6px 0 clamp(20px,2vw,28px);font-size:17px;font-weight:500;letter-spacing:-.01em;color:#fff}
+.mx-dir-col ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.mx-dir-link{padding:0;border:0;background:transparent;font-family:inherit;cursor:pointer;text-align:left;color:rgba(255,255,255,.5) !important;text-decoration:none;font-size:17px;line-height:1.35;transition:color .2s}
+.mx-dir-link:hover{color:#fff !important}
+.mx-dir-link:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:3px}
+@media (max-width: 760px){.mx-dir{grid-template-columns:minmax(0,1fr)}.mx-dir-col{padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}.mx-dir-col h3{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42)}}
+@media (prefers-reduced-motion: reduce){.mx-hw,.mx-hero-actions,.mx-hero-belt{animation:none;opacity:1;transform:none;filter:none}.mx-hero-caps{display:none}.mx-belt-track,.mx-reel-fallback,.mx-grain{animation:none}.is-opening .mx-site,.is-open .mx-site{animation:none}}
+.mx-light-mode>.mx-intro{filter:none !important}
+.mx-intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;overflow:hidden;pointer-events:auto;animation:mx-intro-end 0s linear 1.4s forwards}
+@keyframes mx-intro-end{to{visibility:hidden;pointer-events:none}}
+.mx-intro-cells{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
+.mx-intro-cells span{display:block;background:#000;animation:mx-cell .264s cubic-bezier(.33,1,.68,1) forwards}
+@keyframes mx-cell{0%{background:#fff;opacity:1}12.9%{background:#fff;opacity:1}100%{background:#fff;opacity:0}}
+.mx-intro-gl{position:absolute;background:#fff;opacity:0;animation:mx-gl 1.12s linear forwards}
+@keyframes mx-gl{0%,42.9%{opacity:0}66%,73.2%{opacity:.18}100%{opacity:0}}
+.mx-shoot{position:absolute;left:50%;top:50%;width:0;height:0}
+.mx-shoot>span{position:absolute;right:0;top:-1px;width:150vmax;height:2px;transform-origin:0 50%;transform:scaleX(0);animation:mx-shoot-in .3s cubic-bezier(.33,1,.68,1) forwards}
+.mx-shoot>span>span{display:block;width:100%;height:100%;background:#fff;transform-origin:100% 50%;animation:mx-shoot-out .28s cubic-bezier(.65,0,.35,1) both}
+@keyframes mx-shoot-in{to{transform:scaleX(1)}}
+@keyframes mx-shoot-out{from{transform:scaleX(1);opacity:1}to{transform:scaleX(0);opacity:0}}
+.mx-intro-logo{position:absolute;left:50%;top:50%;width:clamp(64px,6vw,96px);aspect-ratio:317/435;transform:translate(-50%,-50%) scale(1.25);opacity:0;animation:mx-intro-logo .82s linear forwards}
+@keyframes mx-intro-logo{0%,6%{opacity:0;transform:translate(-50%,-50%) scale(1.25);filter:blur(6px);animation-timing-function:cubic-bezier(.65,0,.35,1)}55%{opacity:1;transform:translate(-50%,-50%) scale(1);filter:blur(0);animation-timing-function:linear}99.9%{opacity:1;transform:translate(-50%,-50%) scale(1.035);filter:blur(0)}100%{opacity:0;transform:translate(-50%,-50%) scale(1.035)}}
+.mx-hero-brand{display:inline-flex;align-items:center;gap:14px;font-size:clamp(18px,1.2vw + 10px,26px);font-weight:600;letter-spacing:.22em;color:#fff;opacity:0;transform:translateY(10px);animation:mx-word .9s cubic-bezier(.2,.7,.1,1) 1.35s forwards}
+.mx-cursor{pointer-events:none;opacity:0;transition:opacity .4s}
+.mx-cursor>span{z-index:120;pointer-events:none}
+.mx-cur-on .mx-cursor{opacity:1}
+.mx-cur-glow{position:fixed;left:0;top:0;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.09),rgba(255,255,255,0) 62%);transform:translate(var(--mx-gx,-999px),var(--mx-gy,-999px));z-index:1;mix-blend-mode:screen}
+.mx-cur-hex{position:fixed;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;color:#fff;opacity:.8;mix-blend-mode:difference;transform:translate(var(--mx-hx,-999px),var(--mx-hy,-999px)) rotate(var(--mx-hr,0deg)) scale(var(--mx-hs,1));transition:color .3s}
+.mx-cur-hex svg{display:block;overflow:visible}
+.mx-cur-hot .mx-cur-hex{opacity:1}
+.mx-cur-dot{position:fixed;left:0;top:0;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:#fff;mix-blend-mode:difference;transform:translate(var(--mx-dx,-999px),var(--mx-dy,-999px))}
+.is-open .mx-cursor,.is-opening .mx-cursor{display:none}
+@media (prefers-reduced-motion: reduce){.mx-intro{display:none}.mx-hero-brand{animation:none;opacity:1;transform:none}.mx-cur-hex{display:none}}
+.mx-returned .mx-hero-caps{display:none}
+.mx-returned .mx-hw{animation-delay:.05s !important}
+.mx-returned .mx-hero-brand{animation-delay:0s}
+.mx-returned .mx-hero-actions{animation-delay:.35s}
+.mx-returned .mx-hero-belt{animation-delay:.5s}
+@media (max-width: 900px){.mx-stickycol{position:static !important}.mx-hide-sm{display:none !important}}
+@media (prefers-reduced-motion: reduce){.mx-word,.mx-fade{animation:none;opacity:1;filter:none;transform:none}.mx-wipe,.mx-shine,.mx-marquee,.mx-glow::before,.mx-glow::after,.mx-pulse,.mx-spin,.mx-spin-r,.mx-float,.mx-twinkle{animation:none}.mx-js .mx-rv{opacity:1;transform:none;filter:none;transition:none}}
+.mx-chat{position:fixed;right:34px;bottom:34px;z-index:110;font-family:'Inter Tight',system-ui,sans-serif;color:#fafafa;-webkit-font-smoothing:antialiased}
+.mx-chat *{box-sizing:border-box}
+.mx-chat-fab{position:relative;width:70px;height:70px;border-radius:50%;border:0;background:#fafafa;color:#0a0a0a;padding:0;cursor:pointer;display:grid;place-items:center;box-shadow:0 16px 44px rgba(0,0,0,.5),0 0 0 7px rgba(255,255,255,.08);transition:transform .35s cubic-bezier(.2,.7,.1,1),box-shadow .35s}
+.mx-chat-fab:hover{transform:translateY(-3px) scale(1.05);box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 0 9px rgba(255,255,255,.12)}
+.mx-chat-fab.is-hello{animation:mx-chat-wave 1s cubic-bezier(.3,.7,.3,1) 2}
+@keyframes mx-chat-wave{0%,100%{transform:none}20%{transform:rotate(-12deg) scale(1.08)}40%{transform:rotate(10deg) scale(1.08)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+.mx-chat-fab:focus-visible,.mx-chat-x:focus-visible,.mx-chat-chip:focus-visible,.mx-chat-send:focus-visible,.mx-chat-act:focus-visible{outline:2px solid #fafafa;outline-offset:3px}
+.mx-chat-fab svg{position:absolute;transition:opacity .25s,transform .35s}
+.mx-chat-fab .mx-chat-xi{opacity:0;transform:rotate(-90deg) scale(.6)}
+.mx-chat.is-open .mx-chat-fab .mx-chat-ic{opacity:0;transform:scale(.6)}
+.mx-chat.is-open .mx-chat-fab .mx-chat-xi{opacity:1;transform:none}
+.mx-chat-dot{position:absolute;top:3px;right:3px;width:12px;height:12px;border-radius:50%;background:#22c55e;border:2px solid #fafafa}
+.mx-chat-dot::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid #22c55e;animation:mx-chat-ping 2s cubic-bezier(0,0,.2,1) infinite}
+@keyframes mx-chat-ping{75%,100%{transform:scale(2.2);opacity:0}}
+.mx-chat-badge{position:absolute;top:-4px;right:-4px;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:#ef4444;color:#fff;font-size:11px;font-weight:700;display:none;align-items:center;justify-content:center}
+.mx-chat.has-unread .mx-chat-badge{display:flex}
+.mx-chat.has-unread .mx-chat-dot,.mx-chat.is-open .mx-chat-dot{display:none}
+.mx-chat-tease{position:absolute;right:0;bottom:86px;width:max-content;max-width:280px;padding:14px 36px 14px 16px;border-radius:16px 16px 4px 16px;background:#fafafa;color:#0a0a0a;font-size:14px;line-height:1.35;box-shadow:0 14px 40px rgba(0,0,0,.45);cursor:pointer;opacity:0;transform:translateY(8px);pointer-events:none;transition:opacity .4s,transform .4s cubic-bezier(.2,.7,.1,1)}
+.mx-chat-tease.is-on{opacity:1;transform:none;pointer-events:auto}
+.mx-chat-tease button{position:absolute;top:6px;right:6px;width:22px;height:22px;border:0;border-radius:50%;background:transparent;color:#555;font-size:15px;line-height:1;cursor:pointer}
+.mx-chat-panel{position:absolute;right:0;bottom:88px;width:min(392px,calc(100vw - 24px));height:min(600px,calc(100vh - 150px));display:flex;flex-direction:column;overflow:hidden;border-radius:24px;background:#0a0a0a;border:1px solid #262626;box-shadow:0 30px 80px rgba(0,0,0,.65);transform-origin:100% 100%;opacity:0;transform:translateY(14px) scale(.96);pointer-events:none;visibility:hidden;transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.1,1),visibility 0s linear .45s}
+.mx-chat.is-open .mx-chat-panel{opacity:1;transform:none;pointer-events:auto;visibility:visible;transition:opacity .3s,transform .45s cubic-bezier(.2,.7,.1,1),visibility 0s}
+.mx-chat-head{display:flex;align-items:center;gap:12px;padding:16px 16px 14px;border-bottom:1px solid #1f1f1f;background:linear-gradient(180deg,#141414,#0a0a0a)}
+.mx-chat-av{position:relative;flex:none;width:40px;height:40px}
+.mx-chat-av img{width:40px;height:40px;border-radius:50%;border:1px solid #333;display:block}
+.mx-chat-av i{position:absolute;right:0;bottom:0;width:11px;height:11px;border-radius:50%;background:#22c55e;border:2px solid #0f0f0f}
+.mx-chat-name{font-size:15px;font-weight:600;letter-spacing:-.01em}
+.mx-chat-sub{font-size:12px;color:#8a8a8a;margin-top:2px}
+.mx-chat-x{margin-left:auto;width:34px;height:34px;border-radius:50%;border:1px solid #2a2a2a;background:transparent;color:#cfcfcf;cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
+.mx-chat-x:hover{background:#fafafa;color:#000}
+.mx-chat-log{flex:1;overflow-y:auto;padding:18px 14px 8px;display:flex;flex-direction:column;gap:10px;scrollbar-width:thin;scrollbar-color:#333 transparent;overscroll-behavior:contain}
+.mx-chat-msg{max-width:86%;padding:11px 14px;font-size:14px;line-height:1.5;white-space:pre-line;word-wrap:break-word;animation:mx-chat-in .35s cubic-bezier(.2,.7,.1,1) both}
+.mx-chat-msg.bot{align-self:flex-start;background:#171717;border:1px solid #232323;border-radius:18px 18px 18px 6px;color:#e8e8e8}
+.mx-chat-msg.me{align-self:flex-end;background:#fafafa;color:#0a0a0a;border-radius:18px 18px 6px 18px}
+@keyframes mx-chat-in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.mx-chat-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mx-chat-act{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 13px;border-radius:999px;border:0;background:#fafafa;color:#0a0a0a !important;font-family:inherit;font-size:13px;font-weight:600;text-decoration:none;cursor:pointer;transition:transform .2s}
+.mx-chat-act:hover{transform:translateY(-1px);color:#0a0a0a !important}
+.mx-chat-act.wa{background:#25D366;color:#04210f !important}
+.mx-chat-typing{align-self:flex-start;display:flex;gap:4px;padding:14px 16px;background:#171717;border:1px solid #232323;border-radius:18px 18px 18px 6px}
+.mx-chat-typing span{width:6px;height:6px;border-radius:50%;background:#8a8a8a;animation:mx-chat-bounce 1.2s infinite}
+.mx-chat-typing span:nth-child(2){animation-delay:.15s}.mx-chat-typing span:nth-child(3){animation-delay:.3s}
+@keyframes mx-chat-bounce{0%,60%,100%{transform:none;opacity:.5}30%{transform:translateY(-4px);opacity:1}}
+.mx-chat-chips{display:flex;gap:6px;overflow-x:auto;padding:8px 14px 10px;scrollbar-width:none}
+.mx-chat-chips::-webkit-scrollbar{display:none}
+.mx-chat-chip{flex:none;height:32px;padding:0 13px;border-radius:999px;border:1px solid #333;background:transparent;color:#e8e8e8;font-family:inherit;font-size:13px;cursor:pointer;white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+.mx-chat-chip:hover{background:#fafafa;color:#000;border-color:#fafafa}
+.mx-chat-form{display:flex;align-items:center;gap:8px;margin:0 12px 10px;padding:6px 6px 6px 16px;border:1px solid #2a2a2a;border-radius:999px;background:#111;transition:border-color .2s}
+.mx-chat-form:focus-within{border-color:#6e6e6e}
+.mx-chat-in{flex:1;min-width:0;height:36px;border:0;outline:0;background:transparent;color:#fafafa;font-family:inherit;font-size:14px}
+.mx-chat-in::placeholder{color:#6e6e6e}
+.mx-chat-send{flex:none;width:36px;height:36px;border-radius:50%;border:0;background:#fafafa;color:#000;cursor:pointer;display:grid;place-items:center;transition:opacity .2s,transform .2s}
+.mx-chat-send:disabled{opacity:.3;cursor:default}
+.mx-chat-send:not(:disabled):hover{transform:scale(1.06)}
+.mx-chat-foot{padding:0 14px 12px;text-align:center;font-size:11px;color:#6e6e6e}
+.mx-chat-foot a{color:#a3a3a3;text-decoration:underline;text-underline-offset:2px}
+@media (max-width:520px){.mx-chat{right:18px;bottom:18px}.mx-chat-fab{width:58px;height:58px}.mx-chat-tease{bottom:72px;max-width:250px;font-size:13px}.mx-chat-panel{right:0;bottom:70px;width:min(320px,calc(100vw - 48px));height:min(460px,calc(100vh - 140px));border-radius:20px}.mx-chat-head{padding:12px 12px 10px}.mx-chat-av,.mx-chat-av img{width:32px;height:32px}.mx-chat-name{font-size:14px}.mx-chat-sub{font-size:11px}.mx-chat-x{width:30px;height:30px}.mx-chat-log{padding:12px 10px 6px;gap:8px}.mx-chat-msg{font-size:13px;padding:9px 12px;max-width:90%}.mx-chat-chips{padding:6px 10px 8px}.mx-chat-chip{height:28px;padding:0 11px;font-size:12px}.mx-chat-form{margin:0 10px 8px;padding:4px 4px 4px 12px}.mx-chat-in{height:32px;font-size:16px}.mx-chat-send{width:32px;height:32px}.mx-chat-foot{padding:0 10px 9px;font-size:10px}.mx-chat-act{height:28px;font-size:12px;padding:0 11px}}
+.mx-chat-tease b{display:block;font-weight:600;margin-bottom:2px}
+@media (prefers-reduced-motion:reduce){.mx-chat *{animation:none !important;transition:none !important}}
+.mx-qz{position:relative;border:1px solid #262626;border-radius:34px;background:radial-gradient(90% 70% at 22% 40%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 60%),#06060b;padding:48px 52px 44px;overflow:hidden;isolation:isolate}
+.mx-qz-bg{position:absolute;top:0;left:0;bottom:0;width:60%;z-index:0;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,#000 55%,transparent);mask-image:linear-gradient(90deg,#000 55%,transparent)}
+.mx-qz.is-done .mx-qz-bg{right:0;width:auto;bottom:auto;height:560px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}
+.mx-qz-grid{position:relative;z-index:1}
+.mx-qz-bg canvas{position:absolute;top:0;left:0;width:100%;height:100%;display:block;image-rendering:pixelated;image-rendering:crisp-edges}
+.mx-qz-top{display:flex;align-items:center;justify-content:space-between;gap:16px;font-size:13px;color:#8a8a8a;letter-spacing:.04em}
+.mx-qz-top b{color:var(--acc);font-weight:600}
+.mx-qz-bar{height:4px;border-radius:99px;background:#1f1f1f;margin:14px 0 30px;overflow:hidden}
+.mx-qz-bar i{display:block;height:100%;border-radius:99px;background:var(--acc);transition:width .6s cubic-bezier(.2,.7,.1,1)}
+.mx-qz-body{animation:mx-qz-in .5s cubic-bezier(.2,.7,.1,1) both}
+.mx-qz-body.back{animation-name:mx-qz-back}
+@keyframes mx-qz-in{from{opacity:0;transform:translateX(24px)}to{opacity:1;transform:none}}
+@keyframes mx-qz-back{from{opacity:0;transform:translateX(-24px)}to{opacity:1;transform:none}}
+.mx-qz-q{margin:0;font-size:clamp(24px,2.6vw,34px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.mx-qz-sub{margin:8px 0 0;font-size:15px;color:#8a8a8a}
+.mx-qz-opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-top:26px}
+.mx-qz-opt{position:relative;display:flex;align-items:flex-start;gap:14px;min-height:76px;padding:16px 44px 16px 16px;border:1px solid #2a2a2a;border-radius:18px;background:rgba(17,17,17,.78);color:#fafafa;font-family:inherit;text-align:left;cursor:pointer;transition:border-color .25s,background .25s,transform .25s}
+.mx-qz-opt:hover{border-color:#555;transform:translateY(-2px)}
+.mx-qz-opt:focus-visible,.mx-qz-btn:focus-visible,.mx-qz-edit:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.mx-qz-key{flex:none;width:26px;height:26px;border-radius:8px;border:1px solid #333;display:grid;place-items:center;font-size:12px;font-weight:600;color:#a3a3a3;transition:all .25s}
+.mx-qz-opt strong{display:block;font-size:16px;font-weight:500;letter-spacing:-.01em}
+.mx-qz-opt small{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:#8a8a8a}
+.mx-qz-opt[aria-pressed="true"]{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 13%,rgba(17,17,17,.8))}
+.mx-qz-opt[aria-pressed="true"] .mx-qz-key{background:var(--acc);border-color:var(--acc);color:#000}
+.mx-qz-opt[aria-pressed="true"] .mx-qz-chk{opacity:1;transform:none}
+.mx-qz-chk{position:absolute;top:14px;right:14px;width:22px;height:22px;border-radius:50%;background:var(--acc);display:grid;place-items:center;opacity:0;transform:scale(.5);transition:all .25s}
+.mx-qz-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:30px;flex-wrap:wrap}
+.mx-qz-hint{font-size:13px;color:#6e6e6e}
+.mx-qz-btns{display:flex;gap:10px;margin-left:auto}
+.mx-qz-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:48px;padding:0 22px;border-radius:999px;border:1px solid #333;background:transparent;color:#fafafa !important;font-family:inherit;font-size:15px;font-weight:500;cursor:pointer;text-decoration:none;transition:background .25s,color .25s,opacity .25s,transform .25s}
+.mx-qz-btn:hover{background:#1a1a1a}
+.mx-qz-btn.pri{background:#fafafa;border-color:#fafafa;color:#000 !important}
+.mx-qz-btn.pri:hover{transform:translateY(-2px);background:#fff}
+.mx-qz-btn:disabled{opacity:.3;cursor:default;transform:none}
+.mx-qz-btn.wa{height:56px;padding:0 30px;font-size:16px;background:#25D366;border-color:#25D366;color:#04210f !important}
+.mx-qz-btn.wa:hover{background:#2be070;transform:translateY(-2px)}
+.mx-qz-done{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:30px}
+.mx-qz-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.mx-qz-done h3{margin:16px 0 10px;font-size:clamp(26px,2.8vw,38px);font-weight:500;letter-spacing:-.035em;line-height:1.08}
+.mx-qz-done p{margin:0;color:#a3a3a3;font-size:15px;line-height:1.55}
+.mx-qz-sum{list-style:none;margin:22px 0 0;padding:0;border-top:1px solid #1f1f1f}
+.mx-qz-sum li{display:flex;gap:12px;align-items:baseline;padding:11px 0;border-bottom:1px solid #1f1f1f;font-size:14px}
+.mx-qz-sum span{flex:none;width:92px;color:#6e6e6e}
+.mx-qz-sum em{flex:1;font-style:normal;color:#e8e8e8}
+.mx-qz-edit{border:0;background:none;color:#8a8a8a;font-family:inherit;font-size:12px;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+.mx-qz-edit:hover{color:var(--acc)}
+.mx-qz-pkg{margin-top:18px;padding:14px 16px;border-radius:16px;border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);background:color-mix(in srgb,var(--acc) 8%,transparent);font-size:14px;color:#e8e8e8}
+.mx-qz-pkg b{color:var(--acc);font-weight:600}
+.mx-qz-msg{display:flex;flex-direction:column;gap:12px;padding:20px;border-radius:22px;background:rgba(15,15,15,.86);border:1px solid #232323}
+.mx-qz-msg label{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#6e6e6e}
+.mx-qz-name,.mx-qz-text{width:100%;box-sizing:border-box;border:1px solid #2a2a2a;border-radius:14px;background:#141414;color:#fafafa;font-family:inherit;font-size:14px;outline:0;transition:border-color .2s}
+.mx-qz-name{height:44px;padding:0 14px}
+.mx-qz [tabindex="-1"]:focus{outline:none}
+.mx-qz-text{min-height:290px;padding:14px;line-height:1.55;resize:vertical}
+.mx-qz-name:focus,.mx-qz-text:focus{border-color:var(--acc)}
+.mx-qz-cta{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.mx-qz-cta-note{font-size:14px;color:#cfcfcf;line-height:1.5}
+.mx-qz-cta-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+@media (max-width:820px){.mx-qz{padding:24px 16px 22px;border-radius:26px}.mx-qz-bg,.mx-qz.is-done .mx-qz-bg{right:0;width:auto;bottom:auto;height:400px;-webkit-mask-image:linear-gradient(180deg,#000 55%,transparent);mask-image:linear-gradient(180deg,#000 55%,transparent)}.mx-qz-done{grid-template-columns:minmax(0,1fr)}.mx-qz-opts{grid-template-columns:minmax(0,1fr)}.mx-qz-btns{width:100%}.mx-qz-btns .mx-qz-btn{flex:1}}
+@media (prefers-reduced-motion:reduce){.mx-qz *{animation:none !important;transition:none !important}}
+.mx-qz-grid{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:44px;align-items:stretch}
+.mx-qz-sky{position:relative;min-height:480px}
+.mx-qz-cap{position:absolute;left:14px;right:14px;bottom:12px;font-family:ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:#cfcfcf;text-shadow:0 1px 0 #000}
+.mx-qz-cap::before{content:"✦ ";color:var(--acc)}
+.mx-qz-tag{position:absolute;left:14px;top:12px;font-family:ui-monospace,Menlo,monospace;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#6e6e6e}
+.mx-qz.is-done .mx-qz-grid{grid-template-columns:minmax(0,1fr);gap:26px}
+.mx-qz.is-done .mx-qz-sky{min-height:380px}
+@media (max-width:820px){.mx-qz-grid{grid-template-columns:minmax(0,1fr);gap:20px}.mx-qz-sky{min-height:260px}.mx-qz.is-done .mx-qz-sky{min-height:260px}}
+@media (max-width:600px){
+.mx-navbar{flex-wrap:nowrap !important;gap:8px !important;min-height:56px !important;padding:6px 6px 6px 16px !important;margin-top:12px !important;width:calc(100% - 24px) !important}
+.mx-navlogo{gap:7px !important;font-size:13px !important;letter-spacing:.12em !important;min-width:0;flex:0 1 auto}
+.mx-navlogo img{height:22px !important}
+.mx-navr{gap:6px !important;flex:none}
+.mx-navr .mx-theme{width:38px;height:38px}
+.mx-navr .mx-theme svg{width:16px;height:16px}
+.mx-navcta{height:40px !important;padding:0 5px 0 14px !important;gap:8px !important;font-size:13px !important;white-space:nowrap}
+.mx-navcta .mx-arrow{width:28px;height:28px}
+}
+@media (max-width:360px){.mx-navlogo .mx-roll-in{display:none}}
+@media (max-width:600px){
+#proof,#reviews,#work,#brief,#spotlight,#services,#team,#faq{padding-top:84px !important;padding-bottom:90px !important;padding-left:16px !important;padding-right:16px !important}
+#contact{padding:100px 16px 120px !important}
+h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
+#hero-h{font-size:40px !important}
+#top>div[style*="max-width: 980px"]{gap:18px !important}
+.mx-root section p{font-size:15.5px !important;line-height:1.5 !important}
+.mx-root section blockquote{font-size:16px !important}
+.mx-tag{font-size:10.5px;padding:6px 12px;gap:8px}
+.mx-btn{height:46px !important;font-size:15px !important;padding:0 6px 0 20px !important;gap:10px !important}
+.mx-btn .mx-arrow{width:34px;height:34px}
+.mx-btn-glass{padding:0 20px 0 6px !important}
+.mx-glow{transform:scale(.88)}
+.mx-hbtn{height:46px;min-width:124px;padding:0 22px;font-size:15px}
+.mx-faq-q{font-size:17px !important;min-height:60px !important}
+.mx-qz-q{font-size:22px}
+.mx-qz-opt{min-height:0;padding:13px 40px 13px 13px}
+.mx-qz-opts{gap:9px;margin-top:18px}
+.mx-qz-sky{min-height:240px}
+}
+@media (max-width:600px){
+#proof h2[id$="-h"]{font-size:32px !important}
+.mx-stats{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:10px !important}
+.mx-stats>div{padding-top:16px !important;gap:8px !important}
+.mx-stats svg{width:20px;height:20px}
+.mx-stats .mx-stat-num{font-size:34px !important;letter-spacing:-.04em !important}
+.mx-stats .mx-stat-lbl{font-size:12px !important;line-height:1.35;color:#a3a3a3 !important}
+#proof>div[style*="max-width: 1240px"]{gap:34px !important}
+}
+@media (max-width:600px){
+.mx-revrow{display:grid !important;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 8px !important;margin:22px auto 0 !important;padding:0 !important;width:100%;max-width:316px;box-sizing:border-box}
+.mx-revrow>figure{width:auto !important;max-width:none !important;padding:11px 12px !important;border-radius:14px !important}
+.mx-revrow>figure:nth-child(even){margin-top:20px !important}
+.mx-revrow>figure:nth-child(3){margin-top:-14px !important}
+.mx-revrow>figure:nth-child(5){grid-column:1 / -1;justify-self:center;width:58% !important;margin-top:-6px !important}
+.mx-root section .mx-revrow blockquote{font-size:11.5px !important;line-height:1.4 !important}
+.mx-revrow figcaption{margin-top:9px !important;font-size:9.5px !important;gap:6px !important;line-height:1.3}
+.mx-revrow figcaption img{width:22px;height:22px}
+.mx-revrow .mx-btn{height:32px !important;font-size:12px !important;padding:0 3px 0 12px !important;gap:8px !important}
+.mx-revrow .mx-btn .mx-arrow{width:24px;height:24px}
+}
+.mx-reelbox{grid-template-columns:minmax(0,1fr)}
+.mx-reelbox .mx-post{min-width:0}
+.mx-row-v{scrollbar-width:none}
+.mx-row-v::-webkit-scrollbar{display:none}
+.mx-swipebar{display:none;position:relative;height:3px;margin-top:14px;border-radius:3px;background:#1f1f1f;overflow:hidden}
+.mx-swipebar i{position:absolute;top:0;left:0;height:100%;width:30%;border-radius:3px;background:var(--acc);transition:transform .12s linear}
+@media (max-width:1080px){.mx-row-v-bar{display:block}}
+@media (max-width:600px){
+.mx-reelbox{padding:16px !important;border-radius:22px !important;gap:40px !important}
+.mx-row-v{grid-auto-columns:58% !important;gap:10px !important;scroll-padding:0}
+.mx-row-h{grid-template-columns:minmax(0,1fr) !important;gap:22px !important}
+.mx-reelbox h3{font-size:22px !important}
+.mx-reelbox .mx-cap{font-size:12.5px !important}
+}
+@media (max-width:600px){
+#method h2[id$="-h"]{font-size:30px !important}
+#method .mx-deco svg{display:none}
+#method .mx-tag{font-size:10px}
+#method>div>div[style*="max-width: 1240px"]{gap:14px !important}
+#method>div>div>div:first-child>div:last-child p{display:none}
+#method>div>div>div:first-child{gap:12px !important;align-items:flex-start !important}
+#method>div>div>div:first-child{gap:12px !important}
+#method>div>div>div:first-child>div{gap:10px !important}
+#method .mx-btn-sm{height:36px !important;font-size:13px !important}
+#method .mx-btn-sm .mx-arrow{width:26px;height:26px}
+.mx-steps{gap:10px 14px !important}
+.mx-steps li{gap:4px !important}
+.mx-steps h3{font-size:15px !important}
+.mx-steps li>span:nth-child(2){font-size:10px !important;margin-top:4px !important}
+}
+@media (max-width:900px) and (min-width:601px){
+.mx-min,.mx-mout{width:150px !important}
+}
+@media (max-width:600px){
+#method>div>div>div:first-child>div:last-child p{display:block !important;font-size:12.5px !important;line-height:1.45 !important}
+#method>div>div>div:first-child>div:last-child{max-width:none !important}
+#method .mx-flow{min-width:6px;margin:0 3px}
+#method .mx-flow::after{width:4px;height:4px;top:-1.5px}
+.mx-min{width:84px !important;min-width:0;overflow:hidden;padding:8px 7px !important;border-radius:11px !important;gap:5px !important}
+.mx-min>span:first-child{font-size:7.5px !important;letter-spacing:.16em !important}
+.mx-min>span:nth-child(2){font-size:11px !important;line-height:1.15}
+.mx-min>div{gap:3px !important;font-size:7px !important}
+.mx-mout{width:86px !important;gap:5px !important}
+.mx-mout>span{font-size:7.5px !important;letter-spacing:.16em !important;padding-left:2px !important}
+.mx-mout>div{gap:4px !important;padding:6px 5px !important;border-radius:9px !important;overflow:hidden}
+.mx-mout>div>span:first-child{width:12px !important;height:12px !important}
+.mx-mout>div>span:first-child>span{transform:scale(.55)}
+.mx-mout>div>span:nth-child(2){font-size:8.8px !important;white-space:nowrap}
+.mx-mout>div>span:nth-child(3){font-size:6.5px !important}
+.mx-mhex>div{gap:3px !important}
+.mx-mhex>div>span:first-child{font-size:7px !important;letter-spacing:.14em !important}
+.mx-mfly{font-size:21px !important}
+#method .mx-steps{grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:8px !important}
+#method .mx-steps li{gap:3px !important}
+#method .mx-steps h3{font-size:11.5px !important;line-height:1.2}
+#method .mx-steps li>span:nth-child(2){font-size:8.5px !important;margin-top:3px !important}
+#method .mx-steps p{display:block !important;font-size:9px !important;line-height:1.4 !important}
+}
+/* perf: card glows only spin while hovered (they are invisible otherwise) */
+.mx-vcard::before,.mx-vcard::after{animation-play-state:paused}
+.mx-vcard:hover::before,.mx-vcard:hover::after{animation-play-state:running}
+/* perf on phones: drop the costliest GPU effects, keep the look */
+@media (max-width:760px),(hover:none){
+.mx-hlogo{transform:translate3d(-50%,calc(var(--p,0) * 160px),0) !important;will-change:transform}
+.mx-hlogo-blur{display:none}
+.mx-hlogo .mx-shine{display:none}
+.mx-grain{display:none}
+.mx-vcard::before,.mx-vcard::after{display:none}
+.mx-glow::before,.mx-glow::after{animation:none}
+.mx-btn-glass{-webkit-backdrop-filter:blur(6px) !important;backdrop-filter:blur(6px) !important}
+.mx-navbar{-webkit-backdrop-filter:blur(14px) !important;backdrop-filter:blur(14px) !important}
+.mx-js .mx-rv{filter:none}
+.mx-word,.mx-hw{filter:none}
+@keyframes mx-word{to{opacity:1;transform:none}}
+@keyframes mx-hw{to{opacity:1;transform:none}}
+}
+@media (max-width:600px){
+.mx-teamwrap{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:10px !important;align-items:center !important}
+.mx-teamcol{gap:16px !important;max-width:none !important;min-width:0}
+.mx-teammid{max-width:none !important;gap:12px !important;min-width:0}
+.mx-teammid h2[id$="-h"]{font-size:26px !important}
+.mx-root section .mx-teammid p{font-size:12px !important;line-height:1.45 !important}
+.mx-teammid .mx-tag{font-size:9px;padding:5px 9px}
+.mx-teammid .mx-glow{transform:scale(.78);margin-top:0 !important}
+.mx-teamcol .mx-role{padding:12px 6px !important;gap:7px !important;border-radius:14px !important}
+.mx-teamcol .mx-role svg{width:22px;height:22px}
+.mx-teamcol .mx-role span{font-size:11px !important;line-height:1.2}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<template id="dc-template">
+<div ref="{{setRoot}}" class="mx-root {{jsClass}} {{themeClass}} {{modeClass}}" style="background: #000000; color: #fafafa; font-family: 'Inter Tight', system-ui, sans-serif; font-size: 16px; min-height: 100%; overflow-x: clip">
+
+<div aria-hidden="true" class="mx-progress" style="position: fixed; top: 0; left: 0; right: 0; height: 2px; z-index: 60; background: #fafafa; transform-origin: 0 50%; transform: scaleX(var(--page, 0))"></div>
+
+<svg aria-hidden="true" width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden">
+  <defs>
+    <symbol id="mx-hexset" viewBox="-110 -110 220 220">
+      <g fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round">
+        <polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" vector-effect="non-scaling-stroke"></polygon>
+        <polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" transform="rotate(6) scale(0.84)" opacity="0.8" vector-effect="non-scaling-stroke"></polygon>
+        <polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" transform="rotate(12) scale(0.68)" opacity="0.6" vector-effect="non-scaling-stroke"></polygon>
+        <polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" transform="rotate(18) scale(0.52)" opacity="0.45" vector-effect="non-scaling-stroke"></polygon>
+        <polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" transform="rotate(24) scale(0.36)" opacity="0.3" vector-effect="non-scaling-stroke"></polygon>
+      </g>
+      <g fill="currentColor">
+        <circle cx="0" cy="-100" r="2.4"></circle>
+        <circle cx="86.6" cy="50" r="2.4"></circle>
+        <circle cx="-86.6" cy="50" r="2.4"></circle>
+      </g>
+    </symbol>
+    <symbol id="mx-hex" viewBox="-110 -110 220 220">
+      <polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" fill="none" stroke="currentColor" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke"></polygon>
+    </symbol>
+    <filter id="mx-liquid" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.009 0.014" numOctaves="2" seed="7" result="noise"></feTurbulence>
+      <feGaussianBlur in="noise" stdDeviation="2.5" result="soft"></feGaussianBlur>
+      <feDisplacementMap in="SourceGraphic" in2="soft" scale="46" xChannelSelector="R" yChannelSelector="G"></feDisplacementMap>
+    </filter>
+    <symbol id="mx-plus" viewBox="0 0 14 14">
+      <path d="M7 0v14M0 7h14" fill="none" stroke="currentColor" stroke-width="1"></path>
+    </symbol>
+  </defs>
+</svg>
+
+<sc-if value="{{showIntro}}" hint-placeholder-val="{{ false }}">
+<div class="mx-intro" aria-hidden="true">
+  <div class="mx-intro-cells"><span style="animation-delay: 972ms"></span><span style="animation-delay: 1010ms"></span><span style="animation-delay: 1048ms"></span><span style="animation-delay: 934ms"></span><span style="animation-delay: 820ms"></span><span style="animation-delay: 1086ms"></span><span style="animation-delay: 896ms"></span><span style="animation-delay: 858ms"></span><span style="animation-delay: 1124ms"></span></div>
+  <span class="mx-intro-gl" style="left: 33.333%; top: 0; bottom: 0; width: 1px"></span><span class="mx-intro-gl" style="left: 66.666%; top: 0; bottom: 0; width: 1px"></span><span class="mx-intro-gl" style="top: 33.333%; left: 0; right: 0; height: 1px"></span><span class="mx-intro-gl" style="top: 66.666%; left: 0; right: 0; height: 1px"></span>
+  <span class="mx-intro-logo"><span class="mx-logo" style="display: block; width: 100%; height: 100%; background: #ffffff"></span></span>
+</div>
+</sc-if>
+<div class="mx-home">
+  <div class="mx-cursor" aria-hidden="true"><span class="mx-cur-glow"></span><span class="mx-cur-hex"><svg width="100%" height="100%" viewBox="-110 -110 220 220"><polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" fill="none" stroke="currentColor" stroke-width="6" stroke-linejoin="round"></polygon></svg></span><span class="mx-cur-dot"></span></div>
+<section id="home" data-mx-scroll="none" aria-labelledby="home-h" class="mx-hero" style="position: relative; min-height: {{heroH}}px; overflow: hidden; display: flex; flex-direction: column; isolation: isolate">
+  <div class="mx-reel" aria-hidden="true">
+    <div class="mx-reel-fallback"></div>
+    <sc-if value="{{hasReel}}" hint-placeholder-val="{{ false }}">
+      <video dcx-src="{{heroVideo}}" muted="{{ true }}" autoplay="{{ true }}" loop="{{ true }}" playsinline="{{ true }}" preload="auto"></video>
+    </sc-if>
+    <div class="mx-grain"></div>
+  </div>
+  <div style="position: relative; z-index: 2; flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(32px, 4vw, 48px); text-align: center; padding: 72px 20px 40px">
+    <div class="mx-hero-brand" aria-hidden="true"><span class="mx-logo" style="display: block; width: 34px; height: 47px; background: #fafafa"></span><span>MOXIFY</span></div>
+    <div style="position: relative">
+      <h1 id="home-h" class="mx-hero-title">
+        <span class="mx-hw" style="animation-delay: 1.45s">Everything</span> <span class="mx-hw" style="animation-delay: 1.53s">in</span><br>
+        <span class="mx-hw mx-serif" style="animation-delay: 1.65s; font-size: 1.08em">Motion.</span>
+      </h1>
+    </div>
+    <div class="mx-hero-actions">
+      <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-hbtn mx-hbtn-primary" style="text-decoration: none"><span class="mx-hroll"><span data-label="Let's talk">Let's talk</span></span></a>
+      <button type="button" onClick="{{go.site}}" class="mx-hbtn mx-hbtn-ghost"><span>Explore</span></button>
+    </div>
+  </div>
+  <div class="mx-hero-belt" style="position: relative; z-index: 2; padding: clamp(18px, 3.6vw - 10px, 38px) 0">
+    <div class="mx-belt-mask">
+      <div class="mx-belt-track">
+        <sc-for list="{{belt}}" as="b" hint-placeholder-count="16">
+          <span class="mx-belt-item">{{b.label}}<span aria-hidden="true" style="margin-left: clamp(28px, 4vw, 56px); opacity: 0.4">✦</span></span>
+        </sc-for>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="home-dir" aria-label="Explore Moxify" style="position: relative; background: #000; border-top: 1px solid #1a1a1a">
+  <div style="max-width: 1320px; margin: 0 auto; box-sizing: border-box; padding: clamp(48px, 7vh, 80px) clamp(16px, 4vw, 48px) clamp(40px, 6vh, 64px)">
+    <div class="mx-dir">
+      <div>
+        <a href="#home" style="display: inline-flex; align-items: center; gap: 0.45em; color: #fafafa; text-decoration: none; font-size: clamp(24px, 1.4vw + 14px, 36px); font-weight: 600; letter-spacing: -0.03em; line-height: 1"><span class="mx-logo" aria-hidden="true" style="display: block; width: 0.6em; height: 0.82em; background: #fafafa"></span>Moxify</a>
+        <div style="margin-top: clamp(20px, 2vw, 28px); display: grid; gap: 14px">
+          <p class="mx-dir-meta">Video editing, nothing else.</p>
+          <p class="mx-dir-meta">Raw footage in. Ready-to-upload videos out.</p>
+          <p class="mx-dir-meta">[YOUR EMAIL]</p>
+        </div>
+      </div>
+      <nav class="mx-dir-col" aria-label="Services">
+        <h3>Services</h3>
+        <ul>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.services}}">Podcasting</button></li>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.services}}">Founder’s Brand</button></li>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.services}}">Launch Video</button></li>
+        </ul>
+      </nav>
+      <nav class="mx-dir-col" aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.work}}">Work</button></li>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.method}}">The Moxify method</button></li>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.reviews}}">Reviews</button></li>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.spotlight}}">Spotlight</button></li>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.faq}}">FAQ</button></li>
+        </ul>
+      </nav>
+      <nav class="mx-dir-col" aria-label="Contact">
+        <h3>Contact</h3>
+        <ul>
+          <li><a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-dir-link" style="text-decoration: none">Let's talk</a></li>
+          <li><button type="button" class="mx-dir-link" onClick="{{go.contact}}">Email</button></li>
+          <li><a href="#" class="mx-dir-link">[Instagram]</a></li>
+        </ul>
+      </nav>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<div class="mx-site">
+<header style="position: sticky; top: 0; z-index: 50; height: 0; display: flex; justify-content: center">
+  <nav aria-label="Main" class="mx-fade mx-glass mx-navbar" style="margin-top: 16px; width: min(900px, calc(100% - 32px)); box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 20px; min-height: 60px; padding: 7px 7px 7px 22px; border-radius: 999px; background: linear-gradient(135deg, rgba(255,255,255,0.16), rgba(255,255,255,0.04) 45%, rgba(255,255,255,0.09)), rgba(14,14,14,0.5); backdrop-filter: blur(28px) saturate(180%); -webkit-backdrop-filter: blur(28px) saturate(180%); border: 1px solid rgba(255,255,255,0.1); box-shadow: inset 0 1px 0 rgba(255,255,255,0.35), inset 0 0 30px rgba(255,255,255,0.04), 0 20px 50px -20px rgba(0,0,0,0.7); animation-delay: 0.1s">
+    <a href="#top" class="mx-roll mx-navlogo" style="gap: 10px; font-weight: 600; letter-spacing: 0.15em; font-size: 15px">
+      <img src="assets/b/959e2935e246aa4d9b37709bbb1b0455.svg" alt="" style="height: 28px; width: auto; display: block">
+      <span class="mx-roll-in"><span>MOXIFY</span><span aria-hidden="true">MOXIFY</span></span>
+    </a>
+    <div class="mx-hide-sm" style="display: flex; align-items: center; gap: 30px; font-size: 15px">
+      <a href="#work" class="mx-roll"><span class="mx-roll-in"><span>Work</span><span aria-hidden="true">Work</span></span></a>
+      <a href="#method" class="mx-roll"><span class="mx-roll-in"><span>Method</span><span aria-hidden="true">Method</span></span></a>
+      <a href="#reviews" class="mx-roll"><span class="mx-roll-in"><span>Reviews</span><span aria-hidden="true">Reviews</span></span></a>
+      <a href="#services" class="mx-roll"><span class="mx-roll-in"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a>
+    </div>
+    <div class="mx-navr" style="display: flex; align-items: center; gap: 10px">
+    <button type="button" class="mx-theme mx-back" onClick="{{goHome}}" aria-label="Back to the start page" title="Back to the start page">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"></path></svg>
+    </button>
+    <button type="button" class="mx-theme" onClick="{{toggleTheme}}" aria-label="{{themeLabel}}" title="{{themeLabel}}">
+      <sc-if value="{{isDark}}" hint-placeholder-val="{{ true }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+      </sc-if>
+      <sc-if value="{{isLight}}" hint-placeholder-val="{{ false }}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a7 7 0 0 0 11 11z"></path></svg>
+      </sc-if>
+    </button>
+    <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-btn mx-btn-sm mx-navcta" style="height: 46px; padding: 0 6px 0 20px">Let's talk<span class="mx-arrow" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    </div>
+  </nav>
+</header>
+
+<section id="top" data-mx-scroll="hero" aria-labelledby="hero-h" style="position: relative; height: {{heroH}}px; overflow: hidden; display: flex; align-items: center; justify-content: center">
+  <sc-if value="{{showDots}}" hint-placeholder-val="{{ true }}">
+    <div class="mx-dots" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0"></div>
+  </sc-if>
+  <div aria-hidden="true" class="mx-hlogo" style="position: absolute; left: 50%; top: 9%; width: {{logoW}}px; height: {{logoH}}px; transform: translate3d(-50%, calc(var(--p, 0) * 160px), 0) scale(calc(1 + var(--p, 0) * 0.1)); transform-origin: 50% 0">
+    <div class="mx-hlogo-blur" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; filter: blur(70px); opacity: 0.22">
+      <div class="mx-logo" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: #fafafa"></div>
+    </div>
+    <div class="mx-wipe" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0">
+      <div class="mx-logo" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(255,255,255,{{logoA}}) 0%, rgba(255,255,255,0.05) 70%)"></div>
+      <div class="mx-logo mx-shine" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0"></div>
+    </div>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 0; right: 0; bottom: 0; height: 45%; background: linear-gradient(180deg, rgba(0,0,0,0), #000000 92%)"></div>
+
+  <div style="position: relative; max-width: 980px; padding: 0 20px; box-sizing: border-box; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 28px; opacity: calc(1 - var(--p, 0) * 1.7); transform: translateY(calc(var(--p, 0) * -70px))">
+    <span class="mx-tag mx-fade" style="animation-delay: 0.3s"><span class="mx-pulse" aria-hidden="true"></span>Video editing studio</span>
+    <h1 id="hero-h" style="margin: 0; font-size: clamp(44px, 7vw, 104px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em">
+      <span class="mx-word" style="animation-delay: 0.45s">We</span> <span class="mx-word" style="animation-delay: 0.53s">turn</span> <span class="mx-word" style="animation-delay: 0.61s">raw</span> <span class="mx-word" style="animation-delay: 0.69s">footage</span><br>
+      <span class="mx-word" style="animation-delay: 0.77s">into</span> <span class="mx-word" style="animation-delay: 0.85s">videos</span> <span class="mx-word mx-serif" style="animation-delay: 0.97s; font-size: 1.1em">people can’t skip.</span>
+    </h1>
+    <p class="mx-fade" style="margin: 0; max-width: 560px; font-size: 18px; line-height: 1.55; color: #a3a3a3; animation-delay: 1.2s">Short form, podcast trailers and long form edits for creators, podcasts and brands. Cut for retention, built to grow.</p>
+    <div class="mx-fade" style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; animation-delay: 1.35s">
+      <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-btn mx-btn-glass"><span class="mx-arrow" aria-hidden="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span>Let's talk</a>
+      <a href="#work" class="mx-glow"><span class="mx-glow-text">See our work</span></a>
+    </div>
+  </div>
+
+  <div aria-hidden="true" class="mx-fade" style="position: absolute; bottom: 28px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 10px; font-size: 11px; letter-spacing: 0.24em; color: #8a8a8a; animation-delay: 1.6s">
+    <span>SCROLL</span>
+    <span style="width: 1px; height: 44px; background: linear-gradient(180deg, #fafafa, rgba(255,255,255,0))"></span>
+  </div>
+</section>
+
+<section id="proof" data-mx-scroll="none" aria-labelledby="proof-h" style="position: relative; padding: 120px 20px 110px; border-top: 1px solid #1a1a1a">
+  <div class="mx-deco" aria-hidden="true">
+    <div class="mx-dotpatch mx-hide-sm" style="position: absolute; right: 40px; top: 60px; width: 200px; height: 200px; color: rgba(255,255,255,0.35)"></div>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 8%; top: 70px; color: #fafafa"><use href="#mx-plus"></use></svg>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; right: 14%; bottom: 60px; color: #fafafa; animation-delay: 1.5s"><use href="#mx-plus"></use></svg>
+  </div>
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 56px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px">
+      <h2 id="proof-h" class="mx-rv" style="margin: 0; font-size: clamp(32px, 3.6vw, 52px); font-weight: 500; line-height: 1.04; letter-spacing: -0.035em; max-width: 620px">Proof, <span class="mx-serif" style="font-size: 1.1em">not promises.</span></h2>
+      <p class="mx-rv" style="margin: 0; max-width: 380px; font-size: 16px; line-height: 1.55; color: #a3a3a3">Numbers from the videos we’ve edited for creators, podcasts and brands.</p>
+    </div>
+    <div class="mx-stats" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px">
+      <sc-for list="{{stats}}" as="s" hint-placeholder-count="3">
+        <div class="mx-rv" style="transition-delay: {{s.delay}}ms; border-top: 1px solid #2a2a2a; padding-top: 28px; display: flex; flex-direction: column; gap: 14px">
+          <svg width="28" height="28" aria-hidden="true" style="color: #8a8a8a"><use href="#mx-hex" width="100%" height="100%"></use></svg>
+          <span class="mx-stat-num" style="font-size: clamp(56px, 6.4vw, 96px); font-weight: 500; line-height: 0.95; letter-spacing: -0.05em">{{s.value}}</span>
+          <span class="mx-stat-lbl" style="font-size: 18px; color: #cfcfcf">{{s.label}}</span>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="reviews" data-mx-scroll="pass" aria-labelledby="reviews-h" style="--acc: #FF4D8D; background: #000000; padding: 150px 20px 170px; border-radius: 40px 40px 0 0; margin-top: -40px; position: relative">
+  <div class="mx-deco" aria-hidden="true">
+    <span class="mx-serif mx-hide-sm" style="position: absolute; left: 4%; top: 40px; font-size: 360px; line-height: 1; color: rgba(255,255,255,0.07); transform: translateY(calc((var(--q, 0.5) - 0.5) * -120px))">“</span>
+    <span class="mx-serif mx-hide-sm" style="position: absolute; right: 4%; bottom: -120px; font-size: 360px; line-height: 1; color: rgba(255,255,255,0.07); transform: translateY(calc((var(--q, 0.5) - 0.5) * 120px))">”</span>
+    <div class="mx-hide-sm" style="position: absolute; left: -150px; bottom: 90px; width: 360px; height: 360px; color: #fafafa; opacity: 0.4; transform: rotate(calc(var(--q, 0.5) * 80deg)); -webkit-mask-image: linear-gradient(45deg, #000 10%, transparent 75%); mask-image: linear-gradient(45deg, #000 10%, transparent 75%)">
+      <svg class="mx-spin" width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hexset" width="100%" height="100%"></use></svg>
+    </div>
+    <div class="mx-hide-sm mx-float" style="position: absolute; right: 7%; top: 120px; width: 90px; height: 90px; color: #fafafa; opacity: 0.5">
+      <svg width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hex" width="100%" height="100%"></use></svg>
+    </div>
+    <div class="mx-hide-sm mx-float" style="position: absolute; right: 11%; top: 230px; width: 40px; height: 40px; color: #fafafa; opacity: 0.35; animation-delay: 2s">
+      <svg width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hex" width="100%" height="100%"></use></svg>
+    </div>
+    <span class="mx-vtext mx-hide-sm" style="position: absolute; right: 30px; top: 50%; color: #6e6e6e">Reviews ✦ Moxify</span>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 22%; top: 120px; color: #fafafa"><use href="#mx-plus"></use></svg>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 12%; top: 58%; color: #fafafa; animation-delay: 1.4s"><use href="#mx-plus"></use></svg>
+  </div>
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 28px">
+    <span class="mx-tag mx-rv">Reviews</span>
+    <h2 id="reviews-h" class="mx-rv" style="margin: 0; text-align: center; font-size: clamp(40px, 5.4vw, 76px); font-weight: 500; line-height: 1; letter-spacing: -0.04em">What clients <span class="mx-serif" style="font-size: 1.1em">say</span></h2>
+    <div class="mx-revrow" style="margin-top: 56px; display: flex; flex-wrap: wrap; justify-content: center; gap: 28px">
+      <figure style="margin: 0; width: 300px; max-width: 100%; box-sizing: border-box; padding: 30px; border-radius: 22px; background: #fafafa; color: #0a0a0a; transform: translateY(calc((1 - var(--p, 1)) * 220px + 10px)) rotate(calc(var(--p, 1) * -6deg))">
+        <blockquote style="margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: -0.01em">“Fast turnaround and clean, punchy edits. <strong style="font-weight: 600; background: linear-gradient(180deg, transparent 58%, rgba(0,0,0,0.12) 58%)">My short-form content finally looks the way I pictured it.</strong>”</blockquote>
+        <figcaption style="margin-top: 22px; font-size: 14px; display: flex; align-items: center; gap: 12px"><img src="assets/b/9a9872d50513a5205edb2a0d15e7f9b9.jpg" alt="" width="40" height="40" style="flex: none; border-radius: 50%; object-fit: cover"><span><strong style="font-weight: 600">Mitch Feinstein</strong><br><span style="color: #555555">@mitchfeinstein · Short form</span></span></figcaption>
+      </figure>
+      <figure style="margin: 0; width: 300px; max-width: 100%; box-sizing: border-box; padding: 30px; border-radius: 22px; background: #111111; border: 1px solid #2a2a2a; color: #a3a3a3; transform: translateY(calc((1 - var(--p, 1)) * 300px - 18px)) rotate(calc(var(--p, 1) * 3deg))">
+        <blockquote style="margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: -0.01em">“They turn my raw clips into reels <strong style="font-weight: 500; color: #fafafa">people actually watch.</strong> Easy to work with every single time.”</blockquote>
+        <figcaption style="margin-top: 22px; font-size: 14px; display: flex; align-items: center; gap: 12px"><img src="assets/b/4e4cedb6d65eda63f2ac7068c687d783.jpg" alt="" width="40" height="40" style="flex: none; border-radius: 50%; object-fit: cover"><span><strong style="font-weight: 600; color: #fafafa">Juan Guerra Auto Sales</strong><br><span style="color: #a3a3a3">@juanguerraautosales · Short form</span></span></figcaption>
+      </figure>
+      <figure style="margin: 0; width: 300px; max-width: 100%; box-sizing: border-box; padding: 30px; border-radius: 22px; background: #fafafa; color: #0a0a0a; transform: translateY(calc((1 - var(--p, 1)) * 380px + 24px)) rotate(calc(var(--p, 1) * -2deg))">
+        <blockquote style="margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: -0.01em">“Great communication and sharp edits. <strong style="font-weight: 600; background: linear-gradient(180deg, transparent 58%, rgba(0,0,0,0.12) 58%)">Every short felt on-brand from the first draft.</strong>”</blockquote>
+        <figcaption style="margin-top: 22px; font-size: 14px; display: flex; align-items: center; gap: 12px"><img src="assets/b/d906b663a6112363f7d4d8bba24f9925.jpg" alt="" width="40" height="40" style="flex: none; border-radius: 50%; object-fit: cover"><span><strong style="font-weight: 600">Aslynda</strong><br><span style="color: #555555">@aslynda_tm · Short form</span></span></figcaption>
+      </figure>
+      <figure style="margin: 0; width: 300px; max-width: 100%; box-sizing: border-box; padding: 30px; border-radius: 22px; background: #111111; border: 1px solid #2a2a2a; color: #a3a3a3; transform: translateY(calc((1 - var(--p, 1)) * 260px - 6px)) rotate(calc(var(--p, 1) * 5deg))">
+        <blockquote style="margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: -0.01em">“Our episodes come back clean, tight and ready to post. <strong style="font-weight: 500; color: #fafafa">It saves us hours every week.</strong>”</blockquote>
+        <figcaption style="margin-top: 22px; font-size: 14px; display: flex; align-items: center; gap: 12px"><img src="assets/b/df64f3ac861d2a271cb9912784082693.jpg" alt="" width="40" height="40" style="flex: none; border-radius: 50%; object-fit: cover"><span><strong style="font-weight: 600; color: #fafafa">True Hustle Podcast</strong><br><span style="color: #a3a3a3">@truehustlepodcast · Podcast</span></span></figcaption>
+      </figure>
+      <figure style="margin: 0; width: 300px; max-width: 100%; box-sizing: border-box; padding: 30px; border-radius: 22px; background: #fafafa; color: #0a0a0a; transform: translateY(calc((1 - var(--p, 1)) * 340px + 14px)) rotate(calc(var(--p, 1) * -4deg))">
+        <blockquote style="margin: 0; font-size: 19px; line-height: 1.45; letter-spacing: -0.01em">Your channel could be <strong style="font-weight: 600; background: linear-gradient(180deg, transparent 58%, rgba(0,0,0,0.12) 58%)">the next one on this wall.</strong></blockquote>
+        <figcaption style="margin-top: 22px; font-size: 14px"><a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-btn mx-btn-sm mx-btn-ink" style="text-decoration: none">Let's talk<span class="mx-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+
+<section id="work" data-mx-scroll="none" aria-labelledby="work-h" style="--acc: #FF6B35; position: relative; padding: 140px 20px 150px; border-top: 1px solid #1a1a1a">
+  <div class="mx-deco" aria-hidden="true">
+    <div class="mx-hide-sm" style="position: absolute; left: -190px; top: 180px; width: 440px; height: 440px; color: #fafafa; opacity: 0.5; transform: translateY(calc((var(--q, 0.5) - 0.5) * -180px)) rotate(calc(var(--q, 0.5) * 60deg)); -webkit-mask-image: linear-gradient(90deg, #000 10%, transparent 80%); mask-image: linear-gradient(90deg, #000 10%, transparent 80%)">
+      <svg class="mx-spin" width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hexset" width="100%" height="100%"></use></svg>
+    </div>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; right: 12%; top: 110px; color: #fafafa"><use href="#mx-plus"></use></svg>
+  </div>
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; text-align: center">
+    <span class="mx-tag mx-rv">Our reel</span>
+    <h2 id="work-h" class="mx-rv" style="margin: 18px 0 0; font-size: clamp(48px, 8.4vw, 120px); font-weight: 500; line-height: 0.98; letter-spacing: -0.05em">Featured <span class="mx-serif" style="font-size: 1.08em">projects</span><sup style="margin-left: 0.1em; font-size: 0.22em; font-weight: 400; letter-spacing: 0; vertical-align: top; position: relative; top: 0.4em; color: #a3a3a3">(9)</sup></h2>
+    <p class="mx-rv" style="margin: 18px 0 0; max-width: 56ch; font-size: 17px; line-height: 1.55; color: #a3a3a3">Views are nice. What matters is who watched, who stayed till the end and who came back for more.</p>
+  </div>
+  <div class="mx-rv mx-reelbox" style="position: relative; max-width: 1240px; margin: 48px auto 0; box-sizing: border-box; background: #0a0a0a; border: 1px solid #1f1f1f; border-radius: 28px; padding: clamp(22px, 4vw, 48px); display: grid; gap: clamp(48px, 6vw, 72px)">
+    <sc-for list="{{reel}}" as="g" hint-placeholder-count="3">
+      <div style="min-width: 0">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #262626">
+          <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; line-height: 1; letter-spacing: -0.035em">{{g.title}}</h3>
+          <p style="margin: 0; max-width: 46ch; font-size: 15px; line-height: 1.5; color: #a3a3a3">{{g.text}}</p>
+        </div>
+        <div class="{{g.rowClass}}">
+          <sc-for list="{{g.posts}}" as="c" hint-placeholder-count="4">
+            <article class="mx-post">
+              <div style="display: flex; align-items: center; gap: 9px; padding: 2px 2px 0">
+                <sc-if value="{{c.hasAvatar}}" hint-placeholder-val="{{ false }}"><img dcx-src="{{c.avatar}}" alt="" width="30" height="30" loading="lazy" style="flex: none; width: 30px; height: 30px; border-radius: 50%; object-fit: cover; border: 1px solid #333"></sc-if><sc-if value="{{c.noAvatar}}" hint-placeholder-val="{{ true }}"><span aria-hidden="true" style="flex: none; width: 30px; height: 30px; border-radius: 50%; background: #1a1a1a; border: 1px solid #333; display: flex; align-items: center; justify-content: center"><span class="mx-logo" style="display: block; width: 12px; height: 16px; background: #fafafa"></span></span></sc-if>
+                <div style="flex: 1; min-width: 0; display: grid; line-height: 1.2; text-align: left"><span style="font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">{{c.name}}</span><span style="font-size: 12px; color: #8a8a8a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis">@{{c.user}}</span></div>
+                <sc-if value="{{g.labeled}}" hint-placeholder-val="{{ true }}">
+                  <span style="flex: none; padding: 3px 9px; border-radius: 999px; background: var(--acc); color: #000; font-size: 11px; font-weight: 600">{{g.label}}</span>
+                </sc-if>
+              </div>
+              <p class="mx-cap">{{c.cap}}</p>
+              <div class="mx-vid" style="aspect-ratio: {{g.ratio}}">
+                <div class="mx-vbg {{c.bg}}" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0"></div>
+                <sc-if value="{{c.hasVideo}}" hint-placeholder-val="{{ false }}"><video dcx-src="{{c.video}}" dcx-poster="{{c.poster}}" preload="none" playsinline="{{ true }}" loop="{{ true }}" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; display: block"></video></sc-if>
+                <div class="mx-vov" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: center; background: linear-gradient(0deg, rgba(0,0,0,0.45), rgba(0,0,0,0) 45%)">
+                  <span class="mx-play"><svg width="19" height="19" viewBox="0 0 24 24" style="margin-left: 3px"><path d="M6 4v16l14-8z" fill="#000"></path></svg></span>
+                </div>
+              </div>
+              <div style="padding: 0 2px 2px; text-align: left"><a dcx-href="{{c.link}}" target="_blank" rel="noopener noreferrer" style="font-size: 12.5px; font-weight: 600; color: #fafafa; text-decoration: none">View on {{c.platform}} ↗</a></div>
+            </article>
+          </sc-for>
+        </div>
+        <div class="mx-swipebar {{g.rowClass}}-bar" aria-hidden="true"><i></i></div>
+      </div>
+    </sc-for>
+    <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 14px; font-weight: 600">Want edits that get watched like this?<a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-btn mx-btn-sm">Let's talk<span class="mx-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a></div>
+  </div>
+</section>
+
+<section id="method" data-mx-scroll="sticky" aria-labelledby="method-h" style="--acc: #8B7BFF; position: relative; height: {{methodH}}px; border-top: 1px solid #1a1a1a">
+  <div style="position: sticky; top: {{mStageTop}}px; height: {{mStageH}}px; overflow: hidden; display: flex; align-items: center; padding: 0 20px; box-sizing: border-box">
+    <div class="mx-deco" aria-hidden="true">
+      <span class="mx-vtext mx-hide-sm" style="position: absolute; left: 30px; top: 50%; margin-top: -90px; color: #6e6e6e">The Moxify method ✦ 0{{flyNum}}</span>
+      <div class="mx-dotpatch mx-hide-sm" style="position: absolute; right: 40px; bottom: 40px; width: 220px; height: 220px; color: rgba(255,255,255,0.3)"></div>
+      <svg width="14" height="14" style="position: absolute; left: 24px; top: 24px; color: #8a8a8a"><use href="#mx-plus"></use></svg>
+      <svg width="14" height="14" style="position: absolute; right: 24px; top: 24px; color: #8a8a8a"><use href="#mx-plus"></use></svg>
+      <svg width="14" height="14" style="position: absolute; left: 24px; bottom: 24px; color: #8a8a8a"><use href="#mx-plus"></use></svg>
+      <svg width="14" height="14" style="position: absolute; right: 24px; bottom: 24px; color: #8a8a8a"><use href="#mx-plus"></use></svg>
+    </div>
+    <div style="position: relative; max-width: 1240px; width: 100%; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(20px, 3.4vh, 40px)">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px">
+        <div style="display: flex; flex-direction: column; gap: 20px">
+          <span class="mx-tag" style="align-self: flex-start">The Moxify method</span>
+          <h2 id="method-h" style="margin: 0; font-size: clamp(34px, 4.2vw, 60px); font-weight: 500; line-height: 1; letter-spacing: -0.04em">Raw footage in.<br><span class="mx-serif" style="font-size: 1.1em">Ready to upload out.</span></h2>
+        </div>
+        <div style="display: flex; flex-direction: column; align-items: flex-start; gap: 18px; max-width: 380px">
+          <p style="margin: 0; font-size: 16px; line-height: 1.55; color: #a3a3a3">One editing pipeline behind every format we cut. You hand over the files, we hand back finished videos.</p>
+          <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-btn mx-btn-sm">Let's talk<span class="mx-arrow" aria-hidden="true"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+        </div>
+      </div>
+      <div style="display: flex; align-items: center; justify-content: center; gap: 0">
+        <div class="mx-mside" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center">
+          <div class="mx-min" style="flex: none; width: 200px; border-radius: 18px; border: 1px solid #262626; background: #0a0a0a; padding: 16px; display: flex; flex-direction: column; gap: 10px">
+            <span style="font-size: 11px; letter-spacing: 0.2em; color: #8a8a8a">INPUT</span>
+            <span style="font-size: 18px; font-weight: 500">Raw footage</span>
+            <div style="display: flex; flex-direction: column; gap: 6px; font-size: 12px; color: #8a8a8a; font-family: ui-monospace, Menlo, monospace">
+              <span>A001_C004.mov</span><span>A001_C005.mov</span><span>audio_mix.wav</span>
+            </div>
+          </div>
+          <div class="mx-flow" aria-hidden="true"><span style="transform: scaleX(clamp(0, calc(var(--p, 0) * 2.2), 1))"></span></div>
+        </div>
+        <div class="mx-mhex" style="flex: none; position: relative; width: {{hexSize}}px; max-width: 100%; aspect-ratio: 1 / 1">
+          <svg viewBox="-120 -120 240 240" aria-hidden="true" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; overflow: visible">
+            <defs>
+              <linearGradient id="mx-hexg" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#ffffff"></stop>
+                <stop offset="0.5" style="stop-color: var(--acc)"></stop>
+                <stop offset="1" stop-color="#ffffff"></stop>
+              </linearGradient>
+            </defs>
+            <g class="mx-spin" style="transform-origin: 0px 0px">
+              <sc-for list="{{rings}}" as="r" hint-placeholder-count="16">
+                <polygon points="0,-100 86.6,-50 86.6,50 0,100 -86.6,50 -86.6,-50" fill="none" stroke="url(#mx-hexg)" stroke-width="1" stroke-linejoin="round" vector-effect="non-scaling-stroke" style="transform-origin: 0px 0px; opacity: {{r.o}}; transform: rotate(calc(var(--p, 0) * {{r.spin}}deg + {{r.base}}deg)) scale({{r.s}})"></polygon>
+              </sc-for>
+            </g>
+          </svg>
+          <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 6px">
+            <span style="font-size: 11px; letter-spacing: 0.2em; color: #8a8a8a">STAGE 0{{flyNum}} / 04</span>
+            <span class="mx-serif mx-mfly" style="font-size: clamp(30px, 3.4vw, 48px); line-height: 1">{{flyTitle}}</span>
+          </div>
+        </div>
+        <div class="mx-mside" style="flex: 1 1 0; min-width: 0; display: flex; align-items: center">
+          <div class="mx-flow" aria-hidden="true"><span style="transform: scaleX(clamp(0, calc(var(--p, 0) * 2.2 - 1.2), 1))"></span></div>
+          <div class="mx-mout" style="flex: none; width: 200px; display: flex; flex-direction: column; gap: 8px">
+            <span style="font-size: 11px; letter-spacing: 0.2em; color: #8a8a8a; padding-left: 4px">OUTPUT</span>
+            <sc-for list="{{outputs}}" as="o" hint-placeholder-count="3">
+              <div style="display: flex; align-items: center; gap: 12px; padding: 10px 14px; border-radius: 14px; border: 1px solid {{o.border}}; background: #0a0a0a; opacity: {{o.op}}; transition: opacity 0.6s, border-color 0.6s">
+                <span aria-hidden="true" style="flex: none; width: 26px; height: 26px; display: flex; align-items: center; justify-content: center"><span style="display: block; width: {{o.w}}px; height: {{o.h}}px; border: 1.5px solid currentColor; border-radius: 3px"></span></span>
+                <span style="font-size: 15px; font-weight: 500">{{o.label}}</span>
+                <span style="margin-left: auto; font-size: 11px; color: #8a8a8a">{{o.ratio}}</span>
+              </div>
+            </sc-for>
+          </div>
+        </div>
+      </div>
+      <ol class="mx-steps" style="list-style: none; margin: 0; padding: 0">
+        <sc-for list="{{steps}}" as="s" hint-placeholder-count="4">
+          <li style="display: flex; flex-direction: column; gap: 8px; opacity: {{s.o}}; transition: opacity 0.5s">
+            <span aria-hidden="true" style="display: block; height: 2px; border-radius: 2px; background: #262626; overflow: hidden"><span style="display: block; height: 100%; background: var(--acc); transform-origin: 0 50%; transform: scaleX({{s.fill}}); transition: transform 0.6s cubic-bezier(.65,0,.35,1)"></span></span>
+            <span style="font-size: 12px; letter-spacing: 0.16em; color: #8a8a8a; margin-top: 6px">{{s.num}}</span>
+            <h3 style="margin: 0; font-size: 19px; font-weight: 500">{{s.title}}</h3>
+            <p style="margin: 0; font-size: 14px; line-height: 1.5; color: #a3a3a3">{{s.text}}</p>
+          </li>
+        </sc-for>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="brief" aria-labelledby="brief-h" style="--acc: #FFB020; position: relative; padding: 140px 20px 150px; border-top: 1px solid #1a1a1a">
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 22px; text-align: center">
+    <span class="mx-tag mx-rv"><span class="mx-pulse" aria-hidden="true"></span>Your brief</span>
+    <h2 id="brief-h" class="mx-rv" style="margin: 0; font-size: clamp(40px, 5.4vw, 76px); font-weight: 500; line-height: 1; letter-spacing: -0.045em">Tell us about your <span class="mx-serif" style="font-size: 1.1em">content</span></h2>
+    <p class="mx-rv" style="margin: 0; max-width: 520px; font-size: 18px; line-height: 1.55; color: #a3a3a3">Seven quick questions, under a minute. Then we know exactly how to edit for you.</p>
+    <div class="mx-qz-mount mx-rv" data-mx-quiz="1" style="width: 100%; margin-top: 26px; text-align: left"></div>
+  </div>
+</section>
+
+<section id="spotlight" aria-labelledby="spot-h" style="--acc: #A3E635; position: relative; padding: 130px 20px 150px; border-top: 1px solid #1a1a1a">
+  <div class="mx-deco" aria-hidden="true">
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 6%; top: 100px; color: #fafafa"><use href="#mx-plus"></use></svg>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 44%; bottom: 90px; color: #fafafa; animation-delay: 1.4s"><use href="#mx-plus"></use></svg>
+  </div>
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 48px 72px">
+    <div style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <span class="mx-tag mx-rv" style="align-self: flex-start"><span class="mx-pulse" aria-hidden="true"></span>Featured project</span>
+      <h2 id="spot-h" class="mx-rv" style="margin: 0; font-size: clamp(44px, 5.8vw, 84px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em">Moxify <span class="mx-serif" style="font-size: 1.1em">spotlight</span></h2>
+      <p class="mx-rv" style="margin: 0; max-width: 440px; font-size: 18px; line-height: 1.55; color: #a3a3a3">[PROJECT NAME] for [CLIENT]: a [FORMAT] edit built to [GOAL]. More of our work is under NDA. Ask us about it on a call.</p>
+      <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-btn mx-rv" style="align-self: flex-start">Let's talk<span class="mx-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+    </div>
+    <div class="mx-rv" style="flex: 1.4 1 520px; min-width: 0">
+      <article class="mx-vcard" style="position: relative; aspect-ratio: 16 / 9; border-radius: 26px; border: 1px solid rgba(255,255,255,0.14); background: #0a0a0a">
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; border-radius: 25px; overflow: hidden">
+          <div class="mx-vbg mx-bg2" aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0"></div>
+          <div aria-hidden="true" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(0,0,0,0) 50%, rgba(0,0,0,0.85))"></div>
+          <span style="position: absolute; top: 16px; left: 16px; display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 999px; background: #fafafa; color: #000; font-size: 12px; font-weight: 600; letter-spacing: 0.08em">SPOTLIGHT</span>
+          <span class="mx-vplay" aria-hidden="true" style="position: absolute; top: 50%; left: 50%; margin: -38px 0 0 -38px; width: 76px; height: 76px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.5); background: rgba(255,255,255,0.08); backdrop-filter: blur(6px); color: #fafafa; display: flex; align-items: center; justify-content: center"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"></path></svg></span>
+          <span style="position: absolute; left: 0; right: 0; bottom: 64px; text-align: center; font-size: 18px; font-weight: 600; text-shadow: 0 2px 10px rgba(0,0,0,0.7)">[SUBTITLE FROM THE FEATURED EDIT]</span>
+          <div style="position: absolute; left: 20px; right: 20px; bottom: 18px; display: flex; justify-content: space-between; font-size: 13px; color: #cfcfcf"><span>[PROJECT NAME] · [CLIENT]</span><span>[LENGTH]</span></div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="mx-light" id="services" aria-labelledby="price-h" style="--acc: #2F6BFF; position: relative; background: #f4f4f3; color: #0a0a0a; padding: 150px 20px; border-radius: 40px 40px 0 0">
+  <div class="mx-deco" aria-hidden="true">
+    <div class="mx-hide-sm" style="position: absolute; right: -130px; top: 40px; width: 380px; height: 522px; transform: rotate(-16deg)">
+      <div class="mx-logo" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(200deg, rgba(0,0,0,0.08), rgba(0,0,0,0) 72%)"></div>
+    </div>
+  </div>
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 24px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px 40px; margin-bottom: 20px">
+      <div class="mx-rv" style="display: flex; flex-direction: column; gap: 18px">
+        <span class="mx-tag mx-tag-dark" style="align-self: flex-start">Services &amp; pricing</span>
+        <h2 id="price-h" style="margin: 0; font-size: clamp(40px, 5.4vw, 72px); font-weight: 500; line-height: 1; letter-spacing: -0.04em">What we <span class="mx-serif" style="font-size: 1.1em">do</span></h2>
+        <p style="margin: 0; max-width: 520px; font-size: 17px; line-height: 1.55; color: #4a4a4a">Three formats, one editing team. You send the raw footage, we send back polished videos ready to upload.</p>
+      </div>
+      <div class="mx-rv" style="display: flex; flex-wrap: wrap; gap: 14px">
+        <a href="#work" class="mx-offset" style="height: 50px; padding: 0 22px; font-size: 15px">See our work</a>
+        <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-btn mx-btn-ink" style="height: 52px">Let's talk<span class="mx-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+      </div>
+    </div>
+    <div class="mx-svc-grid">
+      <sc-for list="{{tiers}}" as="t" hint-placeholder-count="3">
+        <div class="mx-rv" style="transition-delay: {{t.delay}}ms">
+          <article class="mx-tier" style="height: 100%; box-sizing: border-box; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: {{t.bg}}; color: {{t.fg}}; border: 1px solid {{t.border}}">
+            <div style="display: flex; align-items: center; gap: 12px">
+              <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--acc); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path dcx-d="{{t.icon}}"></path></svg></span>
+              <div style="line-height: 1.2"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">{{t.title}}</h3><p style="margin: 3px 0 0; font-size: 13px; color: {{t.muted}}">{{t.sub}}</p></div>
+            </div>
+            <p style="margin: 0; font-size: 15px; line-height: 1.55; color: {{t.muted}}">{{t.text}}</p>
+            <div class="mx-shot" style="position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #0a0a0a">
+              <img dcx-src="{{t.img}}" alt="{{t.alt}}" loading="lazy" style="display: block; width: 100%; height: 100%; object-fit: cover">
+              <span style="position: absolute; left: 10px; top: 10px; display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: #ffffff; color: #0a0a0a; font-size: 13px; font-weight: 600"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc)"></span>{{t.tag}}</span>
+            </div>
+            <ul style="list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; color: {{t.muted}}">
+              <sc-for list="{{t.items}}" as="it" hint-placeholder-count="4">
+                <li style="display: inline-flex; align-items: center; gap: 6px"><span aria-hidden="true" style="width: 6px; height: 6px; border-radius: 50%; background: var(--acc)"></span>{{it.label}}</li>
+              </sc-for>
+            </ul>
+            <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid {{t.border}}; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap">
+              <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-more" style="font-size: 14px; font-weight: 600; color: {{t.fg}}; text-decoration: none">{{t.cta}} ›</a>
+              <span style="font-size: 14px; color: {{t.muted}}">From [YOUR PRICE]{{t.per}}</span>
+            </div>
+          </article>
+        </div>
+      </sc-for>
+    </div>
+    <p class="mx-rv" style="margin: 12px 0 0; font-size: 14px; line-height: 1.55; color: #6b6b6b">Every engagement starts with a [X]-month commitment. We take on [X] new clients per month, so every edit gets our full attention.</p>
+  </div>
+</section>
+
+<section id="team" aria-labelledby="team-h" style="--acc: #34D399; position: relative; background: #000000; padding: 150px 20px; border-radius: 40px 40px 0 0; margin-top: -40px">
+  <div class="mx-deco" aria-hidden="true">
+    <div class="mx-dotpatch mx-hide-sm" style="position: absolute; left: 50%; top: 50%; width: 520px; height: 520px; margin: -260px 0 0 -260px; color: rgba(255,255,255,0.25)"></div>
+  </div>
+  <div class="mx-teamwrap" style="position: relative; max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 40px">
+    <div class="mx-teamcol" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 56px; max-width: 340px">
+      <sc-for list="{{rolesL}}" as="r" hint-placeholder-count="3">
+        <div class="mx-rv" style="transition-delay: {{r.delay}}ms">
+          <div class="mx-role" style="--r: {{r.rot}}deg; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 30px 24px; border-radius: 20px; background: #0f0f0f; border: 1px solid #2a2a2a; text-align: center">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path dcx-d="{{r.icon}}"></path></svg>
+            <span style="font-size: 18px; font-weight: 500">{{r.label}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+    <div class="mx-rv mx-teammid" style="flex: 1 1 300px; max-width: 380px; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 22px">
+      <span class="mx-tag">The team</span>
+      <h2 id="team-h" style="margin: 0; font-size: clamp(48px, 5.6vw, 84px); font-weight: 500; line-height: 0.95; letter-spacing: -0.045em">Problems <span class="mx-serif" style="font-size: 1.1em">we solve</span></h2>
+      <p style="margin: 0; font-size: 18px; line-height: 1.55; color: #a3a3a3">We become your in-house editing team. One you never have to manage.</p>
+      <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-glow" style="margin-top: 8px"><span class="mx-glow-text">Let's talk</span></a>
+    </div>
+    <div class="mx-teamcol" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 56px; max-width: 340px">
+      <sc-for list="{{rolesR}}" as="r" hint-placeholder-count="3">
+        <div class="mx-rv" style="transition-delay: {{r.delay}}ms">
+          <div class="mx-role" style="--r: {{r.rot}}deg; display: flex; flex-direction: column; align-items: center; gap: 14px; padding: 30px 24px; border-radius: 20px; background: #0f0f0f; border: 1px solid #2a2a2a; text-align: center">
+            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#fafafa" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path dcx-d="{{r.icon}}"></path></svg>
+            <span style="font-size: 18px; font-weight: 500">{{r.label}}</span>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="faq" data-mx-scroll="none" aria-labelledby="faq-h" style="--acc: #C084FC; background: #000000; padding: 150px 20px; border-radius: 40px 40px 0 0; margin-top: -40px; position: relative; border-top: 1px solid #262626">
+  <div class="mx-deco" aria-hidden="true">
+    <div class="mx-hide-sm" style="position: absolute; right: -210px; bottom: -110px; width: 520px; height: 520px; color: #fafafa; opacity: 0.4; transform: translateY(calc((var(--q, 0.5) - 0.5) * -140px)) rotate(calc(var(--q, 0.5) * -60deg)); -webkit-mask-image: linear-gradient(315deg, #000 10%, transparent 75%); mask-image: linear-gradient(315deg, #000 10%, transparent 75%)">
+      <svg class="mx-spin-r" width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hexset" width="100%" height="100%"></use></svg>
+    </div>
+    <div class="mx-dotpatch mx-hide-sm" style="position: absolute; left: 40px; bottom: 90px; width: 200px; height: 200px; color: rgba(255,255,255,0.35)"></div>
+    <span class="mx-serif mx-hide-sm" style="position: absolute; left: 2%; top: 60px; font-size: 260px; line-height: 1; color: rgba(255,255,255,0.06); font-style: italic">?</span>
+    <span class="mx-vtext mx-hide-sm" style="position: absolute; right: 30px; top: 30%; color: #6e6e6e">FAQ ✦ Moxify</span>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 40%; top: 90px; color: #fafafa"><use href="#mx-plus"></use></svg>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; right: 6%; top: 140px; color: #fafafa; animation-delay: 1.1s"><use href="#mx-plus"></use></svg>
+  </div>
+  <div style="position: relative; max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; gap: 48px 80px; align-items: flex-start">
+    <div class="mx-stickycol" style="position: sticky; top: 120px; flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+      <span class="mx-tag" style="align-self: flex-start">FAQ</span>
+      <h2 id="faq-h" style="margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 500; line-height: 1; letter-spacing: -0.04em">Questions, <span class="mx-serif" style="font-size: 1.1em">answered</span></h2>
+      <p style="margin: 0; max-width: 360px; font-size: 17px; line-height: 1.55; color: #a3a3a3">Anything else? Message us and ask directly.</p>
+    </div>
+    <div style="flex: 999 1 560px; min-width: 0; border-top: 1px solid #262626">
+      <sc-for list="{{faqs}}" as="f" hint-placeholder-count="5">
+        <div style="border-bottom: 1px solid #262626">
+          <h3 style="margin: 0">
+            <button type="button" class="mx-faq-q" onClick="{{f.toggle}}" aria-expanded="{{f.expanded}}" style="width: 100%; min-height: 76px; display: flex; justify-content: space-between; align-items: center; gap: 20px; padding: 18px 0; border: 0; background: transparent; cursor: pointer; text-align: left; font-family: inherit; font-size: 21px; font-weight: 500; letter-spacing: -0.01em; color: {{f.color}}">
+              <span>{{f.q}}</span>
+              <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; border: 1px solid #3a3a3a; display: flex; align-items: center; justify-content: center; transition: transform 0.55s cubic-bezier(.65,0,.35,1), background-color 0.4s; transform: rotate({{f.rot}}deg); background: {{f.iconBg}}; color: {{f.iconColor}}">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+              </span>
+            </button>
+          </h3>
+          <div style="display: grid; grid-template-rows: {{f.rows}}; transition: grid-template-rows 0.55s cubic-bezier(.65,0,.35,1)">
+            <div style="overflow: hidden">
+              <p style="margin: 0; padding: 0 60px 26px 0; font-size: 16px; line-height: 1.6; color: #a3a3a3">{{f.a}}</p>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<section id="contact" data-mx-scroll="pass" aria-labelledby="cta-h" style="position: relative; overflow: hidden; padding: 170px 20px 190px; border-top: 1px solid #1a1a1a">
+  <div class="mx-deco" aria-hidden="true">
+    <div class="mx-hide-sm" style="position: absolute; left: 6%; top: 32%; width: 160px; height: 160px; color: #fafafa; opacity: 0.4; transform: translateY(calc((var(--q, 0.5) - 0.5) * -160px))">
+      <svg class="mx-spin" width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hexset" width="100%" height="100%"></use></svg>
+    </div>
+    <div class="mx-hide-sm" style="position: absolute; right: 7%; top: 48%; width: 110px; height: 110px; color: #fafafa; opacity: 0.35; transform: translateY(calc((var(--q, 0.5) - 0.5) * 160px))">
+      <svg class="mx-spin-r" width="100%" height="100%" style="display: block; overflow: visible"><use href="#mx-hexset" width="100%" height="100%"></use></svg>
+    </div>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 18%; top: 120px; color: #fafafa"><use href="#mx-plus"></use></svg>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; right: 20%; top: 160px; color: #fafafa; animation-delay: 1.3s"><use href="#mx-plus"></use></svg>
+    <svg class="mx-twinkle" width="14" height="14" style="position: absolute; left: 24%; bottom: 120px; color: #fafafa; animation-delay: 2.4s"><use href="#mx-plus"></use></svg>
+  </div>
+  <div aria-hidden="true" style="position: absolute; left: 50%; top: 40px; width: {{ctaLogoW}}px; height: {{ctaLogoH}}px; transform: translateX(-50%)">
+    <div class="mx-wipe-scroll" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0">
+      <div class="mx-logo" style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.02))"></div>
+    </div>
+  </div>
+  <div style="position: relative; max-width: 960px; margin: 0 auto; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 30px">
+    <span class="mx-tag mx-rv"><span class="mx-pulse" aria-hidden="true"></span>Taking new projects</span>
+    <h2 id="cta-h" class="mx-rv" style="margin: 0; font-size: clamp(48px, 7.4vw, 112px); font-weight: 500; line-height: 0.96; letter-spacing: -0.05em">Your footage deserves <span class="mx-serif" style="font-size: 1.08em">to be seen.</span></h2>
+    <p class="mx-rv" style="margin: 0; max-width: 480px; font-size: 18px; line-height: 1.55; color: #a3a3a3">Tell us what you’re making. We’ll reply with a plan and a first idea for your edit.</p>
+    <div class="mx-rv" style="display: flex; flex-wrap: wrap; gap: 14px; justify-content: center">
+      <a dcx-href="{{waUrl}}" target="_blank" rel="noopener noreferrer" class="mx-btn">Let's talk<span class="mx-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span></a>
+      <a href="mailto:" class="mx-offset mx-offset-light">[YOUR EMAIL]</a>
+    </div>
+  </div>
+</section>
+
+<footer style="border-top: 1px solid #1a1a1a; padding: 56px 20px 0; overflow: hidden">
+  <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: flex-start">
+    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 320px">
+      <div style="display: flex; align-items: center; gap: 12px"><img src="assets/b/959e2935e246aa4d9b37709bbb1b0455.svg" alt="Moxify" style="height: 30px; width: auto; display: block"><span style="font-weight: 600; letter-spacing: 0.14em">MOXIFY</span></div>
+      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #8f8f8f">Video editing studio for creators, podcasts and brands.</p>
+    </div>
+    <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 48px; font-size: 15px">
+      <div style="display: flex; flex-direction: column">
+        <a href="#work" class="mx-roll"><span class="mx-roll-in"><span>Work</span><span aria-hidden="true">Work</span></span></a>
+        <a href="#method" class="mx-roll"><span class="mx-roll-in"><span>Method</span><span aria-hidden="true">Method</span></span></a>
+        <a href="#services" class="mx-roll"><span class="mx-roll-in"><span>Pricing</span><span aria-hidden="true">Pricing</span></span></a>
+      </div>
+      <div style="display: flex; flex-direction: column">
+        <a href="#" class="mx-roll"><span class="mx-roll-in"><span>[Instagram]</span><span aria-hidden="true">[Instagram]</span></span></a>
+        <a href="#" class="mx-roll"><span class="mx-roll-in"><span>[YouTube]</span><span aria-hidden="true">[YouTube]</span></span></a>
+        <a href="#" class="mx-roll"><span class="mx-roll-in"><span>[LinkedIn]</span><span aria-hidden="true">[LinkedIn]</span></span></a>
+      </div>
+    </nav>
+  </div>
+  <div style="max-width: 1240px; margin: 48px auto 0; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 13px; color: #8a8a8a"><span>© 2026 Moxify</span><span>Made with care, cut with rhythm.</span></div>
+  <p aria-hidden="true" style="margin: 24px 0 0; text-align: center; font-size: clamp(90px, 23vw, 360px); font-weight: 600; line-height: 0.74; letter-spacing: -0.06em; background: linear-gradient(180deg, rgba(255,255,255,0.4), rgba(255,255,255,0) 85%); -webkit-background-clip: text; background-clip: text; color: transparent">MOXIFY</p>
+</footer>
+</div>
+
+</div>
+</template>
+<script src="dc-runtime.js"></script>
+<script>
+window.__BLOB_EXT = {"130c50798a214f3b3fd1dcec7328fe60": ".mp4", "1696276a79e6fcd2ea302d11d2d77628": ".jpg", "1b87297ebb3eede3ea577a040329042c": ".jpg", "1d07adfd4b11b90b6b15a30e37ee026e": ".jpg", "22ae915083e048bae5667e378da40390": ".jpg", "434a0391704355eea621f5c89116b255": ".mp4", "4e4cedb6d65eda63f2ac7068c687d783": ".jpg", "8382a127b2f6560d63fe37d9e298bf91": ".mp4", "8f7ccd02a4f64ac5b0d5924d73376bf1": ".jpg", "8fda18db0f0a246e3964879a56e9107d": ".jpg", "90ee0ffb90f04f84e2a3b4ac842fe8f7": ".jpg", "92aa912b240e6f0542067dec49aa187b": ".jpg", "9413426a39eacda242b697395739c37a": ".jpg", "9547479d56eeaa2248599ba7ef685e71": ".mp4", "959e2935e246aa4d9b37709bbb1b0455": ".svg", "97a75f825c8b30c19a696673b0789aa6": ".mp4", "9a9872d50513a5205edb2a0d15e7f9b9": ".jpg", "a7b6a167137fca7485d01b22b06b01d8": ".mp4", "ac938e8f0892f0d385cc56621b618a4b": ".mp4", "b563c3bea92118dec749f9be39e2e2b6": ".jpg", "cdaa7017ae2f6aeb19bfe8d3b0dd84e5": ".jpg", "d2d6de5bd08ed0e103b97f66efa88a16": ".jpg", "d38bf794b7a58b67d0f7d7df97cdbf0c": ".mp4", "d906b663a6112363f7d4d8bba24f9925": ".jpg", "dd8dcc09ca3e1c86820fae9468dc1deb": ".jpg", "df64f3ac861d2a271cb9912784082693": ".jpg", "f965c4d5e3850fa29e461e6580d5da2d": ".mp4"};
+function __b(id) { return 'assets/b/' + id + (window.__BLOB_EXT[id] || ''); }
+
+class Component extends DCLogic {
+  componentDidMount() {
+    this._alive = true;
+    this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    this._onResize = () => this.setState({ vh: window.innerHeight, vw: window.innerWidth });
+    window.addEventListener('resize', this._onResize);
+    let saved = null;
+    try { saved = window.localStorage.getItem('mx-theme'); } catch (e) { saved = null; }
+    this.setState({ js: true, theme: saved === 'light' ? 'light' : 'dark', site: 'home' });
+    this._raf = requestAnimationFrame(() => this.loop());
+    this._cur = null;
+    this._onMove = (e) => {
+      if (e.pointerType && e.pointerType !== 'mouse') return;
+      const t = e.target && e.target.closest ? e.target.closest('a, button') : null;
+      if (!this._cur) this._cur = { x: e.clientX, y: e.clientY, hx: e.clientX, hy: e.clientY, gx: e.clientX, gy: e.clientY, dx: e.clientX, dy: e.clientY, r: 0, s: 1 };
+      this._cur.x = e.clientX; this._cur.y = e.clientY; this._cur.hot = !!t; this._cur.on = true;
+    };
+    this._onLeave = (e) => { if (!e.relatedTarget && this._cur) this._cur.on = false; };
+    window.addEventListener('pointermove', this._onMove, { passive: true });
+    this._onVid = (e) => {
+      const box = e.target && e.target.closest ? e.target.closest('.mx-vid') : null;
+      if (!box || (e.target.closest('a'))) return;
+      const v = box.querySelector('video');
+      if (!v) return;
+      if (v.paused) {
+        document.querySelectorAll('.mx-vid video').forEach((o) => { if (o !== v && !o.paused) { o.pause(); o.parentNode.classList.remove('is-playing'); } });
+        v.muted = false;
+        const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
+        box.classList.add('is-playing');
+      } else { v.pause(); box.classList.remove('is-playing'); }
+    };
+    document.addEventListener('click', this._onVid);
+    this._onRowScroll = (e) => {
+      const r = e.target;
+      if (!r || !r.classList || !r.classList.contains('mx-row-v')) return;
+      const bar = r.nextElementSibling, th = bar && bar.firstElementChild;
+      if (!th) return;
+      const vis = r.clientWidth / r.scrollWidth, max = r.scrollWidth - r.clientWidth;
+      th.style.width = (vis * 100) + '%';
+      th.style.transform = 'translateX(' + (max > 0 ? (r.scrollLeft / max) * (1 / vis - 1) * 100 : 0) + '%)';
+    };
+    document.addEventListener('scroll', this._onRowScroll, true);
+    document.addEventListener('mouseout', this._onLeave);
+    this.chatInit();
+    this.quizMount();
+  }
+
+  componentDidUpdate() {
+    this.observe();
+    this.quizMount();
+    const v = this.root ? this.root.querySelector('.mx-reel video') : null;
+    if (v && !v._mxReady) { v._mxReady = true; v.muted = true; if (v.play) v.play().catch(() => {}); }
+  }
+
+  componentWillUnmount() {
+    this._alive = false;
+    cancelAnimationFrame(this._raf);
+    clearTimeout(this._openT);
+    window.removeEventListener('resize', this._onResize);
+    window.removeEventListener('pointermove', this._onMove);
+    document.removeEventListener('click', this._onVid);
+    document.removeEventListener('scroll', this._onRowScroll, true);
+    document.removeEventListener('mouseout', this._onLeave);
+    if (this._io) this._io.disconnect();
+    clearTimeout(this._chatT); clearTimeout(this._chatTease); clearTimeout(this._qzT); cancelAnimationFrame(this._qzRaf);
+    if (this._chatEl) { this._chatEl.remove(); this._chatEl = null; }
+    if (this._chatVV && window.visualViewport) { window.visualViewport.removeEventListener('resize', this._chatVV); window.visualViewport.removeEventListener('scroll', this._chatVV); }
+  }
+
+  observe() {
+    const root = this.root;
+    if (!root) return;
+    const els = root.querySelectorAll('.mx-rv:not(.is-in)');
+    if (!('IntersectionObserver' in window) || this._reduce) {
+      els.forEach((e) => e.classList.add('is-in'));
+      return;
+    }
+    if (!this._io) {
+      this._io = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) { en.target.classList.add('is-in'); this._io.unobserve(en.target); }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
+    }
+    els.forEach((e) => this._io.observe(e));
+  }
+
+  openSite(id) {
+    const jump = () => {
+      const el = id && this.root ? this.root.querySelector('#' + id) : null;
+      if (el) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
+    };
+    const st = (this.state && this.state.site) || 'home';
+    if (st === 'open') { jump(); return; }
+    if (st === 'opening') return;
+    if (this._reduce) { this.setState({ site: 'open' }); setTimeout(jump, 30); if (this._chatHello) this._chatHello(1200); return; }
+    if (this._wiping) return;
+    this._wiping = true;
+    this.wipe(() => {
+      if (!this._alive) return;
+      this.setState({ site: 'open' });
+      if (this._chatHello) this._chatHello(1600);
+      window.scrollTo(0, 0);
+      setTimeout(jump, 40);
+    }, () => { this._wiping = false; });
+  }
+
+  // Screen-cover transition: a 3x3 grid of squares, from the centre outwards. Each square flashes white
+  // and turns black until the screen is covered; the page swaps; then each square flashes white again
+  // and fades away one by one, revealing the site.
+  wipe(swap, done) {
+    const cv = document.createElement('canvas');
+    cv.className = 'mx-xwipe'; cv.setAttribute('aria-hidden', 'true');
+    cv.style.cssText = 'position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:2147483000;display:block;pointer-events:none';
+    const ctx = cv.getContext && cv.getContext('2d');
+    if (!ctx) { swap(); done(); return; }
+    document.body.appendChild(cv);
+    const W = window.innerWidth, H = window.innerHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const ORDER = [[1, 1], [2, 1], [2, 0], [1, 0], [0, 0], [0, 1], [0, 2], [1, 2], [2, 2]];
+    const STEP = 34, HOLD = 30, FADE = 220;
+    const COVER = (ORDER.length - 1) * STEP + HOLD + 60;
+    const R0 = COVER + 40;
+    const END = R0 + (ORDER.length - 1) * STEP + HOLD + FADE;
+    const ease = (t) => 1 - Math.pow(1 - t, 3);
+    const box = (k) => {
+      const r = ORDER[k][0], c = ORDER[k][1];
+      const x0 = Math.round(c * W / 3), y0 = Math.round(r * H / 3);
+      return [x0, y0, Math.round((c + 1) * W / 3) - x0, Math.round((r + 1) * H / 3) - y0];
+    };
+    const T0 = performance.now();
+    let swapped = false;
+    const frame = (now) => {
+      const t = now - T0;
+      ctx.clearRect(0, 0, W, H);
+      if (t >= COVER && !swapped) { swapped = true; swap(); }
+      for (let k = 0; k < ORDER.length; k++) {
+        const b = box(k);
+        if (t < R0) {
+          const dt = t - k * STEP;
+          if (dt < 0) continue;
+          ctx.fillStyle = dt < HOLD ? '#fff' : '#000'; ctx.fillRect(b[0], b[1], b[2], b[3]);
+        } else {
+          const dt = t - R0 - k * STEP;
+          if (dt < 0) { ctx.fillStyle = '#000'; ctx.fillRect(b[0], b[1], b[2], b[3]); }
+          else if (dt < HOLD + FADE) {
+            ctx.globalAlpha = dt < HOLD ? 1 : 1 - ease((dt - HOLD) / FADE);
+            ctx.fillStyle = '#fff'; ctx.fillRect(b[0], b[1], b[2], b[3]); ctx.globalAlpha = 1;
+          }
+        }
+      }
+      if (t > END || !this._alive) { cv.remove(); done(); return; }
+      requestAnimationFrame(frame);
+    };
+    requestAnimationFrame(frame);
+  }
+
+  cursorStep(root) {
+    const c = this._cur;
+    const home = ((this.state && this.state.site) || 'home') === 'home';
+    const on = !!(c && c.on && home && !this._reduce);
+    if (on !== !!this._curOn) { root.classList.toggle('mx-cur-on', on); this._curOn = on; }
+    if (!on) return;
+    c.dx += (c.x - c.dx) * 0.5; c.dy += (c.y - c.dy) * 0.5;
+    c.hx += (c.x - c.hx) * 0.16; c.hy += (c.y - c.hy) * 0.16;
+    c.gx += (c.x - c.gx) * 0.07; c.gy += (c.y - c.gy) * 0.07;
+    const speed = Math.min(1, Math.hypot(c.x - c.hx, c.y - c.hy) / 120);
+    c.r = (c.r + 0.25 + speed * 2.5) % 360;
+    c.s += ((c.hot ? 1.7 : 1 + speed * 0.25) - c.s) * 0.15;
+    if (c.hot !== this._curHot) { root.classList.toggle('mx-cur-hot', !!c.hot); this._curHot = c.hot; }
+    const st = root.style;
+    st.setProperty('--mx-dx', c.dx.toFixed(1) + 'px'); st.setProperty('--mx-dy', c.dy.toFixed(1) + 'px');
+    st.setProperty('--mx-hx', c.hx.toFixed(1) + 'px'); st.setProperty('--mx-hy', c.hy.toFixed(1) + 'px');
+    st.setProperty('--mx-gx', c.gx.toFixed(1) + 'px'); st.setProperty('--mx-gy', c.gy.toFixed(1) + 'px');
+    st.setProperty('--mx-hr', c.r.toFixed(1) + 'deg'); st.setProperty('--mx-hs', c.s.toFixed(3));
+  }
+
+  clamp(v) { return Math.min(1, Math.max(0, v)); }
+
+  loop() {
+    if (!this._alive) return;
+    this._raf = requestAnimationFrame(() => this.loop());
+    const root = this.root;
+    if (!root) return;
+    this.cursorStep(root);
+    const vh = window.innerHeight || 800;
+    const overview = vh > 1600;
+    const stageH = this._stageH || 860;
+    const rr = root.getBoundingClientRect();
+    // idle: nothing scrolled or resized and every eased value has settled, so skip the per-section pass
+    // (still re-checked every 30th frame in case the layout moved on its own)
+    const lk = Math.round(rr.top) + '|' + Math.round(rr.height) + '|' + vh + '|' + (window.innerWidth || 0);
+    this._idleN = (this._idleN || 0) + 1;
+    if (this._tracks && this._tracks.length && lk === this._lk && !this._moving && this._idleN % 30) return;
+    this._lk = lk;
+    if (!this._tracks || !this._tracks.length) this._tracks = Array.prototype.slice.call(root.querySelectorAll('[data-mx-scroll]'));
+    if (!this._pv) this._pv = new Map();
+    const page = overview ? 0 : this.clamp(-rr.top / Math.max(1, rr.height - vh));
+    root.style.setProperty('--page', page.toFixed(4));
+    let moving = false;
+    for (let i = 0; i < this._tracks.length; i++) {
+      const el = this._tracks[i];
+      const mode = el.getAttribute('data-mx-scroll');
+      const r = el.getBoundingClientRect();
+      if (!this._qv) this._qv = new Map();
+      const q = overview ? 0.5 : this.clamp((vh - r.top) / Math.max(1, vh + r.height));
+      const pq = this._qv.get(el);
+      let sq = (pq == null || this._reduce) ? q : pq + (q - pq) * 0.1;
+      if (Math.abs(q - sq) < 0.0004) sq = q;
+      if (pq == null || Math.abs(sq - pq) > 0.00005) el.style.setProperty('--q', sq.toFixed(4));
+      if (sq !== q) moving = true;
+      this._qv.set(el, sq);
+      if (mode === 'none') continue;
+      let p;
+      if (overview) p = mode === 'sticky' ? 0.4 : mode === 'hero' ? 0 : mode === 'line' ? 0.62 : 1;
+      else if (mode === 'sticky') { const sc = el.firstElementChild, sh = sc ? sc.offsetHeight : stageH, st0 = sc ? (parseFloat(getComputedStyle(sc).top) || 0) : 0; p = this.clamp((st0 - r.top) / Math.max(1, r.height - sh)); }
+      else if (mode === 'hero') p = this.clamp(-r.top / Math.max(1, r.height));
+      else if (mode === 'line') p = this.clamp((vh * 0.55 - r.top) / Math.max(1, r.height - 300));
+      else p = this.clamp((vh - r.top) / (vh * 0.85));
+      const prev = this._pv.get(el);
+      let s = (prev == null || this._reduce) ? p : prev + (p - prev) * 0.12;
+      if (Math.abs(p - s) < 0.0004) s = p;
+      if (prev == null || Math.abs(s - prev) > 0.00005) el.style.setProperty('--p', s.toFixed(4));
+      this._pv.set(el, s);
+      if (s !== p) moving = true;
+      if (el.id === 'method') {
+        const idx = Math.min(3, Math.floor(s * 4.0001));
+        if (idx !== (this.state && this.state.fly || 0)) this.setState({ fly: idx });
+      }
+    }
+    this._moving = moving;
+  }
+
+  renderVals() {
+    if (!this._setRoot) {
+      this._setRoot = (el) => { this.root = el; if (el) { this._tracks = null; this.observe(); } };
+      const rings = [];
+      for (let i = 0; i < 16; i++) {
+        const k = i / 15;
+        rings.push({ s: (0.5 + 0.5 * k).toFixed(3), base: (i * 3.2).toFixed(1), spin: ((i % 2 ? -1 : 1) * (14 + i * 5)).toFixed(1), o: (0.18 + 0.8 * (1 - Math.abs(k - 0.75) * 1.1)).toFixed(2) });
+      }
+      this._rings = rings;
+    }
+    const st = this.state || {};
+    const vh = st.vh || (typeof window !== 'undefined' ? window.innerHeight : 860);
+    const stageH = (vh >= 520 && vh <= 1200) ? vh : 860;
+    this._stageH = stageH;
+    const heroH = Math.max(680, stageH);
+    const vw = st.vw || (typeof window !== 'undefined' ? window.innerWidth : 1440);
+    // on narrow screens size the hero logo by width so the whole mark sits behind the headline, as on desktop
+    const logoH = vw < 760 ? Math.round(Math.min(heroH * 1.28, vw * 1.05 * 435 / 317)) : Math.round(heroH * 1.28);
+    const ctaLogoH = 1000;
+
+    const tab = st.tab || 0;
+    const tabs = ['Short form', 'Podcast trailers', 'Long form'].map((label, i) => ({
+      label: label,
+      pressed: i === tab ? 'true' : 'false',
+      color: i === tab ? '#000000' : '#a3a3a3',
+      pick: () => this.setState({ tab: i })
+    }));
+    const sets = [
+      { min: 220, items: [['9 / 16', 'mx-bg1', 'Reel', '0:42'], ['9 / 16', 'mx-bg2', 'Short', '0:58'], ['9 / 16', 'mx-bg3', 'TikTok', '0:31'], ['9 / 16', 'mx-bg4', 'Reel', '0:49']] },
+      { min: 420, items: [['16 / 9', 'mx-bg2', 'Trailer', '1:12'], ['16 / 9', 'mx-bg1', 'Teaser', '0:45'], ['16 / 9', 'mx-bg4', 'Clip', '0:38'], ['16 / 9', 'mx-bg3', 'Trailer', '1:05']] },
+      { min: 520, items: [['16 / 9', 'mx-bg3', 'YouTube', '14:20'], ['16 / 9', 'mx-bg1', 'Documentary', '22:05']] }
+    ];
+    const set = sets[tab];
+    const cards = set.items.map((it, i) => ({ ratio: it[0], bg: it[1], kind: it[2], len: it[3], delay: i * 90 }));
+
+    const fly = st.fly || 0;
+    const stepData = [
+      ['Footage in', 'Send your raw files through a shared folder, with notes and a few references. Any camera, any length.'],
+      ['The cut', 'A dedicated editor builds the story: structure, pacing and hooks that hold attention to the end.'],
+      ['The polish', 'Sound design, color, captions and motion graphics, until every frame feels finished.'],
+      ['Ready to upload', 'You review, we refine, then deliver exports sized for every platform you post on.']
+    ];
+    const stageLabels = ['Footage', 'The cut', 'Polish', 'Upload'];
+    const steps = stepData.map((s, i) => ({ num: '0' + (i + 1), title: s[0], text: s[1], o: i === fly ? '1' : '0.38', fill: i <= fly ? 1 : 0 }));
+    const outputs = [['Short form', '9:16', 10, 18], ['Podcasts', '1:1', 16, 16], ['Long form', '16:9', 22, 13]].map((o) => ({
+      label: o[0], ratio: o[1], w: o[2], h: o[3],
+      op: fly === 3 ? '1' : '0.4',
+      border: fly === 3 ? 'rgba(255,255,255,0.4)' : '#262626'
+    }));
+
+    const process = [
+      ['1', 'Quick chat', 'A short chat to understand your channel, your audience and what the videos need to achieve.'],
+      ['2', 'Footage & brief', 'You share raw files and references. We map out hooks, structure and style before we cut.'],
+      ['3', 'First cut', 'You get a first version within [X] days, built for retention from the very first second.'],
+      ['4', 'Revisions & delivery', 'Your notes, our polish. Final files exported for every platform you post on.']
+    ].map((s) => ({ num: s[0], title: s[1], text: s[2] }));
+
+    const open = st.faq == null ? 0 : st.faq;
+    const faqs = [
+      ['What do you need from me to get started?', 'Your raw footage, any brand assets, and a few examples of videos you like. We handle everything else.'],
+      ['How long does a project take?', 'It depends on the format and length. Short form usually comes back within [X] days, long form within [X] days.'],
+      ['How many revisions are included?', '[X] rounds of revisions are included in every package, so you never get stuck with a cut you don’t love.'],
+      ['Which platforms do you edit for?', 'YouTube, Instagram Reels, TikTok, YouTube Shorts, LinkedIn and podcast platforms, each exported in the right format.'],
+      ['Can you handle a full podcast?', 'Yes. We can edit the full episode, then cut trailers and short clips from it so one recording feeds every channel.']
+    ].map((f, i) => ({
+      q: f[0], a: f[1],
+      expanded: i === open ? 'true' : 'false',
+      rows: i === open ? '1fr' : '0fr',
+      rot: i === open ? 45 : 0,
+      color: i === open ? '#fafafa' : '#cfcfcf',
+      iconBg: i === open ? '#fafafa' : 'transparent',
+      iconColor: i === open ? '#000000' : '#fafafa',
+      toggle: () => this.setState({ faq: (this.state && this.state.faq != null ? this.state.faq : 0) === i ? -1 : i })
+    }));
+
+    if (!this._go) {
+      this._go = {};
+      ['site', 'work', 'method', 'reviews', 'spotlight', 'services', 'faq', 'contact'].forEach((k) => { this._go[k] = () => this.openSite(k === 'site' ? null : k); });
+      this._goHome = (e) => { if (e && e.preventDefault) e.preventDefault(); this.setState({ site: 'home', returned: true }); window.scrollTo(0, 0); };
+    }
+    const siteMode = st.site || 'home';
+    const waUrl = 'https://wa.me/989102864873?text=' + encodeURIComponent("Hi Moxify, I'd like to talk about editing my videos.");
+    const heroVideo = this.props.heroVideo || 'assets/b/97a75f825c8b30c19a696673b0789aa6.mp4';
+    const la = Number(this.props.logoStrength);
+    return {
+      setRoot: this._setRoot,
+      jsClass: st.js ? 'mx-js' : '',
+      modeClass: 'is-' + siteMode + (st.returned ? ' mx-returned' : ''),
+      showIntro: !!st.js,
+      go: this._go,
+      goHome: this._goHome,
+      heroVideo: heroVideo,
+      waUrl: waUrl,
+      hasReel: !!heroVideo,
+      belt: ['Short form', 'Podcasts', 'Launch videos', 'YouTube edits', 'Reels', 'TikTok', 'Trailers', 'Brand films'].concat(['Short form', 'Podcasts', 'Launch videos', 'YouTube edits', 'Reels', 'TikTok', 'Trailers', 'Brand films']).map((x) => ({ label: x })),
+      themeClass: st.theme === 'light' ? 'mx-light-mode' : '',
+      isLight: st.theme === 'light',
+      isDark: st.theme !== 'light',
+      themeLabel: st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
+      toggleTheme: this._toggleTheme || (this._toggleTheme = () => {
+        const next = (this.state && this.state.theme) === 'light' ? 'dark' : 'light';
+        try { window.localStorage.setItem('mx-theme', next); } catch (e) { /* storage unavailable */ }
+        this.setState({ theme: next });
+      }),
+      showDots: this.props.showDots !== false,
+      logoA: isNaN(la) ? 0.24 : la,
+      heroH: heroH,
+      logoH: logoH,
+      logoW: Math.round(logoH * 317 / 435),
+      ctaLogoH: ctaLogoH,
+      ctaLogoW: Math.round(ctaLogoH * 317 / 435),
+      stageH: stageH,
+      mStageH: vw < 600 ? Math.min(stageH, 620) : stageH,
+      mStageTop: vw < 600 ? Math.max(0, Math.round((stageH - Math.min(stageH, 620)) / 2) + 20) : 0,
+      methodH: vw < 600 ? Math.round(Math.min(stageH, 620) * 1.9) : Math.round(stageH * 3.2),
+      hexSize: vw < 600 ? Math.max(110, Math.min(150, vw - 254)) : Math.min(400, Math.round(stageH * 0.4)),
+      tabs: tabs,
+      tabX: tab * 100,
+      cards: cards,
+      cardMin: set.min,
+      rings: this._rings,
+      flyNum: fly + 1,
+      flyTitle: stageLabels[fly],
+      outputs: outputs,
+      steps: steps,
+      process: process,
+      faqs: faqs,
+      stats: [
+        { value: '50M+', label: 'Views generated for clients', delay: 0 },
+        { value: '500+', label: 'Videos edited and delivered', delay: 120 },
+        { value: '4 yrs', label: 'Of editing for creators and brands', delay: 240 }
+      ],
+      reel: [
+        ['Short form', 'Reels, Shorts and TikToks cut with hooks, captions and pacing that hold attention to the last frame.', '9 / 16', 'mx-row-v', '', [
+          ['mx-bg1', 'YouTube', 'True Hustle Podcast', 'truehustlepodcast', 'df64f3ac861d2a271cb9912784082693', 'Podcast moment cut into a short: hook first, captions on every beat.', '130c50798a214f3b3fd1dcec7328fe60', '22ae915083e048bae5667e378da40390', 'https://youtube.com/shorts/7kAxhrGHzEY'],
+          ['mx-bg2', 'Instagram', 'Aslynda', 'aslynda_tm', 'd906b663a6112363f7d4d8bba24f9925', 'Brand reel edited for retention, with clean captions and pace.', 'd38bf794b7a58b67d0f7d7df97cdbf0c', '8fda18db0f0a246e3964879a56e9107d', 'https://www.instagram.com/reel/Db5t0cjIyiU/'],
+          ['mx-bg3', 'Instagram', 'The Coffee Party', 'thecoffeeparty', '8f7ccd02a4f64ac5b0d5924d73376bf1', 'Story-led short with motion graphics and a strong opening line.', 'f965c4d5e3850fa29e461e6580d5da2d', '1b87297ebb3eede3ea577a040329042c', 'https://www.instagram.com/thecoffeeparty/'],
+          ['mx-bg4', 'Instagram', 'Moxify', 'moxify_studio', '1d07adfd4b11b90b6b15a30e37ee026e', 'Short-form edit with kinetic captions and sound design.', 'a7b6a167137fca7485d01b22b06b01d8', '9413426a39eacda242b697395739c37a', 'https://www.instagram.com/reel/DZprnczsvr8/'],
+          ['mx-bg1', 'Instagram', 'Moxify', 'moxify_studio', '1d07adfd4b11b90b6b15a30e37ee026e', 'A reel built to be watched to the end, with clean captions and pace.', '434a0391704355eea621f5c89116b255', '90ee0ffb90f04f84e2a3b4ac842fe8f7', 'https://www.instagram.com/reel/DZ0GvzqNPgU/']
+        ]],
+        ['Podcasts', 'Full episodes cut with pace, clean audio, sound design and visuals that keep people listening.', '16 / 9', 'mx-row-h', 'Podcast', [
+          ['mx-bg2','Instagram','Moxify','moxify_studio','1d07adfd4b11b90b6b15a30e37ee026e','Mark Manson podcast cut with a custom pixel style that makes every key line pop.','ac938e8f0892f0d385cc56621b618a4b','d2d6de5bd08ed0e103b97f66efa88a16','https://www.instagram.com/reel/DfhoSoBMate/'],
+          ['mx-bg4','Instagram','Moxify','moxify_studio','1d07adfd4b11b90b6b15a30e37ee026e',"Jay Shetty podcast edit styled to match the show's own colour, light and vibe.",'8382a127b2f6560d63fe37d9e298bf91','b563c3bea92118dec749f9be39e2e2b6','https://www.instagram.com/reel/DeHUxTqi-Dt/']
+        ]],
+        ['Launch videos', 'Launch films edited so the story is clear in seconds and gives people a reason to care.', '16 / 9', 'mx-row-h', 'Launch video', [['mx-bg3','Instagram','Moxify','moxify_studio','1d07adfd4b11b90b6b15a30e37ee026e','Launch film cut with kinetic type and fast pacing, so the story lands in seconds.','9547479d56eeaa2248599ba7ef685e71','dd8dcc09ca3e1c86820fae9468dc1deb',''], ['mx-bg1', 'LinkedIn']]]
+      ].map((g) => ({ title: g[0], text: g[1], ratio: g[2], rowClass: g[3], label: g[4], labeled: !!g[4], posts: g[5].map((c) => ({ bg: c[0], platform: c[1], name: c[2] || '[CLIENT NAME]', user: c[3] || '[username]', hasAvatar: !!c[4], noAvatar: !c[4], avatar: c[4] ? __b(c[4]) : '', cap: c[5] || '[CAPTION FROM THE POST]', hasVideo: !!c[6], video: c[6] ? __b(c[6]) : '', poster: c[7] ? __b(c[7]) : '', link: c[8] || (c[3] ? 'https://www.instagram.com/' + c[3] + '/' : '#') })) })),
+      tiers: this.tierList(),
+      rolesL: [['Lead editors', 'M4 6h16v12H4zM9 9l6 3-6 3z', -6], ['Motion designers', 'M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.4-.9z', 4], ['Colorists', 'M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c2.5 0 4.6-2.1 4.6-4.6C22 6 17.5 3 12 3zM7.5 12.5h.01M9.5 8h.01M14.5 8h.01', -3]].map((r, i) => ({ label: r[0], icon: r[1], rot: r[2], delay: i * 120 })),
+      rolesR: [['Sound designers', 'M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0', 5], ['Thumbnail designers', 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15 9h.01', -4], ['Project managers', 'M9 4h6v3H9zM6 6h12v15H6zM9 12l2 2 4-4', 6]].map((r, i) => ({ label: r[0], icon: r[1], rot: r[2], delay: i * 120 + 60 }))
+    };
+  }
+
+  // Moxify chat assistant (trial): a rule-based bot with ready answers. It matches the visitor's words
+  // to topics, replies with a typing delay, offers follow-up chips, and hands anything it can't answer to WhatsApp.
+  // "Your brief": a step-by-step questionnaire. Built in plain DOM inside .mx-qz-mount, rebuilt from this._qz if the
+  // mount is ever re-rendered empty. The last step writes a ready WhatsApp message from the answers.
+  quizSteps() {
+    return [
+      { id: 'need', label: 'Edits', q: 'What do you need edited?', sub: 'Pick all that apply.', multi: true, opts: [
+        ['Podcast episodes', 'Full episodes, trailers and clips'], ['Short-form videos', 'Reels, Shorts and TikToks'],
+        ['Long-form YouTube videos', 'Videos people watch to the end'], ['A launch or product video', 'Launches and announcements']] },
+      { id: 'who', label: 'You are', q: 'Which best describes you?', opts: [
+        ['Founder or CEO', 'Building a personal brand'], ['Content creator', 'Growing a channel or audience'],
+        ['Podcast host', 'Running a show'], ['Business or brand', 'Marketing a company'], ['Agency', 'Editing for your clients']] },
+      { id: 'where', label: 'Posting on', q: 'Where will the videos be posted?', sub: 'Pick all that apply.', multi: true, opts: [
+        ['YouTube', ''], ['Instagram', ''], ['TikTok', ''], ['LinkedIn', ''], ['Podcast platforms', 'Spotify, Apple and others']] },
+      { id: 'vol', label: 'Volume', q: 'How many videos do you need?', opts: [
+        ['A one-off project', 'One video or a single launch'], ['1 to 4 a month', ''], ['5 to 10 a month', ''], ['11 to 20 a month', ''], ['20+ a month', 'Ongoing, high volume']] },
+      { id: 'style', label: 'Style', q: 'What style feels like you?', opts: [
+        ['Clean and minimal', 'Simple, sharp, lets you talk'], ['Bold and energetic', 'Fast cuts, big captions, motion'],
+        ['Cinematic', 'Colour, light and atmosphere'], ['Match my brand', 'Your colours and fonts'], ['Not sure yet', 'Show me what works']] },
+      { id: 'footage', label: 'Footage', q: 'Where is your footage at?', opts: [
+        ['Ready to send', 'Raw files are recorded'], ['Recording soon', 'Filming in the next weeks'], ['Not recorded yet', 'Still planning']] },
+      { id: 'start', label: 'Start', q: 'When would you like to start?', opts: [
+        ['As soon as possible', ''], ['This month', ''], ['Next month', ''], ['Just exploring', 'No rush, getting a feel']] }
+    ];
+  }
+
+  quizPackages(a) {
+    const need = a.need || [], out = [];
+    if (need.indexOf('Podcast episodes') > -1) out.push('Podcasting');
+    if (need.indexOf('Short-form videos') > -1) out.push("Founder's Brand");
+    if (need.indexOf('A launch or product video') > -1) out.push('Launch Video');
+    if (!out.length && need.indexOf('Long-form YouTube videos') > -1) out.push('a custom long-form package');
+    return out;
+  }
+
+  quizMessage(a, name) {
+    const lc = (s) => s ? s.charAt(0).toLowerCase() + s.slice(1) : s;
+    const list = (arr) => !arr || !arr.length ? '' : arr.length === 1 ? arr[0] : arr.slice(0, -1).join(', ') + ' and ' + arr[arr.length - 1];
+    const who = { 'Founder or CEO': 'a founder', 'Content creator': 'a content creator', 'Podcast host': 'a podcast host', 'Business or brand': 'running a business', 'Agency': 'running an agency' }[a.who] || '';
+    const pk = this.quizPackages(a);
+    const lines = [];
+    lines.push('Hi Moxify! 👋');
+    lines.push((name && name.trim() ? "I'm " + name.trim() + (who ? ', ' + who + ',' : '') : (who ? "I'm " + who : "I'm")) + ' and I need help with ' + list((a.need || []).map(lc)) + '.');
+    lines.push('');
+    if (a.where && a.where.length) lines.push('• Posting on: ' + list(a.where));
+    if (a.vol) lines.push('• Volume: ' + lc(a.vol));
+    if (a.style) lines.push('• Style: ' + lc(a.style));
+    if (a.footage) lines.push('• Footage: ' + lc(a.footage));
+    if (a.start) lines.push('• Start: ' + lc(a.start));
+    if (pk.length) { lines.push(''); lines.push('Your site suggested ' + list(pk) + ' for me.'); }
+    lines.push('');
+    lines.push('Can we talk about the next steps?');
+    return lines.join('\n');
+  }
+
+  quizMount() {
+    const root = this.root;
+    const mount = root ? root.querySelector('.mx-qz-mount') : null;
+    if (!mount || mount.querySelector('.mx-qz')) return;
+    if (!this._qz) this._qz = { step: 0, ans: {}, name: '', text: null, dir: 1 };
+    const qz = this._qz, steps = this.quizSteps(), N = steps.length;
+    const WA = 'https://wa.me/989102864873';
+    const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const box = document.createElement('div');
+    box.className = 'mx-qz';
+    mount.appendChild(box);
+    box.innerHTML = '<div class="mx-qz-bg" aria-hidden="true"><canvas></canvas></div><div class="mx-qz-grid"><div class="mx-qz-sky" aria-hidden="true"><span class="mx-qz-tag">Your universe</span><span class="mx-qz-cap"></span></div><div class="mx-qz-main"></div></div>';
+    const main = box.querySelector('.mx-qz-main');
+    const chk = '<span class="mx-qz-chk" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>';
+    const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+    const has = (s) => { const v = qz.ans[s.id]; return s.multi ? !!(v && v.length) : !!v; };
+    const nextOf = (i) => (qz.ret && steps.every(has) ? N : i + 1);
+    const go = (i, dir) => { qz.step = Math.max(0, Math.min(N, i)); qz.dir = dir; draw(true); };
+    const draw = (focus) => {
+      const i = qz.step;
+      box.classList.toggle('is-done', i >= N);
+      if (i >= N) return drawDone(focus);
+      const s = steps[i];
+      const pct = Math.round((i / N) * 100);
+      let h = '<div class="mx-qz-top"><span>Step <b>' + (i + 1) + '</b> of ' + N + '</span><span>' + esc(s.label) + '</span></div>' +
+        '<div class="mx-qz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + i + '"><i style="width:' + Math.max(pct, 4) + '%"></i></div>' +
+        '<div class="mx-qz-body' + (qz.dir < 0 ? ' back' : '') + '"><h3 class="mx-qz-q" tabindex="-1">' + esc(s.q) + '</h3>' + (s.sub ? '<p class="mx-qz-sub">' + esc(s.sub) + '</p>' : '') +
+        '<div class="mx-qz-opts" role="group" aria-label="' + esc(s.q) + '">';
+      s.opts.forEach((o, k) => {
+        const v = qz.ans[s.id];
+        const on = s.multi ? !!(v && v.indexOf(o[0]) > -1) : v === o[0];
+        h += '<button type="button" class="mx-qz-opt" data-k="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '"><span class="mx-qz-key">' + String.fromCharCode(65 + k) + '</span><span><strong>' + esc(o[0]) + '</strong>' + (o[1] ? '<small>' + esc(o[1]) + '</small>' : '') + '</span>' + chk + '</button>';
+      });
+      h += '</div><div class="mx-qz-foot"><span class="mx-qz-hint">' + (s.multi ? 'Choose one or more, then continue' : 'Choose one to continue') + '</span><div class="mx-qz-btns">' +
+        (i > 0 ? '<button type="button" class="mx-qz-btn" data-act="back">Back</button>' : '') +
+        '<button type="button" class="mx-qz-btn pri" data-act="next"' + (has(s) ? '' : ' disabled') + '>' + (i === N - 1 || nextOf(i) === N ? 'See my brief' : 'Next') + arrow + '</button></div></div></div>';
+      main.innerHTML = h;
+      box.querySelectorAll('.mx-qz-opt').forEach((b) => b.addEventListener('click', () => {
+        const o = s.opts[+b.getAttribute('data-k')][0];
+        if (s.multi) {
+          const v = (qz.ans[s.id] || []).slice(), at = v.indexOf(o);
+          if (at > -1) v.splice(at, 1); else v.push(o);
+          qz.ans[s.id] = v; b.setAttribute('aria-pressed', at > -1 ? 'false' : 'true');
+          box.querySelector('[data-act="next"]').disabled = !v.length;
+        } else {
+          qz.ans[s.id] = o;
+          box.querySelectorAll('.mx-qz-opt').forEach((x) => x.setAttribute('aria-pressed', x === b ? 'true' : 'false'));
+          box.querySelector('[data-act="next"]').disabled = false;
+          clearTimeout(this._qzT);
+          this._qzT = setTimeout(() => { if (qz.step === i) go(nextOf(i), 1); }, 380);
+        }
+        qz.text = null;
+      }));
+      const nx = box.querySelector('[data-act="next"]'), bk = box.querySelector('[data-act="back"]');
+      nx.addEventListener('click', () => { if (has(s)) go(nextOf(i), 1); });
+      if (bk) bk.addEventListener('click', () => go(i - 1, -1));
+      if (focus) { const q = box.querySelector('.mx-qz-q'); if (q) q.focus({ preventScroll: true }); }
+    };
+    const drawDone = (focus) => {
+      qz.ret = false;
+      const a = qz.ans, pk = this.quizPackages(a);
+      const val = (s) => { const v = a[s.id]; return Array.isArray(v) ? v.join(', ') : (v || ''); };
+      const listTxt = (arr) => arr.length === 1 ? arr[0] : arr.slice(0, -1).join(', ') + ' + ' + arr[arr.length - 1];
+      let h = '<div class="mx-qz-top"><span><b>Done</b>, your brief is ready</span><span>' + N + ' of ' + N + '</span></div>' +
+        '<div class="mx-qz-bar"><i style="width:100%"></i></div>' +
+        '<div class="mx-qz-body mx-qz-done"><div>' +
+          '<span class="mx-qz-badge">✓ Brief complete</span>' +
+          '<h3 tabindex="-1">We know exactly what you need.</h3>' +
+          '<p>Here is what you told us. Change anything you like, then send it to us on WhatsApp and we will pick it up from there.</p>' +
+          '<ul class="mx-qz-sum">';
+      steps.forEach((s, k) => { h += '<li><span>' + esc(s.label) + '</span><em>' + esc(val(s)) + '</em><button type="button" class="mx-qz-edit" data-step="' + k + '">Edit</button></li>'; });
+      h += '</ul>' + (pk.length ? '<div class="mx-qz-pkg">Best fit for you: <b>' + esc(listTxt(pk)) + '</b></div>' : '') + '</div>' +
+        '<div class="mx-qz-msg"><label for="mx-qz-name">Your name (optional)</label><input id="mx-qz-name" class="mx-qz-name" type="text" maxlength="60" autocomplete="name" placeholder="e.g. Alex">' +
+          '<label for="mx-qz-text">Your message</label><textarea id="mx-qz-text" class="mx-qz-text" maxlength="1200"></textarea>' +
+          '<div class="mx-qz-cta"><span class="mx-qz-cta-note">We understand exactly which service you need. Let’s continue the conversation on WhatsApp.</span>' +
+          '<div class="mx-qz-cta-row"><a class="mx-qz-btn wa" target="_blank" rel="noopener noreferrer"><svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>Let’s talk on WhatsApp</a>' +
+          '<button type="button" class="mx-qz-btn" data-act="restart">Start over</button></div></div></div></div>';
+      main.innerHTML = h;
+      const nameEl = box.querySelector('.mx-qz-name'), textEl = box.querySelector('.mx-qz-text'), wa = box.querySelector('.mx-qz-btn.wa');
+      nameEl.value = qz.name || '';
+      const sync = () => { wa.href = WA + '?text=' + encodeURIComponent(textEl.value); };
+      textEl.value = qz.text != null ? qz.text : this.quizMessage(a, qz.name);
+      sync();
+      nameEl.addEventListener('input', () => { qz.name = nameEl.value; if (qz.text == null) { textEl.value = this.quizMessage(a, qz.name); sync(); } });
+      textEl.addEventListener('input', () => { qz.text = textEl.value; sync(); });
+      box.querySelectorAll('.mx-qz-edit').forEach((b) => b.addEventListener('click', () => { qz.ret = true; go(+b.getAttribute('data-step'), -1); }));
+      box.querySelector('[data-act="restart"]').addEventListener('click', () => { qz.ans = {}; qz.name = ''; qz.text = null; qz.ret = false; go(0, -1); });
+      if (focus) { const t = box.querySelector('h3'); if (t) t.focus({ preventScroll: true }); }
+    };
+    draw(false);
+    const skyCv = box.querySelector('.mx-qz-bg canvas');
+    if (skyCv) this.quizSky(skyCv, box.querySelector('.mx-qz-cap'), qz, steps, has, box.querySelector('.mx-qz-sky'));
+  }
+
+  // Pixel-art universe that grows with the brief: stage n = number of answered steps (in order).
+  // 1 sun + orbits, 2 first planet, 3 a planet per platform, 4 asteroid belt, 5 ringed planet, 6 comet, 7 spiral galaxy.
+  quizSky(canvas, cap, qz, steps, has, anchor) {
+    const ctx = canvas.getContext && canvas.getContext('2d');
+    if (!ctx) return;
+    const N = steps.length, reduce = !!this._reduce;
+    const CAPS = ['Answer to start building your universe', 'A sun is born', 'Your first planet takes orbit', 'A world for every platform',
+      'An asteroid belt forms', 'A ringed planet appears', 'A comet streaks across your sky', 'Your galaxy is complete ✦'];
+    const rgb = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const mixC = new Map();
+    const mix = (h, w, k) => { const key = h + w + k; let v = mixC.get(key); if (!v) { const a = rgb(h), b = rgb(w); v = 'rgb(' + a.map((q, i) => Math.round(q + (b[i] - q) * k)).join(',') + ')'; mixC.set(key, v); } return v; };
+    const ease = (x) => { x = Math.max(0, Math.min(1, x)); return 1 - Math.pow(1 - x, 3); };
+    const rng = (seed) => () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+    const WHO = { 'Founder or CEO': '#60A5FA', 'Content creator': '#F472B6', 'Podcast host': '#A78BFA', 'Business or brand': '#34D399', 'Agency': '#F87171' };
+    const PLAT = { 'YouTube': '#FF4B3E', 'Instagram': '#E1306C', 'TikTok': '#25F4EE', 'LinkedIn': '#3B82F6', 'Podcast platforms': '#1DB954' };
+    const VOL = { 'A one-off project': 26, '1 to 4 a month': 44, '5 to 10 a month': 70, '11 to 20 a month': 100, '20+ a month': 140 };
+    const STYLE = { 'Clean and minimal': '#E5E5E5', 'Bold and energetic': '#FF3DCB', 'Cinematic': '#FF8A3D', 'Match my brand': '#FFB020', 'Not sure yet': '#7CFFB2' };
+    const FOOT = { 'Ready to send': 1, 'Recording soon': 0.65, 'Not recorded yet': 0.4 };
+    const ARMS = { 'As soon as possible': 4, 'This month': 3, 'Next month': 2, 'Just exploring': 2 };
+    let W = 0, H = 0, born = [], stage = -1, lastCap = '', AX = 0, AY = 0, AW = 40, AH = 40, img = null, buf = null, side = true, last = 0;
+    const P = 3;
+    // star field in fixed canvas units, so stars stay put when the section height changes between steps
+    const r = rng(7), stars = [], gal = [], belt = [], neb = [];
+    for (let k = 0; k < 6000; k++) stars.push([r() * 760, r() * 900, r() * 6.28, 0.4 + r() * 1.6, r() < 0.12, r()]);
+    for (let k = 0; k < 1300; k++) gal.push([0.12 + Math.pow(r(), 0.8) * 0.95, Math.floor(r() * 4), (r() - 0.5) * 0.55, r(), r() * 6.28]);
+    for (let k = 0; k < 160; k++) belt.push([r() * 6.28, r(), r()]);
+    for (let k = 0; k < 5; k++) neb.push([r(), r(), 0.2 + r() * 0.18, k % 4]);
+    const resize = () => {
+      const cw = canvas.clientWidth, ch = canvas.clientHeight;
+      const w = Math.max(40, Math.round(cw / P)), h = Math.max(40, Math.round(ch / P));
+      if (w !== W || h !== H) { W = w; H = h; canvas.width = W; canvas.height = H; img = ctx.createImageData(W, H); buf = img.data; }
+      const bg = canvas.parentNode, bx = bg && bg.parentNode;
+      side = !!(bg && bx && bg.offsetWidth < bx.offsetWidth * 0.9);
+      // the solar system sits on the (frameless) sky column and spills out over the rest of the section
+      const cr = canvas.getBoundingClientRect(), ar = anchor ? anchor.getBoundingClientRect() : cr;
+      AX = (ar.left + ar.width / 2 - cr.left) / P; AY = (ar.top + ar.height / 2 - cr.top) / P;
+      AW = Math.max(30, ar.width / P); AH = Math.max(30, ar.height / P);
+    };
+    // pixels go straight into one ImageData buffer (alpha-blended), pushed to the canvas once per frame
+    const colC = new Map();
+    const col = (c) => { let v = colC.get(c); if (!v) { if (c.charAt(0) === '#') v = rgb(c); else { const m = c.match(/\d+/g); v = [+m[0], +m[1], +m[2]]; } colC.set(c, v); } return v; };
+    const px = (x, y, c, a) => {
+      x = Math.round(x); y = Math.round(y); if (x < 0 || y < 0 || x >= W || y >= H) return;
+      a = a == null ? 1 : a > 1 ? 1 : a; if (a <= 0.004) return;
+      const v = col(c), i = (y * W + x) * 4, da = buf[i + 3] / 255, oa = a + da * (1 - a), k = da * (1 - a);
+      buf[i] = (v[0] * a + buf[i] * k) / oa; buf[i + 1] = (v[1] * a + buf[i + 1] * k) / oa; buf[i + 2] = (v[2] * a + buf[i + 2] * k) / oa; buf[i + 3] = oa * 255;
+    };
+    const disc = (x, y, r, c, shade) => {
+      const R = Math.max(1, Math.round(r));
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        if (dx * dx + dy * dy > R * R + R * 0.6) continue;
+        let col = c;
+        if (shade) { const l = (-dx - dy) / (R * 1.6); col = l > 0.32 ? mix(c, '#ffffff', 0.45) : l < -0.38 ? mix(c, '#000000', 0.5) : c; }
+        px(x + dx, y + dy, col, 1);
+      }
+    };
+    const glow = (x, y, r, g, c, a) => {
+      const R = Math.round(r + g);
+      for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+        const d = Math.sqrt(dx * dx + dy * dy);
+        if (d <= r || d > r + g) continue;
+        const f = 1 - (d - r) / g;
+        if (f < 0.55 && ((Math.round(x + dx) + Math.round(y + dy)) & 1)) continue;
+        px(x + dx, y + dy, c, a * f);
+      }
+    };
+    const burst = (x, y, age, c) => {
+      if (age > 800) return;
+      const k = age / 800, rad = 2 + k * 14;
+      for (let i = 0; i < 16; i++) { const an = i / 16 * 6.283; px(x + Math.cos(an) * rad, y + Math.sin(an) * rad * 0.8, c, 1 - k); }
+    };
+    const frame = (now) => {
+      if (!canvas.isConnected || !this._alive) return;
+      this._qzRaf = requestAnimationFrame(frame);
+      if (this._qzSkyHidden) return;
+      if (now - last < 31) return;
+      last = now;
+      resize();
+      if (!buf) return;
+      const t = reduce ? 4000 : now;
+      // stage from the answers, in order
+      let st = 0; for (let i = 0; i < N; i++) { if (has(steps[i])) st++; else break; }
+      for (let s = 1; s <= N; s++) { if (st >= s && !born[s]) born[s] = now; if (st < s) born[s] = 0; }
+      if (st !== stage) { stage = st; const c = CAPS[st]; if (c !== lastCap) { lastCap = c; cap.textContent = c; } }
+      const age = (s) => born[s] ? (reduce ? 99999 : now - born[s]) : -1;
+      const a = qz.ans;
+      const cx = AX, cy = AY;
+      const S = Math.max(10, Math.min(AW * 1.2, W * 0.69, AX / 0.8 * 1.05 + 4, 130));
+      const orb = [0.34, 0.55, 0.8].map((k) => S * k);
+      buf.fill(0);
+      // nebula (galaxy stage)
+      const gA = age(7);
+      if (gA >= 0) {
+        const cols = ['#7C3AED', '#2563EB', '#DB2777', '#FFB020'];
+        neb.forEach((n) => {
+          const nx = n[0] * W, ny = n[1] * H, nr = n[2] * Math.min(W, H) * ease(gA / 1800);
+          const R = Math.round(nr), X0 = Math.round(nx), Y0 = Math.round(ny);
+          for (let dy = -R; dy <= R; dy++) {
+            const yy = Y0 + dy; if (yy < 0 || yy >= H) continue;
+            let x = X0 - R; x += ((4 - ((x + yy * 3) % 4 + 4) % 4) % 4);
+            for (; x <= X0 + R; x += 4) {
+              const dx = x - X0, d = Math.sqrt(dx * dx + dy * dy) / Math.max(1, nr); if (d > 1) continue;
+              px(x, yy, cols[n[3]], 0.2 * (1 - d));
+            }
+          }
+        });
+      }
+      // stars
+      stars.forEach((s) => { if (s[0] >= W || s[1] >= H) return; const f = side ? s[0] / W : s[1] / H; if (f > 0.45 && s[5] < (f - 0.45) * 2) return; const b = 0.25 + 0.75 * Math.abs(Math.sin(t / 1000 * s[3] + s[2])); px(s[0], s[1], s[4] ? '#FFE7A3' : '#ffffff', b * (s[4] ? 0.9 : 0.55)); });
+      // galaxy spiral
+      if (gA >= 0) {
+        const arms = ARMS[a.start] || 3, grow = ease(gA / 2200), GR = Math.max(W, Math.min(H, W * 1.6)) * 0.5, GX = GR, GY = GR * 0.85;
+        const pal = ['#ffffff', '#FFB020', WHO[a.who] || '#A78BFA', STYLE[a.style] || '#7CFFB2', '#93C5FD'];
+        gal.forEach((g) => {
+          if (g[0] > grow * 1.08) return;
+          const arm = g[1] % arms, an = arm * 6.283 / arms + g[0] * 3.4 + g[2] + t / 1000 * 0.06;
+          const x = cx + Math.cos(an) * g[0] * GX, y = cy + Math.sin(an) * g[0] * GY;
+          if (Math.abs(x - cx) < orb[2] * 0.9 && Math.abs(y - cy) < orb[2] * 0.42) return;
+          const b = 0.35 + 0.65 * Math.abs(Math.sin(t / 1000 * 1.3 + g[4]));
+          px(x, y, pal[Math.floor(g[3] * pal.length)], Math.min(1, b * (1.25 - g[0] * 0.45)));
+        });
+      }
+      const items = [];
+      // orbits (sweep in)
+      const sA = age(1);
+      if (sA >= 0) {
+        orb.forEach((rx, k) => {
+          const ry = rx * 0.42, sweep = ease((sA - 300 - k * 220) / 900);
+          if (sweep <= 0) return;
+          const n = Math.ceil(6.283 * rx / 1.6);
+          for (let j = 0; j < n * sweep; j++) { if (j % 3) continue; const an = j / n * 6.283; px(cx + Math.cos(an) * rx, cy + Math.sin(an) * ry, '#ffffff', 0.22); }
+        });
+        // sun rises from below
+        const rise = ease(sA / 1300), sr = Math.max(3, S * 0.14), sy = cy + (1 - rise) * (AH / 2 + sr * 3);
+        items.push([cy, () => {
+          const pulse = 1 + 0.06 * Math.sin(t / 1000 * 2.2);
+          glow(cx, sy, sr, sr * 1.6 * pulse, '#FF9A1A', 0.55);
+          disc(cx, sy, sr, '#FFB020', false);
+          disc(cx - sr * 0.25, sy - sr * 0.25, sr * 0.55, '#FFE08A', false);
+          px(cx - sr * 0.4, sy - sr * 0.45, '#FFFBEA', 1);
+          const rays = Math.max(1, (a.need || []).length) * 2;
+          for (let k = 0; k < rays; k++) { const an = k / rays * 6.283 + t / 1000 * 0.3; px(cx + Math.cos(an) * (sr + sr * 1.9), sy + Math.sin(an) * (sr + sr * 1.9), '#FFD36B', 0.8); }
+        }]);
+      }
+      const planet = (s, rx, phase, speed, r, col, ring) => {
+        const A = age(s); if (A < 0) return;
+        const an = phase + t / 1000 * speed, x = cx + Math.cos(an) * rx, y = cy + Math.sin(an) * rx * 0.42;
+        const sc = ease(A / 700), rr = Math.max(1, r * sc);
+        items.push([y, () => {
+          if (ring) { for (let k = 0; k < 40; k++) { const q = k / 40 * 6.283, rxx = rr * 2.3, ryy = rr * 0.7; const yy = y + Math.sin(q) * ryy; if (Math.sin(q) < 0) px(x + Math.cos(q) * rxx, yy, ring, 0.9); } }
+          disc(x, y, rr, col, true);
+          if (ring) { for (let k = 0; k < 40; k++) { const q = k / 40 * 6.283, rxx = rr * 2.3, ryy = rr * 0.7; if (Math.sin(q) >= 0) px(x + Math.cos(q) * rxx, y + Math.sin(q) * ryy, ring, 1); } }
+          burst(x, y, A, col);
+        }]);
+      };
+      planet(2, orb[0], 0.6, 0.55, Math.max(2, S * 0.065), WHO[a.who] || '#60A5FA');
+      (a.where || []).forEach((p, k, arr) => planet(3, orb[1], 2.2 + k * 6.283 / arr.length, 0.32, Math.max(1.5, S * 0.045), PLAT[p] || '#ffffff'));
+      // asteroid belt
+      const bA = age(4);
+      if (bA >= 0) {
+        const n = VOL[a.vol] || 50, grow = ease(bA / 1200);
+        for (let k = 0; k < n * grow && k < belt.length; k++) {
+          const b = belt[k], rx = S * (0.64 + b[1] * 0.08), an = b[0] + t / 1000 * (0.12 + b[2] * 0.05);
+          const y = cy + Math.sin(an) * rx * 0.42;
+          items.push([y - 0.01, () => px(cx + Math.cos(an) * rx, y, b[2] > 0.6 ? '#C9B79C' : b[2] > 0.3 ? '#8F8376' : '#615A54', 0.9)]);
+        }
+      }
+      planet(5, orb[2], 4.1, 0.2, Math.max(2, S * 0.08), STYLE[a.style] || '#FF8A3D', mix(STYLE[a.style] || '#FF8A3D', '#ffffff', 0.55));
+      // comet
+      const cA = age(6);
+      if (cA >= 0) {
+        const sp = FOOT[a.footage] || 0.7, br = 0.5 + sp * 0.5;
+        const pos = (th) => { const ex = W * 0.62, ey = H * 0.5, x0 = Math.cos(th) * ex, y0 = Math.sin(th) * ey * 0.55, rot = -0.45; return [cx + x0 * Math.cos(rot) - y0 * Math.sin(rot), cy + x0 * Math.sin(rot) + y0 * Math.cos(rot)]; };
+        const th = (t / 1000) * 0.5 * sp + 1.2;
+        items.push([H, () => {
+          const fade = ease(cA / 600);
+          for (let k = 24; k > 0; k--) { const p = pos(th - k * 0.018); px(p[0], p[1], k < 6 ? '#E0F2FE' : '#7DD3FC', fade * br * (1 - k / 25) * 0.9); }
+          const h = pos(th); px(h[0], h[1], '#ffffff', fade); px(h[0] + 1, h[1], '#ffffff', fade); px(h[0], h[1] + 1, '#ffffff', fade); px(h[0] + 1, h[1] + 1, '#E0F2FE', fade);
+        }]);
+      }
+      items.sort((p, q) => p[0] - q[0]).forEach((it) => it[1]());
+      if (gA >= 0 && gA < 1400) { const k = gA / 1400; for (let i = 0; i < 40; i++) { const an = i / 40 * 6.283; px(cx + Math.cos(an) * k * W * 0.6, cy + Math.sin(an) * k * H * 0.6, '#ffffff', (1 - k) * 0.8); } }
+      ctx.putImageData(img, 0, 0);
+    };
+    if (window.IntersectionObserver) {
+      const io = new IntersectionObserver((en) => { this._qzSkyHidden = !en[0].isIntersecting; }, { threshold: 0 });
+      io.observe(canvas);
+    }
+    cancelAnimationFrame(this._qzRaf);
+    this._qzRaf = requestAnimationFrame(frame);
+  }
+
+  chatKB() {
+    const WA = 'https://wa.me/989102864873';
+    const KB = [
+      { id: 'greet', k: ['hi', 'hello', 'hey', 'heya', 'yo', 'sup', 'hola', 'salam', 'good morning', 'good afternoon', 'good evening', 'whats up'],
+        a: "Hey there! 👋 I'm the Moxify assistant. Ask me anything about our editing, pricing, timing or how to get started.",
+        chips: ['What do you do?', 'Pricing', 'How does it work?'] },
+      { id: 'services', w: 0.8, k: ['what do you do', 'services', 'service', 'offer', 'what can you do', 'what kind', 'do you edit', 'editing', 'editor', 'edit my', 'help me', 'moxify'],
+        a: "Moxify is a video editing studio. You send us raw footage, we send back polished, upload-ready videos.\n\nWe focus on three things:\n• Podcasting: full episodes, trailers and clips\n• Founder's Brand: short-form videos for founders\n• Launch Video: launches and announcements",
+        acts: [['See what we do', 'services']], chips: ['Podcast editing', 'Short-form videos', 'Launch videos', 'Pricing'] },
+      { id: 'podcast', k: ['podcast', 'podcasts', 'episode', 'episodes', 'interview', 'audio', 'full episode', 'show'],
+        a: "Yes, podcasts are a big part of what we do. We edit the full episode with a story-first cut, clean audio, sound design, captions and visuals. Then we cut trailers and short clips from it, so one recording feeds every channel.",
+        acts: [['Watch podcast edits', 'work']], chips: ['Pricing', 'How long does it take?', 'What do you need from me?'] },
+      { id: 'short', k: ['short', 'shorts', 'reel', 'reels', 'short form', 'shortform', 'founder', 'founders', 'personal brand', 'talking head', 'vertical', 'clips', 'clip', 'tiktok', 'instagram', 'content creator', 'creator'],
+        a: "Short-form is our everyday work. You film yourself talking, and we turn it into sharp vertical videos with a strong hook, captions, motion graphics and sound design, built to be watched to the end.\n\nThat's our Founder's Brand package, which runs monthly.",
+        acts: [['Watch short-form edits', 'work']], chips: ['Pricing', 'Which platforms?', 'How does it work?'] },
+      { id: 'launch', k: ['launch', 'launches', 'announcement', 'product video', 'product launch', 'promo', 'commercial', 'ad', 'ads', 'teaser', 'trailer', 'startup'],
+        a: "Launch videos are edited so the story is clear in seconds and gives people a reason to care: tight pacing, motion graphics and sound design, ready to post on launch day.",
+        acts: [['Watch a launch edit', 'work']], chips: ['Pricing', 'How long does it take?'] },
+      { id: 'longform', k: ['long form', 'longform', 'long video', 'youtube video', 'youtube videos', 'vlog', 'vlogs', 'documentary', 'course', 'webinar'],
+        a: "Yes, we edit long-form too: YouTube videos and full episodes, cut with pace so people stay until the end. Long form takes a little longer than short form, and we agree the delivery date before we start.",
+        chips: ['Pricing', 'What do you need from me?'] },
+      { id: 'price', w: 1.5, k: ['price', 'prices', 'pricing', 'cost', 'costs', 'how much', 'rate', 'rates', 'budget', 'quote', 'expensive', 'cheap', 'afford', 'package', 'packages', 'fee', 'fees', 'charge', 'dollar', 'dollars', 'usd', 'per video', 'per month'],
+        a: "Every project is a little different, so pricing depends on the format, length and how many videos you need. As a guide:\n• Podcasting is priced per episode\n• Founder's Brand is a monthly package\n• Launch Video is priced per video\n\nSend us a quick message with what you have in mind and you'll get an exact quote.",
+        wa: true, acts: [['See packages', 'services']], chips: ['How long does it take?', 'Revisions?'] },
+      { id: 'time', w: 1.3, k: ['how long', 'turnaround', 'deadline', 'deadlines', 'fast', 'quick', 'quickly', 'days', 'weeks', 'deliver', 'delivery', 'urgent', 'rush', 'asap', 'when will', 'timeline', 'speed'],
+        a: "It depends on the format and length: short form comes back faster than a full episode or a launch film. Before we start, we agree on a delivery date that fits your posting schedule.\n\nGot a hard deadline? Tell us and we'll say straight away if we can hit it.",
+        wa: true, chips: ['Revisions?', 'Pricing'] },
+      { id: 'rev', w: 1.3, k: ['revision', 'revisions', 'changes', 'change', 'feedback', 'not happy', 'dont like', 'redo', 'tweak', 'tweaks', 'notes', 'satisfied'],
+        a: "Revisions are included in every package, so you never get stuck with a cut you don't love. You send notes, we polish until it's right.",
+        chips: ['How does it work?', 'Pricing'] },
+      { id: 'process', k: ['how does it work', 'how it works', 'process', 'get started', 'start', 'begin', 'steps', 'workflow', 'onboarding', 'next step', 'sign up', 'hire', 'hire you', 'work with you', 'work together'],
+        a: "It's simple:\n1. Quick chat: we learn about your channel, audience and goals.\n2. Footage & brief: you share raw files and a few references.\n3. First cut: built for retention from the very first second.\n4. Revisions & delivery: your notes, our polish, final files for every platform.",
+        acts: [['See our method', 'method']], chips: ['What do you need from me?', 'Pricing', 'Talk to the team'] },
+      { id: 'need', k: ['need from me', 'what do i need', 'what do you need', 'footage', 'raw', 'files', 'file', 'send', 'upload', 'assets', 'brief', 'share', 'drive', 'dropbox'],
+        a: "Just three things: your raw footage, any brand assets (logo, fonts, colours) and a few examples of videos you like. You can share everything with a link, like Google Drive. We handle the rest.",
+        chips: ['How does it work?', 'Pricing'] },
+      { id: 'platforms', k: ['platform', 'platforms', 'youtube', 'linkedin', 'spotify', 'facebook', 'twitter', 'format', 'formats', 'aspect', 'horizontal', 'resolution', '4k', '9:16', '16:9'],
+        a: "We edit for YouTube, YouTube Shorts, Instagram Reels, TikTok, LinkedIn and podcast platforms, each exported in the right format and size.",
+        chips: ['Short-form videos', 'Podcast editing'] },
+      { id: 'features', k: ['caption', 'captions', 'subtitle', 'subtitles', 'motion graphics', 'motion', 'animation', 'animations', 'sound design', 'sound', 'music', 'sfx', 'color', 'colour', 'grading', 'effects', 'transitions', 'hook', 'hooks', 'broll', 'b roll', 'style', 'pixel', 'vibe', 'look', 'retention'],
+        a: "Our edits include strong hooks, captions, motion graphics, sound design and music, with pacing built for retention. Every style is shaped around you: send a reference of a look you love and we'll match it.",
+        acts: [['See examples', 'work']], chips: ['Pricing', 'How does it work?'] },
+      { id: 'work', k: ['portfolio', 'examples', 'example', 'samples', 'sample', 'your work', 'previous', 'show me', 'projects', 'project', 'showreel'],
+        a: "Happy to show you! Our reel has short-form edits, podcast cuts and launch videos, including work for True Hustle Podcast, Aslynda and The Coffee Party.",
+        acts: [['Watch the reel', 'work']], chips: ['Reviews', 'Pricing'] },
+      { id: 'proof', k: ['review', 'reviews', 'testimonial', 'testimonials', 'clients', 'client', 'trust', 'legit', 'results', 'experience', 'experienced', 'track record', 'worked with', 'views'],
+        a: "In 4 years we've edited 500+ videos that have pulled in 50M+ views. Clients like Mitch Feinstein, Juan Guerra Auto Sales, Aslynda and True Hustle Podcast work with us, and you can read their own words on the site.",
+        acts: [['Read reviews', 'reviews']], chips: ['See your work', 'Pricing'] },
+      { id: 'scope', k: ['strategy', 'grow', 'growth', 'grow my channel', 'manage', 'management', 'posting', 'post for me', 'upload for me', 'schedule', 'scheduling', 'distribution', 'followers', 'marketing', 'seo', 'algorithm', 'social media manager', 'ideas', 'scripts', 'script'],
+        a: "We keep our focus sharp: we're an editing studio. You bring the footage and handle posting; we make sure every video is polished, engaging and ready to upload. We don't do content strategy, scripting, posting or channel management.",
+        chips: ['What do you do?', 'Pricing'] },
+      { id: 'film', k: ['film', 'filming', 'shoot', 'shooting', 'camera', 'videographer', 'record', 'recording', 'on location', 'phone footage', 'iphone'],
+        a: "We work with the footage you send us, and we don't do the filming. Even phone footage can look great once it's edited well. Not sure your footage will work? Send us a sample and we'll take a look.",
+        wa: true, chips: ['What do you need from me?'] },
+      { id: 'pay', k: ['payment', 'payments', 'pay', 'paypal', 'invoice', 'card', 'crypto', 'refund', 'contract', 'deposit', 'upfront'],
+        a: "Payment details are sorted out once we agree on your project. Ask the team and they'll walk you through it.",
+        wa: true },
+      { id: 'trial', k: ['trial', 'free', 'test edit', 'try', 'discount', 'first video'],
+        a: "Want to see how we'd handle your footage before committing? Message the team with what you have and we'll talk it through.",
+        wa: true },
+      { id: 'where', k: ['where are you', 'location', 'located', 'based', 'country', 'timezone', 'time zone', 'remote'],
+        a: "We're a remote studio and work with clients around the world, completely online. No meetings needed: everything runs over chat.",
+        wa: true },
+      { id: 'human', k: ['human', 'person', 'real person', 'talk to', 'speak to', 'contact', 'whatsapp', 'email', 'phone', 'call', 'meeting', 'reach', 'agent', 'team', 'owner', 'message you', 'lets talk'],
+        a: "Of course! The fastest way to reach the team is WhatsApp. Tap below and send us a message.",
+        wa: true },
+      { id: 'bot', k: ['are you a bot', 'are you human', 'are you real', 'ai', 'robot', 'who are you', 'chatgpt'],
+        a: "I'm Moxify's assistant, a bot with ready answers about our editing. For anything I can't answer, the team is one message away on WhatsApp.",
+        chips: ['What do you do?', 'Talk to the team'] },
+      { id: 'thanks', k: ['thanks', 'thank you', 'thank', 'thx', 'ty', 'great', 'awesome', 'cool', 'perfect', 'nice', 'ok', 'okay', 'got it', 'amazing'],
+        a: "Anytime! Anything else I can help with?",
+        chips: ['Pricing', 'How does it work?', 'Talk to the team'] },
+      { id: 'bye', k: ['bye', 'goodbye', 'see you', 'see ya', 'later', 'cya'],
+        a: "Talk soon! Whenever you're ready, we're one message away.",
+        wa: true }
+    ];
+    const CHIP = {
+      'What do you do?': 'services', 'Pricing': 'price', 'How does it work?': 'process', 'Podcast editing': 'podcast',
+      'Short-form videos': 'short', 'Launch videos': 'launch', 'How long does it take?': 'time', 'Revisions?': 'rev',
+      'What do you need from me?': 'need', 'Which platforms?': 'platforms', 'Talk to the team': 'human', 'Reviews': 'proof',
+      'See your work': 'work'
+    };
+    return { WA: WA, KB: KB, CHIP: CHIP };
+  }
+
+  chatMatch(text) {
+    const kb = this._chatKB.KB;
+    const norm = (' ' + String(text).toLowerCase().replace(/[’']/g, '').replace(/[^a-z0-9:+$ ]+/g, ' ').replace(/\s+/g, ' ') + ' ');
+    const words = norm.trim().split(' ').filter(Boolean);
+    const lev = (a, b) => {
+      if (Math.abs(a.length - b.length) > 1) return 9;
+      const d = []; for (let i = 0; i <= a.length; i++) d[i] = [i];
+      for (let j = 1; j <= b.length; j++) d[0][j] = j;
+      for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      return d[a.length][b.length];
+    };
+    const scored = kb.map((it, order) => {
+      let s = 0;
+      it.k.forEach((kw) => {
+        if (kw.indexOf(' ') > -1) { if (norm.indexOf(' ' + kw + ' ') > -1) s += 3; return; }
+        if (words.indexOf(kw) > -1) { s += 2; return; }
+        if (kw.length >= 5 && words.some((w) => w.length >= 4 && (lev(w, kw) <= 1 || (w.length >= 5 && (kw.indexOf(w) === 0 || w.indexOf(kw) === 0))))) s += 1.5;
+      });
+      return { it: it, s: s * (it.w || 1), order: order };
+    }).filter((x) => x.s >= 1.5).sort((a, b) => b.s - a.s || a.order - b.order);
+    // a greeting or thanks alongside a real question should not win
+    const real = scored.filter((x) => ['greet', 'thanks', 'bye'].indexOf(x.it.id) < 0);
+    return real.length ? real : scored;
+  }
+
+  chatInit() {
+    if (this._chatEl || !document.body) return;
+    this._chatKB = this.chatKB();
+    const kbAll = this._chatKB;
+    const AV = 'assets/b/1d07adfd4b11b90b6b15a30e37ee026e.jpg';
+    const el = document.createElement('div');
+    el.className = 'mx-chat';
+    el.innerHTML =
+      '<div class="mx-chat-tease" role="button" tabindex="0"><span><b>Hey there 👋 Need help?</b>Ask me anything about editing, pricing or timing. I answer instantly.</span><button type="button" aria-label="Dismiss">×</button></div>' +
+      '<section class="mx-chat-panel" role="dialog" aria-label="Chat with Moxify" aria-modal="false">' +
+        '<header class="mx-chat-head"><div class="mx-chat-av"><img src="' + AV + '" alt=""><i></i></div>' +
+          '<div><div class="mx-chat-name">Moxify assistant</div><div class="mx-chat-sub">Instant answers · team on WhatsApp</div></div>' +
+          '<button type="button" class="mx-chat-x" aria-label="Close chat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button></header>' +
+        '<div class="mx-chat-log" role="log" aria-live="polite"></div>' +
+        '<div class="mx-chat-chips"></div>' +
+        '<form class="mx-chat-form"><input class="mx-chat-in" type="text" maxlength="400" placeholder="Ask about pricing, timing, process…" aria-label="Type your question" autocomplete="off">' +
+          '<button class="mx-chat-send" type="submit" aria-label="Send" disabled><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg></button></form>' +
+        '<div class="mx-chat-foot">Automated answers · <a href="' + kbAll.WA + '" target="_blank" rel="noopener">Chat with a human</a></div>' +
+      '</section>' +
+      '<button type="button" class="mx-chat-fab" aria-label="Open chat with Moxify support" aria-expanded="false">' +
+        '<svg class="mx-chat-ic" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12.2C4 7.7 7.6 4.5 12 4.5s8 3.2 8 7.7-3.6 7.7-8 7.7c-1.2 0-2.3-.2-3.3-.6L4.5 20.5l1.2-3.6A7.3 7.3 0 0 1 4 12.2z"/><circle cx="8.6" cy="12.2" r=".6" fill="currentColor"/><circle cx="12" cy="12.2" r=".6" fill="currentColor"/><circle cx="15.4" cy="12.2" r=".6" fill="currentColor"/></svg>' +
+        '<svg class="mx-chat-xi" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg>' +
+        '<span class="mx-chat-dot"></span><span class="mx-chat-badge">1</span></button>';
+    document.body.appendChild(el);
+    this._chatEl = el;
+    const $ = (s) => el.querySelector(s);
+    const log = $('.mx-chat-log'), chipsEl = $('.mx-chat-chips'), form = $('.mx-chat-form'), input = $('.mx-chat-in'), send = $('.mx-chat-send'), fab = $('.mx-chat-fab'), tease = $('.mx-chat-tease');
+    const store = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
+    let hist = [];
+    try { hist = JSON.parse((store && store.getItem('mx-chat')) || '[]') || []; } catch (e) { hist = []; }
+    let misses = 0, busy = false, lastQ = '';
+    const save = () => { try { if (store) store.setItem('mx-chat', JSON.stringify(hist.slice(-40))); } catch (e) {} };
+    const scroll = () => { log.scrollTop = log.scrollHeight; };
+    const waLink = (q) => kbAll.WA + '?text=' + encodeURIComponent(q ? 'Hi Moxify! ' + q : 'Hi Moxify! I have a question about editing.');
+    const draw = (m) => {
+      const b = document.createElement('div');
+      b.className = 'mx-chat-msg ' + (m.me ? 'me' : 'bot');
+      b.textContent = m.t;
+      if (!m.me && ((m.acts && m.acts.length) || m.wa)) {
+        const row = document.createElement('div'); row.className = 'mx-chat-acts';
+        (m.acts || []).forEach((a) => {
+          const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mx-chat-act'; btn.textContent = a[0] + ' →';
+          btn.addEventListener('click', () => { if (window.innerWidth < 720) toggle(false); this.openSite(a[1]); });
+          row.appendChild(btn);
+        });
+        if (m.wa) {
+          const w = document.createElement('a'); w.className = 'mx-chat-act wa'; w.href = waLink(m.q); w.target = '_blank'; w.rel = 'noopener';
+          w.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg>';
+          w.appendChild(document.createTextNode('Message on WhatsApp'));
+          row.appendChild(w);
+        }
+        b.appendChild(row);
+      }
+      log.appendChild(b); scroll();
+    };
+    const setChips = (list) => {
+      chipsEl.innerHTML = '';
+      (list || []).forEach((c) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mx-chat-chip'; btn.textContent = c;
+        btn.addEventListener('click', () => ask(c, kbAll.CHIP[c]));
+        chipsEl.appendChild(btn);
+      });
+      chipsEl.style.display = list && list.length ? 'flex' : 'none';
+    };
+    const say = (m, chips) => {
+      busy = true;
+      const typing = document.createElement('div'); typing.className = 'mx-chat-typing'; typing.setAttribute('aria-label', 'Moxify is typing');
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      log.appendChild(typing); scroll();
+      const wait = this._reduce ? 150 : 450 + Math.min(m.t.length * 9, 1300);
+      this._chatT = setTimeout(() => {
+        typing.remove(); hist.push(m); save(); draw(m); setChips(chips); scroll(); busy = false;
+        if (!el.classList.contains('is-open')) el.classList.add('has-unread');
+      }, wait);
+    };
+    const answer = (it, q, extra) => {
+      const m = { t: it.a + (extra || ''), acts: it.acts, wa: !!it.wa, q: q };
+      say(m, (it.chips || []).filter((c) => c !== q));
+    };
+    const ask = (q, forced) => {
+      q = String(q || '').trim();
+      if (!q || busy) return;
+      lastQ = q;
+      const me = { t: q, me: true }; hist.push(me); save(); draw(me); setChips([]);
+      const kb = kbAll.KB;
+      let it = forced ? kb.find((x) => x.id === forced) : null;
+      let alsoChip = null;
+      if (!it) {
+        const hits = this.chatMatch(q);
+        if (hits.length) {
+          it = hits[0].it;
+          const second = hits.find((h) => h.it.id !== it.id && h.s >= 2 && ['greet', 'thanks', 'bye'].indexOf(h.it.id) < 0);
+          if (second) alsoChip = Object.keys(kbAll.CHIP).find((c) => kbAll.CHIP[c] === second.it.id);
+        }
+      }
+      if (it) {
+        misses = 0;
+        const chips = (it.chips || []).filter((c) => c !== q);
+        if (alsoChip && chips.indexOf(alsoChip) < 0) chips.unshift(alsoChip);
+        say({ t: it.a, acts: it.acts, wa: !!it.wa, q: q }, chips);
+        return;
+      }
+      misses++;
+      say({ t: misses > 1
+        ? "I'm still learning, so that one's best answered by the team directly. Send it over on WhatsApp and they'll get back to you."
+        : "Good question! I don't have a ready answer for that one yet, but the team can answer it directly on WhatsApp. Or try one of these:", wa: true, q: q },
+        ['What do you do?', 'Pricing', 'How does it work?', 'Talk to the team']);
+    };
+    const welcome = () => {
+      say({ t: "Hey! 👋 I'm the Moxify assistant.\nAsk me anything about our editing, pricing, timing or how to get started." },
+        ['What do you do?', 'Pricing', 'How long does it take?', 'See your work', 'Talk to the team']);
+    };
+    const toggle = (on) => {
+      const open = on == null ? !el.classList.contains('is-open') : on;
+      el.classList.toggle('is-open', open);
+      el.classList.remove('has-unread');
+      tease.classList.remove('is-on');
+      fab.setAttribute('aria-expanded', open ? 'true' : 'false');
+      fab.setAttribute('aria-label', open ? 'Close chat' : 'Open chat');
+      try { if (store) store.setItem('mx-chat-seen', '1'); } catch (e) {}
+      if (open) {
+        if (!log.children.length) { if (hist.length) { hist.forEach(draw); setChips(['Pricing', 'How does it work?', 'Talk to the team']); scroll(); } else welcome(); }
+        setTimeout(() => { scroll(); if (window.innerWidth > 720) input.focus(); }, 60);
+      }
+    };
+    // keep the chat above the on-screen keyboard (mobile): lift it by the keyboard's height and fit the panel in what is left
+    const vv = window.visualViewport;
+    if (vv) {
+      const panel = $('.mx-chat-panel');
+      this._chatVV = () => {
+        const kb = Math.max(0, document.documentElement.clientHeight - vv.height - vv.offsetTop);
+        const open = kb > 80;
+        el.style.transform = open ? 'translateY(' + (-kb) + 'px)' : '';
+        panel.style.height = (open || vv.height < 600) && window.innerWidth <= 520 ? Math.max(200, Math.min(460, vv.height - 100)) + 'px' : '';
+        if (open) setTimeout(scroll, 30);
+      };
+      vv.addEventListener('resize', this._chatVV);
+      vv.addEventListener('scroll', this._chatVV);
+    }
+    fab.addEventListener('click', () => toggle());
+    $('.mx-chat-x').addEventListener('click', () => { toggle(false); fab.focus(); });
+    tease.addEventListener('click', (e) => { if (e.target.closest('button')) { tease.classList.remove('is-on'); el.classList.remove('has-unread'); try { if (store) store.setItem('mx-chat-seen', '1'); } catch (er) {} return; } toggle(true); });
+    tease.addEventListener('keydown', (e) => { if (e.key === 'Enter') toggle(true); });
+    input.addEventListener('input', () => { send.disabled = !input.value.trim(); });
+    form.addEventListener('submit', (e) => { e.preventDefault(); const q = input.value; input.value = ''; send.disabled = true; ask(q); });
+    el.addEventListener('keydown', (e) => { if (e.key === 'Escape' && el.classList.contains('is-open')) { toggle(false); fab.focus(); } });
+    let seen = false; try { seen = !!(store && store.getItem('mx-chat-seen')); } catch (e) {}
+    this._chatHello = (delay) => {
+      clearTimeout(this._chatTease);
+      this._chatTease = setTimeout(() => {
+        if (!this._alive || el.classList.contains('is-open')) return;
+        tease.classList.add('is-on'); el.classList.add('has-unread');
+        fab.classList.remove('is-hello'); void fab.offsetWidth; fab.classList.add('is-hello');
+      }, delay || 1400);
+    };
+    if (this.state && this.state.site === 'open') this._chatHello(2500);
+  }
+
+  tierList() {
+    const base = [
+      { title: 'Podcasting', sub: 'End-to-end podcast editing', tag: 'Podcast', per: '/episode', cta: "Let's talk",
+        img: 'assets/b/1696276a79e6fcd2ea302d11d2d77628.jpg', alt: 'Podcast microphone and headphones in a recording studio',
+        icon: 'M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3',
+        text: 'We turn raw recordings into episodes people finish: story-first cuts, clean audio, sound design, captions and visuals, plus trailers and clips from every episode.',
+        items: ['Story edit', 'Sound design', 'Trailers', 'Clips'] },
+      { title: "Founder's Brand", sub: 'Short-form edits for founders', tag: 'Founder-led', per: '/mo', cta: "Let's talk",
+        img: 'assets/b/92aa912b240e6f0542067dec49aa187b.jpg', alt: 'A founder filming himself on a camera with a monitor',
+        icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5',
+        text: 'You film yourself talking. We edit it into sharp short-form videos with hooks, captions and motion graphics that make you look and sound like a brand.',
+        items: ['Short-form', 'Storytelling', 'Motion graphics', 'Captions'] },
+      { title: 'Launch Video', sub: 'Launches and announcements', tag: 'Launch day', per: '/video', cta: "Let's talk",
+        img: 'assets/b/cdaa7017ae2f6aeb19bfe8d3b0dd84e5.jpg', alt: 'Stage lights at a launch event',
+        icon: 'M12 2c3 2.5 4.5 6 3.6 10.5H8.4C7.5 8 9 4.5 12 2zM9.5 16 8 20M14.5 16l1.5 4M12 16v5',
+        text: 'Product launches and big announcements, edited so the story is clear, sharp and ready to post on launch day.',
+        items: ['Launches', 'Announcements', 'Motion graphics', 'Sound design'] }
+    ];
+    return base.map((t, i) => {
+      const dark = i === 1;
+      return Object.assign({}, t, {
+        items: t.items.map((x) => ({ label: x })),
+        dark: dark, light: !dark, delay: i * 120,
+        bg: dark ? '#0a0a0a' : '#ffffff', fg: dark ? '#fafafa' : '#0a0a0a',
+        muted: dark ? '#a3a3a3' : '#4a4a4a', border: dark ? '#262626' : '#e5e5e5',
+        chipBorder: dark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.2)',
+        mediaBg: dark ? 'radial-gradient(120% 90% at 30% 10%, #2a2a2a, #0f0f0f 60%)' : 'radial-gradient(120% 90% at 30% 10%, #3a3a3a, #0a0a0a 65%)'
+      });
+    });
+  }
+}
+
+DCMount({ Component: Component, props: {"heroVideo": "", "logoStrength": 0.24, "showDots": true}, template: document.getElementById('dc-template'), target: document.getElementById('app') });
+</script>
+</body>
+</html>
