@@ -101,6 +101,9 @@ a{color:#fafafa}a:hover{color:#ffffff}
 .mx-glass{position:relative}
 .mx-glass::after{content:'';position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:linear-gradient(135deg,rgba(255,255,255,.75),rgba(255,255,255,.1) 30%,rgba(255,255,255,0) 60%,rgba(255,255,255,.35));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0)}
 .mx-glass::before{content:'';position:absolute;left:24px;right:24px;top:-1px;height:1px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.85),rgba(255,255,255,0));pointer-events:none}
+.mx-navbar.mx-glass{border-color:rgba(255,255,255,.05) !important;background:linear-gradient(135deg,rgba(255,255,255,.08),rgba(255,255,255,.02) 45%,rgba(255,255,255,.05)),rgba(10,10,10,.55) !important;box-shadow:inset 0 .5px 0 rgba(255,255,255,.14),0 20px 50px -20px rgba(0,0,0,.7) !important}
+.mx-navbar.mx-glass::after{padding:.5px;inset:-.5px;background:linear-gradient(135deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 30%,rgba(255,255,255,0) 60%,rgba(255,255,255,.14))}
+.mx-navbar.mx-glass::before{height:.5px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.35),rgba(255,255,255,0))}
 header .mx-roll{color:#f2f2f2 !important}
 .mx-role{transform:rotate(var(--r,0deg));transition:transform .8s cubic-bezier(.34,1.56,.64,1),border-color .4s}
 .mx-role:hover{transform:rotate(0deg) translateY(-6px);border-color:rgba(255,255,255,.4) !important}
