@@ -1381,7 +1381,14 @@ class Component extends DCLogic {
       this._rings = rings;
     }
     const st = this.state || {};
-    const vh = st.vh || (typeof window !== 'undefined' ? window.innerHeight : 860);
+    let vh = st.vh || (typeof window !== 'undefined' ? window.innerHeight : 860);
+    // phones: the address bar showing/hiding changes innerHeight while scrolling; keep the layout height
+    // fixed so sections don't jump. Only a width change (rotation) or a big height change re-measures.
+    const vwNow = st.vw || (typeof window !== 'undefined' ? window.innerWidth : 1440);
+    if (vwNow <= 760) {
+      if (this._mvh == null || this._mvw !== vwNow || Math.abs(vh - this._mvh) > 200) { this._mvh = vh; this._mvw = vwNow; }
+      vh = this._mvh;
+    }
     const stageH = (vh >= 520 && vh <= 1200) ? vh : 860;
     this._stageH = stageH;
     const heroH = Math.max(680, stageH);
