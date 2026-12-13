@@ -525,6 +525,12 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 #reviews .mx-rv{opacity:1;transform:none;filter:none;transition:none}
 .is-opening .mx-site{animation:none}
 }
+.mx-chat-scrim{display:none}
+@media (max-width:760px){
+.mx-chat-scrim{display:block;position:fixed;top:0;left:0;right:0;bottom:0;z-index:109;background:rgba(0,0,0,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);opacity:0;visibility:hidden;pointer-events:none;touch-action:none;transition:opacity .3s,visibility 0s .3s}
+.mx-chat-scrim.is-on{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .3s,visibility 0s}
+.mx-chat-panel{box-shadow:0 0 0 1px rgba(255,255,255,.16),0 24px 60px -10px rgba(0,0,0,.9) !important}
+}
 @media (max-width:600px){
 .mx-teamwrap{display:grid !important;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr) minmax(0,1fr);gap:10px !important;align-items:center !important}
 .mx-teamcol{gap:16px !important;max-width:none !important;min-width:0}
@@ -1203,6 +1209,7 @@ class Component extends DCLogic {
     if (this._io) this._io.disconnect();
     clearTimeout(this._chatT); clearTimeout(this._chatTease); clearTimeout(this._qzT); cancelAnimationFrame(this._qzRaf);
     if (this._chatEl) { this._chatEl.remove(); this._chatEl = null; }
+    if (this._chatScrim) { this._chatScrim.remove(); this._chatScrim = null; }
     if (this._chatVV && window.visualViewport) { window.visualViewport.removeEventListener('resize', this._chatVV); window.visualViewport.removeEventListener('scroll', this._chatVV); }
   }
 
@@ -2005,6 +2012,11 @@ class Component extends DCLogic {
         '<span class="mx-chat-dot"></span><span class="mx-chat-badge">1</span></button>';
     document.body.appendChild(el);
     this._chatEl = el;
+    // phones: a blurred, dimmed backdrop behind the open chat; tapping it closes the chat
+    const scrim = document.createElement('div');
+    scrim.className = 'mx-chat-scrim'; scrim.setAttribute('aria-hidden', 'true');
+    document.body.insertBefore(scrim, el);
+    this._chatScrim = scrim;
     const $ = (s) => el.querySelector(s);
     const log = $('.mx-chat-log'), chipsEl = $('.mx-chat-chips'), form = $('.mx-chat-form'), input = $('.mx-chat-in'), send = $('.mx-chat-send'), fab = $('.mx-chat-fab'), tease = $('.mx-chat-tease');
     const store = (() => { try { return window.sessionStorage; } catch (e) { return null; } })();
@@ -2095,6 +2107,7 @@ class Component extends DCLogic {
     const toggle = (on) => {
       const open = on == null ? !el.classList.contains('is-open') : on;
       el.classList.toggle('is-open', open);
+      if (this._chatScrim) this._chatScrim.classList.toggle('is-on', open);
       el.classList.remove('has-unread');
       tease.classList.remove('is-on');
       fab.setAttribute('aria-expanded', open ? 'true' : 'false');
@@ -2121,6 +2134,7 @@ class Component extends DCLogic {
     }
     fab.addEventListener('click', () => toggle());
     $('.mx-chat-x').addEventListener('click', () => { toggle(false); fab.focus(); });
+    if (this._chatScrim) this._chatScrim.addEventListener('click', () => toggle(false));
     tease.addEventListener('click', (e) => { if (e.target.closest('button')) { tease.classList.remove('is-on'); el.classList.remove('has-unread'); try { if (store) store.setItem('mx-chat-seen', '1'); } catch (er) {} return; } toggle(true); });
     tease.addEventListener('keydown', (e) => { if (e.key === 'Enter') toggle(true); });
     input.addEventListener('input', () => { send.disabled = !input.value.trim(); });
