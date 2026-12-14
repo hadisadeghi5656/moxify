@@ -1188,6 +1188,18 @@ class Component extends DCLogic {
       } else { v.pause(); box.classList.remove('is-playing'); }
     };
     document.addEventListener('click', this._onVid);
+    this._onAnchor = (e) => {
+      if (e.defaultPrevented || e.button > 0 || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      const a = e.target && e.target.closest ? e.target.closest('a[href^="#"]') : null;
+      if (!a) return;
+      const id = a.getAttribute('href').slice(1);
+      if (!id) return;
+      const el = this.root ? this.root.querySelector('#' + id) : document.getElementById(id);
+      if (!el) return;
+      e.preventDefault();
+      this.smoothTo(el);
+    };
+    document.addEventListener('click', this._onAnchor);
     this._onRowScroll = (e) => {
       const r = e.target;
       if (!r || !r.classList || !r.classList.contains('mx-row-v')) return;
@@ -1221,6 +1233,8 @@ class Component extends DCLogic {
     window.removeEventListener('resize', this._onResize);
     window.removeEventListener('pointermove', this._onMove);
     document.removeEventListener('click', this._onVid);
+    document.removeEventListener('click', this._onAnchor);
+    if (this._smoothOff) this._smoothOff();
     document.removeEventListener('scroll', this._onRowScroll, true);
     document.removeEventListener('mouseout', this._onLeave);
     if (this._io) this._io.disconnect();
@@ -1308,13 +1322,46 @@ class Component extends DCLogic {
     els.forEach((e) => this._io.observe(e));
   }
 
+  smoothTo(el) {
+    if (this._smoothOff) this._smoothOff();
+    const start = window.scrollY || window.pageYOffset || 0;
+    const end = Math.max(0, Math.min(el.getBoundingClientRect().top + start, document.documentElement.scrollHeight - window.innerHeight));
+    const dist = end - start;
+    if (Math.abs(dist) < 2) return;
+    if (this._reduce) { window.scrollTo(0, end); return; }
+    const dur = Math.max(700, Math.min(1500, 600 + Math.abs(dist) * 0.12));
+    const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+    const html = document.documentElement, prev = html.style.scrollBehavior;
+    html.style.scrollBehavior = 'auto';
+    let raf = 0, t0 = 0;
+    const stop = () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('wheel', stop);
+      window.removeEventListener('touchstart', stop);
+      window.removeEventListener('keydown', stop);
+      html.style.scrollBehavior = prev;
+      this._smoothOff = null;
+    };
+    const step = (now) => {
+      if (!t0) t0 = now;
+      const k = Math.min(1, (now - t0) / dur);
+      window.scrollTo(0, start + dist * ease(k));
+      if (k < 1) raf = requestAnimationFrame(step); else stop();
+    };
+    window.addEventListener('wheel', stop, { passive: true });
+    window.addEventListener('touchstart', stop, { passive: true });
+    window.addEventListener('keydown', stop);
+    this._smoothOff = stop;
+    raf = requestAnimationFrame(step);
+  }
+
   openSite(id) {
     const jump = () => {
       const el = id && this.root ? this.root.querySelector('#' + id) : null;
       if (el) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
     };
     const st = (this.state && this.state.site) || 'home';
-    if (st === 'open') { jump(); return; }
+    if (st === 'open') { const el = id && this.root ? this.root.querySelector('#' + id) : null; if (el) this.smoothTo(el); else jump(); return; }
     if (st === 'opening') return;
     if (this._reduce) { this.setState({ site: 'open' }); setTimeout(jump, 30); if (this._chatHello) this._chatHello(1200); return; }
     if (this._wiping) return;
