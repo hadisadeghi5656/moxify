@@ -7,11 +7,13 @@
 <meta name="description" content="Moxify is a video editing studio: short form, podcast and launch videos edited from your raw footage, ready to upload.">
 <link rel="icon" href="assets/b/959e2935e246aa4d9b37709bbb1b0455.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Geist+Mono:wght@400;500&amp;display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;family=Instrument+Serif:ital@0;1&amp;family=Geist+Mono:wght@400;500&amp;family=Anton&amp;display=swap">
 <style>
 body{margin:0;background:#000}
 a{color:#fafafa}a:hover{color:#ffffff}
 @property --mx-a{syntax:'<angle>';inherits:false;initial-value:0deg}
+.mx-ftag{margin:0;font-family:'Anton','Inter Tight',Impact,sans-serif;font-weight:400;font-size:clamp(30px,3.2vw,42px);line-height:1.02;letter-spacing:0.005em;text-transform:uppercase;color:#fafafa}
+.mx-ftag span{color:#6e6e6e}
 .mx-serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
 .mx-logo{-webkit-mask:url(assets/b/959e2935e246aa4d9b37709bbb1b0455.svg) center/contain no-repeat;mask:url(assets/b/959e2935e246aa4d9b37709bbb1b0455.svg) center/contain no-repeat}
 .mx-wipe{-webkit-mask-image:linear-gradient(100deg,#000 44%,transparent 56%),linear-gradient(180deg,#000 30%,transparent 82%);mask-image:linear-gradient(100deg,#000 44%,transparent 56%),linear-gradient(180deg,#000 30%,transparent 82%);-webkit-mask-size:260% 100%,100% 100%;mask-size:260% 100%,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-position:0% 0,0 0;mask-position:0% 0,0 0;animation:mx-wipe 2.6s cubic-bezier(.65,0,.35,1) .2s both}
@@ -1126,9 +1128,9 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 
 <footer style="border-top: 1px solid #1a1a1a; padding: 56px 20px 0; overflow: hidden">
   <div style="max-width: 1240px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: flex-start">
-    <div style="display: flex; flex-direction: column; gap: 14px; max-width: 320px">
+    <div style="display: flex; flex-direction: column; gap: 18px; max-width: 420px">
       <div style="display: flex; align-items: center; gap: 12px"><img src="assets/b/959e2935e246aa4d9b37709bbb1b0455.svg" alt="Moxify" style="height: 30px; width: auto; display: block"><span style="font-weight: 600; letter-spacing: 0.14em">MOXIFY</span></div>
-      <p style="margin: 0; font-size: 15px; line-height: 1.55; color: #8f8f8f">Video editing studio for creators, podcasts and brands.</p>
+      <p class="mx-ftag">Video editing studio for creators, podcasts <span>and brands.</span></p>
     </div>
     <nav aria-label="Footer" style="display: flex; flex-wrap: wrap; gap: 8px 48px; font-size: 15px">
       <div style="display: flex; flex-direction: column">
