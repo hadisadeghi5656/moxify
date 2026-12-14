@@ -2013,9 +2013,33 @@ class Component extends DCLogic {
   chatKB() {
     const WA = 'https://wa.me/989102864873';
     const KB = [
-      { id: 'greet', k: ['hi', 'hello', 'hey', 'heya', 'yo', 'sup', 'hola', 'salam', 'good morning', 'good afternoon', 'good evening', 'whats up'],
+      { id: 'greet', k: ['hi', 'hello', 'hey', 'heya', 'yo', 'hola', 'salam', 'slm', 'dorood', 'good morning', 'good afternoon', 'good evening', 'hi there', 'hello there'],
         a: "Hey there! 👋 I'm the Moxify assistant. Ask me anything about our editing, pricing, timing or how to get started.",
-        chips: ['What do you do?', 'Pricing', 'How does it work?'] },
+        chips: ['What do you do?', 'About Moxify', 'Pricing', 'How does it work?'] },
+      { id: 'howareyou', k: ['how are you', 'how are u', 'how r u', 'hru', 'how you doing', 'how are you doing', 'hows it going', 'how is it going', 'how have you been', 'hows your day', 'how is your day', 'you good', 'chetori', 'khubi', 'khoobi'],
+        a: "I'm doing great, thanks for asking! 😊 Busy helping people turn raw footage into videos people actually watch. How about you? Anything I can help you with today?",
+        chips: ['What do you do?', 'About Moxify', 'Pricing'] },
+      { id: 'whatsnew', k: ['whats new', 'what is new', 'whats up', 'what is up', 'sup', 'wassup', 'whatsup', 'whats happening', 'whats going on', 'any news', 'what are you up to', 'che khabar', 'chekhabar'],
+        a: "All good here! The team is busy cutting new podcasts, reels and launch videos. 🎬 What about you? Working on something you'd like edited?",
+        chips: ['See your work', 'What do you do?', 'Talk to the team'] },
+      { id: 'about', w: 1.2, k: ['about moxify', 'about you', 'about your company', 'about your agency', 'about the agency', 'about the studio', 'tell me about', 'what is moxify', 'whats moxify', 'who is moxify', 'who are you guys', 'who runs', 'who owns', 'who is behind', 'who started', 'founded', 'founder', 'agency', 'company', 'history', 'your story'],
+        a: "Moxify is a video editing agency. You send us raw footage, we send back polished videos ready to upload: podcasts, short-form and launch videos.\n\nThe agency is run by Mahdi Sadeghi, Moxify's CEO and head of the team. In 4 years we've edited 500+ videos that have pulled in 50M+ views for creators, podcasts and brands.",
+        acts: [['See our work', 'work']], chips: ['Meet the team', 'Our socials', 'Pricing'] },
+      { id: 'team', w: 1.3, k: ['your team', 'team', 'how many people', 'how many editors', 'how many of you', 'team size', 'how big', 'members', 'employees', 'staff', 'who works', 'ceo', 'head of', 'boss', 'manager', 'owner', 'mahdi', 'sadeghi'],
+        a: "The Moxify team is 4 people, and each one owns their own part of the work, so every edit gets a specialist's attention.\n\nThe CEO and head of the team is Mahdi Sadeghi.",
+        chips: ['About Moxify', 'Our socials', 'Talk to the team'] },
+      { id: 'social', w: 1.3, k: ['social', 'socials', 'social media', 'instagram', 'insta', 'ig', 'linkedin', 'follow', 'follow you', 'handle', 'your page', 'accounts', 'profiles'],
+        a: "You can find us here:\n• Instagram: @moxify_studio\n• LinkedIn: Mahdi Sadeghi\n\nTap below to open them.",
+        links: [['Instagram', 'https://www.instagram.com/moxify_studio/'], ['LinkedIn', 'https://www.linkedin.com/in/mahdi-sadeghi-838874427']], chips: ['See your work', 'Talk to the team'] },
+      { id: 'jobs', w: 1.4, k: ['job', 'jobs', 'hiring', 'are you hiring', 'join your team', 'join the team', 'join moxify', 'work for you', 'work for moxify', 'career', 'careers', 'apply', 'application', 'vacancy', 'position', 'positions', 'recruit', 'recruiting', 'internship', 'intern', 'resume', 'cv', 'im an editor', 'i am an editor', 'freelance editor', 'looking for work'],
+        a: "Thanks for wanting to join Moxify! 🙌 Send us a message on WhatsApp with a short intro and a few samples of your work, and we'll talk.",
+        wa: true },
+      { id: 'style', w: 1.3, k: ['style', 'styles', 'editing style', 'what style', 'which style', 'kind of edit', 'kind of edits', 'type of edit', 'types of edits', 'aesthetic', 'vibe', 'look like', 'hormozi', 'mrbeast', 'gadzhi', 'reference', 'references'],
+        a: "Any style you have in mind. Just send us an example of the look you want, a video or a link, and we'll edit your footage in that style.",
+        wa: true, acts: [['See examples', 'work']], chips: ['What do you need from me?', 'Pricing'] },
+      { id: 'guarantee', w: 1.4, k: ['guarantee', 'guaranteed', 'guarantees', 'promise', 'go viral', 'viral', 'get views', 'more views', 'will i get', 'will it work', 'success', 'successful', 'succeed', 'results guaranteed', 'for sure', 'grow for sure'],
+        a: "Honest answer: no one can guarantee views. Most of the people we've worked with got really good results, but editing alone doesn't make a video take off. The idea, the script, the filming and more all play a part too.\n\nWhat we do promise is an edit that gives your content its best shot.",
+        acts: [['Read reviews', 'reviews']], chips: ['See your work', 'Talk to the team'] },
       { id: 'services', w: 0.8, k: ['what do you do', 'services', 'service', 'offer', 'what can you do', 'what kind', 'do you edit', 'editing', 'editor', 'edit my', 'help me', 'moxify'],
         a: "Moxify is a video editing studio. You send us raw footage, we send back polished, upload-ready videos.\n\nWe focus on three things:\n• Podcasting: full episodes, trailers and clips\n• Founder's Brand: short-form videos for founders\n• Launch Video: launches and announcements",
         acts: [['See what we do', 'services']], chips: ['Podcast editing', 'Short-form videos', 'Launch videos', 'Pricing'] },
@@ -2046,7 +2070,7 @@ class Component extends DCLogic {
       { id: 'need', k: ['need from me', 'what do i need', 'what do you need', 'footage', 'raw', 'files', 'file', 'send', 'upload', 'assets', 'brief', 'share', 'drive', 'dropbox'],
         a: "Just three things: your raw footage, any brand assets (logo, fonts, colours) and a few examples of videos you like. You can share everything with a link, like Google Drive. We handle the rest.",
         chips: ['How does it work?', 'Pricing'] },
-      { id: 'platforms', k: ['platform', 'platforms', 'youtube', 'linkedin', 'spotify', 'facebook', 'twitter', 'format', 'formats', 'aspect', 'horizontal', 'resolution', '4k', '9:16', '16:9'],
+      { id: 'platforms', k: ['platform', 'platforms', 'youtube', 'for linkedin', 'linkedin videos', 'spotify', 'facebook', 'twitter', 'format', 'formats', 'aspect', 'horizontal', 'resolution', '4k', '9:16', '16:9'],
         a: "We edit for YouTube, YouTube Shorts, Instagram Reels, TikTok, LinkedIn and podcast platforms, each exported in the right format and size.",
         chips: ['Short-form videos', 'Podcast editing'] },
       { id: 'features', k: ['caption', 'captions', 'subtitle', 'subtitles', 'motion graphics', 'motion', 'animation', 'animations', 'sound design', 'sound', 'music', 'sfx', 'color', 'colour', 'grading', 'effects', 'transitions', 'hook', 'hooks', 'broll', 'b roll', 'style', 'pixel', 'vibe', 'look', 'retention'],
@@ -2073,7 +2097,7 @@ class Component extends DCLogic {
       { id: 'where', k: ['where are you', 'location', 'located', 'based', 'country', 'timezone', 'time zone', 'remote'],
         a: "We're a remote studio and work with clients around the world, completely online. No meetings needed: everything runs over chat.",
         wa: true },
-      { id: 'human', k: ['human', 'person', 'real person', 'talk to', 'speak to', 'contact', 'whatsapp', 'email', 'phone', 'call', 'meeting', 'reach', 'agent', 'team', 'owner', 'message you', 'lets talk'],
+      { id: 'human', k: ['human', 'person', 'real person', 'talk to', 'speak to', 'contact', 'whatsapp', 'email', 'phone', 'call', 'meeting', 'reach', 'agent', 'talk to the team', 'message you', 'lets talk'],
         a: "Of course! The fastest way to reach the team is WhatsApp. Tap below and send us a message.\n\nPrefer email? Write to us at moxifystudioofficial@gmail.com",
         wa: true },
       { id: 'bot', k: ['are you a bot', 'are you human', 'are you real', 'ai', 'robot', 'who are you', 'chatgpt'],
@@ -2090,7 +2114,7 @@ class Component extends DCLogic {
       'What do you do?': 'services', 'Pricing': 'price', 'How does it work?': 'process', 'Podcast editing': 'podcast',
       'Short-form videos': 'short', 'Launch videos': 'launch', 'How long does it take?': 'time', 'Revisions?': 'rev',
       'What do you need from me?': 'need', 'Which platforms?': 'platforms', 'Talk to the team': 'human', 'Reviews': 'proof',
-      'See your work': 'work'
+      'See your work': 'work', 'About Moxify': 'about', 'Meet the team': 'team', 'Our socials': 'social'
     };
     return { WA: WA, KB: KB, CHIP: CHIP };
   }
@@ -2116,7 +2140,7 @@ class Component extends DCLogic {
       return { it: it, s: s * (it.w || 1), order: order };
     }).filter((x) => x.s >= 1.5).sort((a, b) => b.s - a.s || a.order - b.order);
     // a greeting or thanks alongside a real question should not win
-    const real = scored.filter((x) => ['greet', 'thanks', 'bye'].indexOf(x.it.id) < 0);
+    const real = scored.filter((x) => x.s >= 2 && ['greet', 'thanks', 'bye', 'howareyou', 'whatsnew'].indexOf(x.it.id) < 0);
     return real.length ? real : scored;
   }
 
@@ -2163,12 +2187,16 @@ class Component extends DCLogic {
       const b = document.createElement('div');
       b.className = 'mx-chat-msg ' + (m.me ? 'me' : 'bot');
       b.textContent = m.t;
-      if (!m.me && ((m.acts && m.acts.length) || m.wa)) {
+      if (!m.me && ((m.acts && m.acts.length) || m.wa || (m.links && m.links.length))) {
         const row = document.createElement('div'); row.className = 'mx-chat-acts';
         (m.acts || []).forEach((a) => {
           const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mx-chat-act'; btn.textContent = a[0] + ' →';
           btn.addEventListener('click', () => { if (window.innerWidth < 720) toggle(false); this.openSite(a[1]); });
           row.appendChild(btn);
+        });
+        (m.links || []).forEach((l) => {
+          const a = document.createElement('a'); a.className = 'mx-chat-act'; a.href = l[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = l[0] + ' ↗';
+          row.appendChild(a);
         });
         if (m.wa) {
           const w = document.createElement('a'); w.className = 'mx-chat-act wa'; w.href = waLink(m.q); w.target = '_blank'; w.rel = 'noopener';
@@ -2201,7 +2229,7 @@ class Component extends DCLogic {
       }, wait);
     };
     const answer = (it, q, extra) => {
-      const m = { t: it.a + (extra || ''), acts: it.acts, wa: !!it.wa, q: q };
+      const m = { t: it.a + (extra || ''), acts: it.acts, links: it.links, wa: !!it.wa, q: q };
       say(m, (it.chips || []).filter((c) => c !== q));
     };
     const ask = (q, forced) => {
@@ -2216,7 +2244,7 @@ class Component extends DCLogic {
         const hits = this.chatMatch(q);
         if (hits.length) {
           it = hits[0].it;
-          const second = hits.find((h) => h.it.id !== it.id && h.s >= 2 && ['greet', 'thanks', 'bye'].indexOf(h.it.id) < 0);
+          const second = hits.find((h) => h.it.id !== it.id && h.s >= 2 && ['greet', 'thanks', 'bye', 'howareyou', 'whatsnew'].indexOf(h.it.id) < 0);
           if (second) alsoChip = Object.keys(kbAll.CHIP).find((c) => kbAll.CHIP[c] === second.it.id);
         }
       }
@@ -2224,7 +2252,7 @@ class Component extends DCLogic {
         misses = 0;
         const chips = (it.chips || []).filter((c) => c !== q);
         if (alsoChip && chips.indexOf(alsoChip) < 0) chips.unshift(alsoChip);
-        say({ t: it.a, acts: it.acts, wa: !!it.wa, q: q }, chips);
+        say({ t: it.a, acts: it.acts, links: it.links, wa: !!it.wa, q: q }, chips);
         return;
       }
       misses++;
