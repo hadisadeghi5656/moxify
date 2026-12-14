@@ -31,6 +31,18 @@ a{color:#fafafa}a:hover{color:#ffffff}
 .mx-ck-p1{transform:translate(-72%,-52%) rotate(-5deg)}
 .mx-ck-pages:hover .mx-ck-p2{transform:translate(-18%,-52%) rotate(10deg)}
 .mx-ck-pages:hover .mx-ck-p1{transform:translate(-80%,-55%) rotate(-7deg)}
+.mx-dl-r{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.mx-dl-seg{display:inline-flex;align-self:flex-start;gap:4px;padding:5px;border:1px solid #2a2a2a;border-radius:999px;background:#111}
+.mx-dl-seg label{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-size:15px;font-weight:500;color:#a3a3a3;cursor:pointer;transition:background .35s,color .35s;white-space:nowrap}
+.mx-dl-seg label:hover{color:#fafafa}
+#mx-dl-a:checked~.mx-ck label[for=mx-dl-a],#mx-dl-b:checked~.mx-ck label[for=mx-dl-b]{background:#fafafa;color:#0a0a0a}
+.mx-dl-r:focus-visible~.mx-ck .mx-dl-seg{outline:2px solid #fafafa;outline-offset:3px}
+.mx-ck-text .mx-dl-pa,.mx-ck-text .mx-dl-pb{display:flex;flex-direction:column;gap:22px}
+.mx-ck-pages .mx-dl-pa,.mx-ck-pages .mx-dl-pb{position:absolute;inset:0}
+.mx-dl-pa,.mx-dl-pb{animation:mx-dlin .55s cubic-bezier(.2,.7,.2,1) both}
+@keyframes mx-dlin{from{opacity:0;transform:translateY(10px)}}
+#mx-dl-a:checked~.mx-ck .mx-dl-pb,#mx-dl-b:checked~.mx-ck .mx-dl-pa{display:none !important}
+@media (max-width:860px){.mx-dl-seg label{padding:9px 14px;font-size:14px}}
 @media (max-width:860px){.mx-ck{grid-template-columns:1fr;gap:30px}.mx-ck-pages{height:330px}.mx-ck-pages img{width:205px}#checklist{padding:100px 20px !important}}
 .mx-serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
 .mx-logo{-webkit-mask:url(assets/b/959e2935e246aa4d9b37709bbb1b0455.svg) center/contain no-repeat;mask:url(assets/b/959e2935e246aa4d9b37709bbb1b0455.svg) center/contain no-repeat}
@@ -1080,9 +1092,13 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 </section>
 
 <section id="checklist" aria-labelledby="ck-h" style="--acc: #25D366; position: relative; background: #0a0a0a; padding: 130px 20px; border-radius: 40px 40px 0 0; margin-top: -40px; border-top: 1px solid #262626; overflow: hidden">
+  <input type="radio" name="mx-dl" id="mx-dl-a" class="mx-dl-r" checked aria-label="Filming checklist">
+  <input type="radio" name="mx-dl" id="mx-dl-b" class="mx-dl-r" aria-label="Project brief">
   <div class="mx-ck">
     <div class="mx-ck-text mx-rv">
-      <span class="mx-tag" style="align-self: flex-start"><span class="mx-pulse" aria-hidden="true"></span>Free download</span>
+      <span class="mx-tag" style="align-self: flex-start"><span class="mx-pulse" aria-hidden="true"></span>Free downloads</span>
+      <div class="mx-dl-seg"><label for="mx-dl-a"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 11l3 3 8-8"></path><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"></path></svg>Filming checklist</label><label for="mx-dl-b"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"></path><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"></path></svg>Project brief</label></div>
+      <div class="mx-dl-pa">
       <h2 id="ck-h" style="margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em">Shoot it right. <span class="mx-serif" style="font-size: 1.08em">We'll cut it great.</span></h2>
       <p style="margin: 0; max-width: 470px; font-size: 18px; line-height: 1.55; color: #a3a3a3">The filming checklist we give every client. Run through it before you hit record, and your videos come back sharper, cleaner and faster.</p>
       <ul class="mx-ck-list"><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Light, sound and framing, step by step</li><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Phone settings that keep footage sharp</li><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Exactly what to send us, and how</li></ul>
@@ -1090,10 +1106,26 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
         <a href="assets/b/851787fbc353939082c0b65322d8b1f4.pdf" download="Moxify-Filming-Checklist.pdf" target="_blank" rel="noopener" class="mx-btn">Download the checklist<span class="mx-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"></path></svg></span></a>
         <span style="font-size: 13px; color: #6e6e6e">PDF · 2 pages · Free</span>
       </div>
+      </div>
+      <div class="mx-dl-pb">
+      <h2 id="ck-h2" style="margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em">Tell us everything. <span class="mx-serif" style="font-size: 1.08em">We'll take it from there.</span></h2>
+      <p style="margin: 0; max-width: 470px; font-size: 18px; line-height: 1.55; color: #a3a3a3">Our project brief as a fillable PDF. Answer the questions right inside the file, save it and send it to us on WhatsApp. It's the fastest way to a first cut that feels like you.</p>
+      <ul class="mx-ck-list"><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Type your answers straight into the PDF</li><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Goals, audience, style and references in one place</li><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Save it and send it to us on WhatsApp</li></ul>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 6px">
+        <a href="assets/b/bf5a7038c7b60d97acc66c9331dab1c5.pdf" download="Moxify-Project-Brief.pdf" target="_blank" rel="noopener" class="mx-btn">Download the brief<span class="mx-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"></path></svg></span></a>
+        <span style="font-size: 13px; color: #6e6e6e">Fillable PDF · 4 pages · Free</span>
+      </div>
+      </div>
     </div>
     <div class="mx-ck-pages mx-rv">
+      <div class="mx-dl-pa">
       <img class="mx-ck-p2" src="assets/b/ae2763b8d7abf5ee0b035767f3c41b51.jpg" alt="" loading="lazy">
       <img class="mx-ck-p1" src="assets/b/1757358302d07f5ccfe008770e28f3e9.jpg" alt="Preview of the Moxify filming checklist" loading="lazy">
+      </div>
+      <div class="mx-dl-pb">
+      <img class="mx-ck-p2" src="assets/b/b96502a274000d200c279834c175f460.jpg" alt="" loading="lazy">
+      <img class="mx-ck-p1" src="assets/b/e41e69d91e1b828d0b9d13226c26b7c7.jpg" alt="Preview of the Moxify project brief" loading="lazy">
+      </div>
     </div>
   </div>
 </section>
@@ -1192,7 +1224,7 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 </template>
 <script src="dc-runtime.js"></script>
 <script>
-window.__BLOB_EXT = {"130c50798a214f3b3fd1dcec7328fe60": ".mp4", "1696276a79e6fcd2ea302d11d2d77628": ".jpg", "1757358302d07f5ccfe008770e28f3e9": ".jpg", "1b87297ebb3eede3ea577a040329042c": ".jpg", "1d07adfd4b11b90b6b15a30e37ee026e": ".jpg", "22ae915083e048bae5667e378da40390": ".jpg", "434a0391704355eea621f5c89116b255": ".mp4", "4e4cedb6d65eda63f2ac7068c687d783": ".jpg", "8382a127b2f6560d63fe37d9e298bf91": ".mp4", "851787fbc353939082c0b65322d8b1f4": ".pdf", "8f7ccd02a4f64ac5b0d5924d73376bf1": ".jpg", "8fda18db0f0a246e3964879a56e9107d": ".jpg", "90ee0ffb90f04f84e2a3b4ac842fe8f7": ".jpg", "92aa912b240e6f0542067dec49aa187b": ".jpg", "9413426a39eacda242b697395739c37a": ".jpg", "9547479d56eeaa2248599ba7ef685e71": ".mp4", "959e2935e246aa4d9b37709bbb1b0455": ".svg", "97a75f825c8b30c19a696673b0789aa6": ".mp4", "9a9872d50513a5205edb2a0d15e7f9b9": ".jpg", "a7b6a167137fca7485d01b22b06b01d8": ".mp4", "ac938e8f0892f0d385cc56621b618a4b": ".mp4", "ae2763b8d7abf5ee0b035767f3c41b51": ".jpg", "b563c3bea92118dec749f9be39e2e2b6": ".jpg", "cdaa7017ae2f6aeb19bfe8d3b0dd84e5": ".jpg", "d2d6de5bd08ed0e103b97f66efa88a16": ".jpg", "d38bf794b7a58b67d0f7d7df97cdbf0c": ".mp4", "d906b663a6112363f7d4d8bba24f9925": ".jpg", "dd8dcc09ca3e1c86820fae9468dc1deb": ".jpg", "df64f3ac861d2a271cb9912784082693": ".jpg", "f965c4d5e3850fa29e461e6580d5da2d": ".mp4"};
+window.__BLOB_EXT = {"130c50798a214f3b3fd1dcec7328fe60": ".mp4", "1696276a79e6fcd2ea302d11d2d77628": ".jpg", "1757358302d07f5ccfe008770e28f3e9": ".jpg", "1b87297ebb3eede3ea577a040329042c": ".jpg", "1d07adfd4b11b90b6b15a30e37ee026e": ".jpg", "22ae915083e048bae5667e378da40390": ".jpg", "434a0391704355eea621f5c89116b255": ".mp4", "4e4cedb6d65eda63f2ac7068c687d783": ".jpg", "8382a127b2f6560d63fe37d9e298bf91": ".mp4", "851787fbc353939082c0b65322d8b1f4": ".pdf", "8f7ccd02a4f64ac5b0d5924d73376bf1": ".jpg", "8fda18db0f0a246e3964879a56e9107d": ".jpg", "90ee0ffb90f04f84e2a3b4ac842fe8f7": ".jpg", "92aa912b240e6f0542067dec49aa187b": ".jpg", "9413426a39eacda242b697395739c37a": ".jpg", "9547479d56eeaa2248599ba7ef685e71": ".mp4", "959e2935e246aa4d9b37709bbb1b0455": ".svg", "97a75f825c8b30c19a696673b0789aa6": ".mp4", "9a9872d50513a5205edb2a0d15e7f9b9": ".jpg", "a7b6a167137fca7485d01b22b06b01d8": ".mp4", "ac938e8f0892f0d385cc56621b618a4b": ".mp4", "ae2763b8d7abf5ee0b035767f3c41b51": ".jpg", "b563c3bea92118dec749f9be39e2e2b6": ".jpg", "b96502a274000d200c279834c175f460": ".jpg", "bf5a7038c7b60d97acc66c9331dab1c5": ".pdf", "cdaa7017ae2f6aeb19bfe8d3b0dd84e5": ".jpg", "d2d6de5bd08ed0e103b97f66efa88a16": ".jpg", "d38bf794b7a58b67d0f7d7df97cdbf0c": ".mp4", "d906b663a6112363f7d4d8bba24f9925": ".jpg", "dd8dcc09ca3e1c86820fae9468dc1deb": ".jpg", "df64f3ac861d2a271cb9912784082693": ".jpg", "e41e69d91e1b828d0b9d13226c26b7c7": ".jpg", "f965c4d5e3850fa29e461e6580d5da2d": ".mp4"};
 function __b(id) { return 'assets/b/' + id + (window.__BLOB_EXT[id] || ''); }
 
 class Component extends DCLogic {
@@ -2120,8 +2152,8 @@ class Component extends DCLogic {
         a: "We work with the footage you send us, and we don't do the filming. Even phone footage can look great once it's edited well. Not sure your footage will work? Send us a sample and we'll take a look.",
         wa: true, chips: ['What do you need from me?'] },
       { id: 'start', w: 1.4, k: ['how do i start', 'how can i start', 'get started', 'start a project', 'start working', 'begin', 'sign up', 'hire', 'hire you', 'hire moxify', 'work with you', 'work together', 'send my project', 'send you my project', 'give you my project', 'hand over', 'order', 'book', 'place an order', 'brief', 'my brief', 'send my brief', 'send you my brief', 'send the brief', 'submit my brief', 'brief builder', 'fill the brief', 'send my project', 'where do i send', 'i want to work with you', 'id like to start', 'want to start', 'start with you', 'get in touch to start', 'order a video', 'book an edit', 'book you', 'begin working', 'give you a project', 'submit a project', 'submit', 'first step', 'send over', 'send it over', 'new project', 'a project for you', 'ready to start', 'im ready', 'ready to go', 'lets start', 'lets begin', 'hire you for', 'start now', 'work with moxify', 'whats next', 'what next', 'want you to edit', 'you to edit my', 'looking for an editor', 'need an editor'],
-        a: "We'd love to work with you! There are two easy ways to start:\n\n1. Message us on WhatsApp. We'll agree on everything together, and you can send your files right there.\n2. Use the brief builder on this site to describe your content step by step. It prepares a ready-made message for you to send us on WhatsApp.",
-        wa: true, acts: [['Build my brief', 'brief']], chips: ['What do you need from me?', 'Pricing'] },
+        a: "We'd love to work with you! There are two easy ways to start:\n\n1. Message us on WhatsApp. We'll agree on everything together, and you can send your files right there.\n2. Use the brief builder on this site to describe your content step by step. It prepares a ready-made message for you to send us on WhatsApp.\n3. Download our project brief (a fillable PDF), answer the questions, save it and send it to us on WhatsApp.",
+        wa: true, acts: [['Build my brief', 'brief']], links: [['Project brief (PDF)', 'assets/b/bf5a7038c7b60d97acc66c9331dab1c5.pdf']], chips: ['What do you need from me?', 'Pricing'] },
       { id: 'ideas', w: 1.3, k: ['my idea', 'my ideas', 'talk about my idea', 'discuss my', 'discuss', 'before we start', 'before starting', 'consultation', 'brainstorm', 'share my vision', 'my vision', 'my concept', 'talk first', 'idea', 'ideas', 'have an idea', 'talk about it', 'talk about my', 'share my idea', 'my plan', 'chat about'],
         a: "Absolutely! Before anything else, we'd love to hear all about your ideas and your content. Knowing this is actually essential for us to start the work the right way, so feel free to share as much as you like.",
         wa: true, chips: ['How do I start?', 'What do you need from me?'] },
@@ -2145,7 +2177,10 @@ class Component extends DCLogic {
         wa: true, chips: ['Pricing', 'How do I start?'] },
       { id: 'checklist', w: 1.4, k: ['checklist', 'filming checklist', 'guide', 'free guide', 'filming guide', 'shooting guide', 'recording guide', 'film guide', 'checklist for filming', 'tips for filming', 'tips for shooting', 'tips', 'filming tips', 'how to film', 'how should i film', 'how do i film', 'film better', 'better footage', 'download', 'pdf', 'free download', 'lighting tips', 'how to record'],
         a: "We've made a free filming checklist for exactly this! It covers light, sound, framing, phone settings and what to send us, in 2 pages. Run through it before you hit record and your edit comes out even better.",
-        links: [['Download the checklist (PDF)', 'assets/b/851787fbc353939082c0b65322d8b1f4.pdf']], chips: ['What do you need from me?', 'How do I start?'] },
+        links: [['Download the checklist (PDF)', 'assets/b/851787fbc353939082c0b65322d8b1f4.pdf']], chips: ['Project brief (PDF)', 'How do I start?'] },
+      { id: 'briefpdf', w: 1.5, k: ['brief file', 'brief pdf', 'pdf brief', 'brief form', 'brief template', 'project brief', 'download the brief', 'download brief', 'brief document', 'fillable', 'fillable pdf', 'fill in', 'fill out', 'questionnaire', 'intake form', 'onboarding form', 'project form', 'brief to fill', 'form to fill', 'brief download', 'written brief', 'creative brief', 'brief sheet', 'project questionnaire'],
+        a: "We have a free project brief for exactly this! It's a fillable PDF: type your answers right inside the file (goals, audience, style, references, deadlines), save it, and send it to us on WhatsApp. It's the fastest way to a first cut that feels like you.",
+        links: [['Download the project brief (PDF)', 'assets/b/bf5a7038c7b60d97acc66c9331dab1c5.pdf']], wa: true, chips: ['How do I start?', 'Free filming checklist'] },
       { id: 'pay', k: ['payment', 'payments', 'pay', 'paypal', 'invoice', 'card', 'crypto', 'refund', 'contract', 'deposit', 'upfront', 'how do i pay', 'payment method', 'payment methods', 'pay upfront', 'pay you'],
         a: "Payment details are sorted out once we agree on your project. Ask the team and they'll walk you through it.",
         wa: true },
@@ -2172,7 +2207,7 @@ class Component extends DCLogic {
       'What do you do?': 'services', 'Pricing': 'price', 'How does it work?': 'process', 'Podcast editing': 'podcast',
       'Short-form videos': 'short', 'Launch videos': 'launch', 'How long does it take?': 'time', 'Revisions?': 'rev',
       'What do you need from me?': 'need', 'Which platforms?': 'platforms', 'Talk to the team': 'human', 'Reviews': 'proof',
-      'See your work': 'work', 'How do I start?': 'start', 'Final file quality?': 'quality', 'Project files?': 'projfile', 'About Moxify': 'about', 'Meet the team': 'team', 'Our socials': 'social'
+      'See your work': 'work', 'How do I start?': 'start', 'Final file quality?': 'quality', 'Project files?': 'projfile', 'About Moxify': 'about', 'Meet the team': 'team', 'Our socials': 'social', 'Project brief (PDF)': 'briefpdf', 'Free filming checklist': 'checklist'
     };
     return { WA: WA, KB: KB, CHIP: CHIP };
   }
