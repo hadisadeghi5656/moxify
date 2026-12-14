@@ -20,6 +20,18 @@ a{color:#fafafa}a:hover{color:#ffffff}
 .mx-soc-c{justify-content:center}
 .mx-ftag{margin:0;font-family:'Inter Tight',system-ui,sans-serif;font-weight:700;font-size:clamp(30px,3.2vw,42px);line-height:1.04;letter-spacing:-0.035em;color:#fafafa}
 .mx-ftag span{color:#6e6e6e}
+.mx-ck{position:relative;max-width:1180px;margin:0 auto;display:grid;grid-template-columns:1.05fr .95fr;gap:60px;align-items:center}
+.mx-ck-text{display:flex;flex-direction:column;gap:22px}
+.mx-ck-list{list-style:none;margin:0;padding:0;display:grid;gap:12px;font-size:16px;color:#e5e5e5}
+.mx-ck-list li{display:flex;align-items:center;gap:12px}
+.mx-ck-tick{flex:none;width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--acc) 16%,transparent);color:var(--acc)}
+.mx-ck-pages{position:relative;display:block;height:470px;text-decoration:none}
+.mx-ck-pages img{position:absolute;top:50%;left:50%;width:300px;height:auto;border-radius:12px;border:1px solid #2a2a2a;box-shadow:0 30px 80px -20px rgba(0,0,0,.9);transition:transform .7s cubic-bezier(.2,.7,.2,1)}
+.mx-ck-p2{transform:translate(-30%,-50%) rotate(7deg)}
+.mx-ck-p1{transform:translate(-72%,-52%) rotate(-5deg)}
+.mx-ck-pages:hover .mx-ck-p2{transform:translate(-18%,-52%) rotate(10deg)}
+.mx-ck-pages:hover .mx-ck-p1{transform:translate(-80%,-55%) rotate(-7deg)}
+@media (max-width:860px){.mx-ck{grid-template-columns:1fr;gap:30px}.mx-ck-pages{height:330px}.mx-ck-pages img{width:205px}#checklist{padding:100px 20px !important}}
 .mx-serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-0.01em}
 .mx-logo{-webkit-mask:url(assets/b/959e2935e246aa4d9b37709bbb1b0455.svg) center/contain no-repeat;mask:url(assets/b/959e2935e246aa4d9b37709bbb1b0455.svg) center/contain no-repeat}
 .mx-wipe{-webkit-mask-image:linear-gradient(100deg,#000 44%,transparent 56%),linear-gradient(180deg,#000 30%,transparent 82%);mask-image:linear-gradient(100deg,#000 44%,transparent 56%),linear-gradient(180deg,#000 30%,transparent 82%);-webkit-mask-size:260% 100%,100% 100%;mask-size:260% 100%,100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-composite:source-in;mask-composite:intersect;-webkit-mask-position:0% 0,0 0;mask-position:0% 0,0 0;animation:mx-wipe 2.6s cubic-bezier(.65,0,.35,1) .2s both}
@@ -1067,6 +1079,25 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
   </div>
 </section>
 
+<section id="checklist" aria-labelledby="ck-h" style="--acc: #25D366; position: relative; background: #0a0a0a; padding: 130px 20px; border-radius: 40px 40px 0 0; margin-top: -40px; border-top: 1px solid #262626; overflow: hidden">
+  <div class="mx-ck">
+    <div class="mx-ck-text mx-rv">
+      <span class="mx-tag" style="align-self: flex-start"><span class="mx-pulse" aria-hidden="true"></span>Free download</span>
+      <h2 id="ck-h" style="margin: 0; font-size: clamp(40px, 5vw, 68px); font-weight: 500; line-height: 0.98; letter-spacing: -0.045em">Shoot it right. <span class="mx-serif" style="font-size: 1.08em">We'll cut it great.</span></h2>
+      <p style="margin: 0; max-width: 470px; font-size: 18px; line-height: 1.55; color: #a3a3a3">The filming checklist we give every client. Run through it before you hit record, and your videos come back sharper, cleaner and faster.</p>
+      <ul class="mx-ck-list"><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Light, sound and framing, step by step</li><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Phone settings that keep footage sharp</li><li><span class="mx-ck-tick"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5L20 7"></path></svg></span>Exactly what to send us, and how</li></ul>
+      <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 14px 18px; margin-top: 6px">
+        <a href="assets/b/851787fbc353939082c0b65322d8b1f4.pdf" download="Moxify-Filming-Checklist.pdf" target="_blank" rel="noopener" class="mx-btn">Download the checklist<span class="mx-arrow" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"></path></svg><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v14M6 12l6 6 6-6"></path></svg></span></a>
+        <span style="font-size: 13px; color: #6e6e6e">PDF · 2 pages · Free</span>
+      </div>
+    </div>
+    <a href="assets/b/851787fbc353939082c0b65322d8b1f4.pdf" download="Moxify-Filming-Checklist.pdf" target="_blank" rel="noopener" class="mx-ck-pages mx-rv" aria-label="Download the Moxify filming checklist (PDF)">
+      <img class="mx-ck-p2" src="assets/b/ae2763b8d7abf5ee0b035767f3c41b51.jpg" alt="" loading="lazy">
+      <img class="mx-ck-p1" src="assets/b/1757358302d07f5ccfe008770e28f3e9.jpg" alt="Preview of the Moxify filming checklist" loading="lazy">
+    </a>
+  </div>
+</section>
+
 <section id="faq" data-mx-scroll="none" aria-labelledby="faq-h" style="--acc: #25D366; background: #000000; padding: 150px 20px; border-radius: 40px 40px 0 0; margin-top: -40px; position: relative; border-top: 1px solid #262626">
   <div class="mx-deco" aria-hidden="true">
     <div class="mx-hide-sm" style="position: absolute; right: -210px; bottom: -110px; width: 520px; height: 520px; color: #fafafa; opacity: 0.4; transform: translateY(calc((var(--q, 0.5) - 0.5) * -140px)) rotate(calc(var(--q, 0.5) * -60deg)); -webkit-mask-image: linear-gradient(315deg, #000 10%, transparent 75%); mask-image: linear-gradient(315deg, #000 10%, transparent 75%)">
@@ -1161,7 +1192,7 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 </template>
 <script src="dc-runtime.js"></script>
 <script>
-window.__BLOB_EXT = {"130c50798a214f3b3fd1dcec7328fe60": ".mp4", "1696276a79e6fcd2ea302d11d2d77628": ".jpg", "1b87297ebb3eede3ea577a040329042c": ".jpg", "1d07adfd4b11b90b6b15a30e37ee026e": ".jpg", "22ae915083e048bae5667e378da40390": ".jpg", "434a0391704355eea621f5c89116b255": ".mp4", "4e4cedb6d65eda63f2ac7068c687d783": ".jpg", "8382a127b2f6560d63fe37d9e298bf91": ".mp4", "8f7ccd02a4f64ac5b0d5924d73376bf1": ".jpg", "8fda18db0f0a246e3964879a56e9107d": ".jpg", "90ee0ffb90f04f84e2a3b4ac842fe8f7": ".jpg", "92aa912b240e6f0542067dec49aa187b": ".jpg", "9413426a39eacda242b697395739c37a": ".jpg", "9547479d56eeaa2248599ba7ef685e71": ".mp4", "959e2935e246aa4d9b37709bbb1b0455": ".svg", "97a75f825c8b30c19a696673b0789aa6": ".mp4", "9a9872d50513a5205edb2a0d15e7f9b9": ".jpg", "a7b6a167137fca7485d01b22b06b01d8": ".mp4", "ac938e8f0892f0d385cc56621b618a4b": ".mp4", "b563c3bea92118dec749f9be39e2e2b6": ".jpg", "cdaa7017ae2f6aeb19bfe8d3b0dd84e5": ".jpg", "d2d6de5bd08ed0e103b97f66efa88a16": ".jpg", "d38bf794b7a58b67d0f7d7df97cdbf0c": ".mp4", "d906b663a6112363f7d4d8bba24f9925": ".jpg", "dd8dcc09ca3e1c86820fae9468dc1deb": ".jpg", "df64f3ac861d2a271cb9912784082693": ".jpg", "f965c4d5e3850fa29e461e6580d5da2d": ".mp4"};
+window.__BLOB_EXT = {"130c50798a214f3b3fd1dcec7328fe60": ".mp4", "1696276a79e6fcd2ea302d11d2d77628": ".jpg", "1757358302d07f5ccfe008770e28f3e9": ".jpg", "1b87297ebb3eede3ea577a040329042c": ".jpg", "1d07adfd4b11b90b6b15a30e37ee026e": ".jpg", "22ae915083e048bae5667e378da40390": ".jpg", "434a0391704355eea621f5c89116b255": ".mp4", "4e4cedb6d65eda63f2ac7068c687d783": ".jpg", "8382a127b2f6560d63fe37d9e298bf91": ".mp4", "851787fbc353939082c0b65322d8b1f4": ".pdf", "8f7ccd02a4f64ac5b0d5924d73376bf1": ".jpg", "8fda18db0f0a246e3964879a56e9107d": ".jpg", "90ee0ffb90f04f84e2a3b4ac842fe8f7": ".jpg", "92aa912b240e6f0542067dec49aa187b": ".jpg", "9413426a39eacda242b697395739c37a": ".jpg", "9547479d56eeaa2248599ba7ef685e71": ".mp4", "959e2935e246aa4d9b37709bbb1b0455": ".svg", "97a75f825c8b30c19a696673b0789aa6": ".mp4", "9a9872d50513a5205edb2a0d15e7f9b9": ".jpg", "a7b6a167137fca7485d01b22b06b01d8": ".mp4", "ac938e8f0892f0d385cc56621b618a4b": ".mp4", "ae2763b8d7abf5ee0b035767f3c41b51": ".jpg", "b563c3bea92118dec749f9be39e2e2b6": ".jpg", "cdaa7017ae2f6aeb19bfe8d3b0dd84e5": ".jpg", "d2d6de5bd08ed0e103b97f66efa88a16": ".jpg", "d38bf794b7a58b67d0f7d7df97cdbf0c": ".mp4", "d906b663a6112363f7d4d8bba24f9925": ".jpg", "dd8dcc09ca3e1c86820fae9468dc1deb": ".jpg", "df64f3ac861d2a271cb9912784082693": ".jpg", "f965c4d5e3850fa29e461e6580d5da2d": ".mp4"};
 function __b(id) { return 'assets/b/' + id + (window.__BLOB_EXT[id] || ''); }
 
 class Component extends DCLogic {
@@ -2085,7 +2116,7 @@ class Component extends DCLogic {
       { id: 'scope', k: ['strategy', 'grow', 'growth', 'grow my channel', 'manage', 'management', 'posting', 'post for me', 'upload for me', 'schedule', 'scheduling', 'distribution', 'followers', 'marketing', 'seo', 'algorithm', 'social media manager', 'scripts', 'script', 'post the videos', 'post videos', 'post for me', 'post my videos for me', 'manage social media', 'manage my accounts', 'social media accounts', 'manage accounts', 'run my account', 'upload for me', 'content strategy', 'help with strategy', 'content plan'],
         a: "Editing is our core service: you bring the footage, we handle the whole edit and send back videos ready to upload.\n\nOn top of that, we stay in touch with you all the time and share our suggestions for a better content strategy. If you want, we'll gladly help you with your content strategy too. Posting and managing your accounts stays with you.",
         chips: ['What do you do?', 'Pricing'] },
-      { id: 'film', w: 1.5, k: ['send phone footage', 'phone video', 'phone videos', 'filmed on my phone', 'film', 'filming', 'shoot', 'shooting', 'camera', 'videographer', 'record', 'recording', 'on location', 'phone footage', 'iphone', 'film videos', 'shoot my video', 'film for me', 'shoot for me'],
+      { id: 'film', w: 1.5, links: [['Free filming checklist (PDF)', 'assets/b/851787fbc353939082c0b65322d8b1f4.pdf']], k: ['send phone footage', 'phone video', 'phone videos', 'filmed on my phone', 'film', 'filming', 'shoot', 'shooting', 'camera', 'videographer', 'record', 'recording', 'on location', 'phone footage', 'iphone', 'film videos', 'shoot my video', 'film for me', 'shoot for me'],
         a: "We work with the footage you send us, and we don't do the filming. Even phone footage can look great once it's edited well. Not sure your footage will work? Send us a sample and we'll take a look.",
         wa: true, chips: ['What do you need from me?'] },
       { id: 'start', w: 1.4, k: ['how do i start', 'how can i start', 'get started', 'start a project', 'start working', 'begin', 'sign up', 'hire', 'hire you', 'hire moxify', 'work with you', 'work together', 'send my project', 'send you my project', 'give you my project', 'hand over', 'order', 'book', 'place an order', 'brief', 'my brief', 'send my brief', 'send you my brief', 'send the brief', 'submit my brief', 'brief builder', 'fill the brief', 'send my project', 'where do i send', 'i want to work with you', 'id like to start', 'want to start', 'start with you', 'get in touch to start', 'order a video', 'book an edit', 'book you', 'begin working', 'give you a project', 'submit a project', 'submit', 'first step', 'send over', 'send it over', 'new project', 'a project for you', 'ready to start', 'im ready', 'ready to go', 'lets start', 'lets begin', 'hire you for', 'start now', 'work with moxify', 'whats next', 'what next', 'want you to edit', 'you to edit my', 'looking for an editor', 'need an editor'],
@@ -2112,6 +2143,9 @@ class Component extends DCLogic {
       { id: 'longterm', w: 1.3, k: ['long term', 'longterm', 'long-term', 'ongoing', 'retainer', 'monthly', 'every month', 'partnership', 'partner', 'regular', 'continuous', 'keep working', 'many videos', 'work together long term', 'long term clients', 'long term partnership', 'for a long time', 'stay with you', 'long run', 'for the long run', 'ongoing clients', 'prefer ongoing', 'collaboration', 'long term collaboration', 'ongoing work', 'regular editor', 'a regular', 'monthly basis', 'on a monthly', 'dedicated editor', 'permanent', 'ongoing editor', 'long term editor', 'editor long term', 'steady editor'],
         a: "Yes, long-term clients are exactly what we're aiming for! We love building lasting partnerships, and our ongoing clients always get priority with us.",
         wa: true, chips: ['Pricing', 'How do I start?'] },
+      { id: 'checklist', w: 1.4, k: ['checklist', 'filming checklist', 'guide', 'free guide', 'filming guide', 'shooting guide', 'recording guide', 'film guide', 'checklist for filming', 'tips for filming', 'tips for shooting', 'tips', 'filming tips', 'how to film', 'how should i film', 'how do i film', 'film better', 'better footage', 'download', 'pdf', 'free download', 'lighting tips', 'how to record'],
+        a: "We've made a free filming checklist for exactly this! It covers light, sound, framing, phone settings and what to send us, in 2 pages. Run through it before you hit record and your edit comes out even better.",
+        links: [['Download the checklist (PDF)', 'assets/b/851787fbc353939082c0b65322d8b1f4.pdf']], chips: ['What do you need from me?', 'How do I start?'] },
       { id: 'pay', k: ['payment', 'payments', 'pay', 'paypal', 'invoice', 'card', 'crypto', 'refund', 'contract', 'deposit', 'upfront', 'how do i pay', 'payment method', 'payment methods', 'pay upfront', 'pay you'],
         a: "Payment details are sorted out once we agree on your project. Ask the team and they'll walk you through it.",
         wa: true },
