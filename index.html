@@ -1560,14 +1560,14 @@ class Component extends DCLogic {
     const process = [
       ['1', 'Quick chat', 'A short chat to understand your channel, your audience and what the videos need to achieve.'],
       ['2', 'Footage & brief', 'You share raw files and references. We map out hooks, structure and style before we cut.'],
-      ['3', 'First cut', 'You get a first version within [X] days, built for retention from the very first second.'],
+      ['3', 'First cut', 'You get a first version within 24 hours for short form and 72 hours for long form, built for retention from the very first second.'],
       ['4', 'Revisions & delivery', 'Your notes, our polish. Final files exported for every platform you post on.']
     ].map((s) => ({ num: s[0], title: s[1], text: s[2] }));
 
     const open = st.faq == null ? 0 : st.faq;
     const faqs = [
       ['What do you need from me to get started?', 'Your raw footage, any brand assets, and a few examples of videos you like. We handle everything else.'],
-      ['How long does a project take?', 'It depends on the format and length. Short form usually comes back within [X] days, long form within [X] days.'],
+      ['How long does a project take?', 'It depends on the format and length. Short form comes back within 24 hours, long form within 72 hours.'],
       ['How many revisions are included?', '[X] rounds of revisions are included in every package, so you never get stuck with a cut you don’t love.'],
       ['Which platforms do you edit for?', 'YouTube, Instagram Reels, TikTok, YouTube Shorts, LinkedIn and podcast platforms, each exported in the right format.'],
       ['Can you handle a full podcast?', 'Yes. We can edit the full episode, then cut trailers and short clips from it so one recording feeds every channel.']
@@ -2026,7 +2026,7 @@ class Component extends DCLogic {
         a: "We don't list fixed prices on the site. Every project is different, so the price is agreed together based on the format, length and how many videos you need.\n\nSend us a message on WhatsApp with what you have in mind and we'll agree on a price that fits.",
         wa: true, acts: [['See what we do', 'services']], chips: ['How long does it take?', 'Revisions?'] },
       { id: 'time', w: 1.3, k: ['how long', 'turnaround', 'deadline', 'deadlines', 'fast', 'quick', 'quickly', 'days', 'weeks', 'deliver', 'delivery', 'urgent', 'rush', 'asap', 'when will', 'timeline', 'speed'],
-        a: "It depends on the format and length: short form comes back faster than a full episode or a launch film. Before we start, we agree on a delivery date that fits your posting schedule.\n\nGot a hard deadline? Tell us and we'll say straight away if we can hit it.",
+        a: "Short form comes back within 24 hours, and long form within 72 hours. Before we start, we agree on a delivery plan that fits your posting schedule.\n\nGot a hard deadline? Tell us and we'll say straight away if we can hit it.",
         wa: true, chips: ['Revisions?', 'Pricing'] },
       { id: 'rev', w: 1.3, k: ['revision', 'revisions', 'changes', 'change', 'feedback', 'not happy', 'dont like', 'redo', 'tweak', 'tweaks', 'notes', 'satisfied'],
         a: "Revisions are included in every package, so you never get stuck with a cut you don't love. You send notes, we polish until it's right.",
