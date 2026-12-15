@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Moxify studio</title>
 <meta name="description" content="Moxify is a video editing studio: short form, podcast and launch videos edited from your raw footage, ready to upload.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Moxify">
+<meta property="og:title" content="Moxify studio">
+<meta property="og:description" content="Moxify is a video editing studio: short form, podcast and launch videos edited from your raw footage, ready to upload.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Moxify studio">
+<meta name="twitter:description" content="Moxify is a video editing studio: short form, podcast and launch videos edited from your raw footage, ready to upload.">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -150,10 +157,6 @@ header .mx-roll{color:#f2f2f2 !important}
 .mx-stat-num{background:linear-gradient(180deg,#fff,rgba(255,255,255,.45));-webkit-background-clip:text;background-clip:text;color:transparent}
 .mx-root{transition:background-color .6s ease}
 .mx-root>*{transition:filter .6s ease}
-.mx-light-mode{background:#ffffff !important;color:#0a0a0a}
-.mx-light-mode>:not(header):not(.mx-progress):not(svg){filter:invert(1) hue-rotate(180deg)}
-.mx-light-mode img[width="40"]{filter:invert(1) hue-rotate(180deg)}
-.mx-light-mode .mx-progress{background:#0a0a0a !important}
 .mx-theme{position:relative;flex:none;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.08);color:#fafafa;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;transition:background-color .4s,transform .6s cubic-bezier(.34,1.56,.64,1)}
 .mx-theme:hover{background:rgba(255,255,255,.18);transform:rotate(18deg) scale(1.06)}
 .mx-theme:focus-visible{outline:2px solid #fafafa;outline-offset:3px}
@@ -216,8 +219,6 @@ section .mx-twinkle{color:var(--acc) !important}
 .is-opening .mx-site{position:fixed;top:0;left:0;right:0;bottom:0;z-index:80;overflow:hidden;background:#000;border-radius:28px 28px 0 0;animation:mx-siteup .9s cubic-bezier(.76,0,.24,1) both}
 @keyframes mx-siteup{from{transform:translateY(100%)}to{transform:none}}
 @keyframes mx-sitein{from{opacity:.6}to{opacity:1}}
-.mx-light-mode>.mx-home{filter:none !important}
-.mx-light-mode .mx-site>header{filter:invert(1) hue-rotate(180deg)}
 .mx-reel{position:absolute;top:0;left:0;right:0;bottom:0;z-index:0;overflow:hidden;background:#000}
 .mx-reel video{position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;filter:saturate(.88) contrast(1.06)}
 .mx-reel::after{content:'';position:absolute;top:0;left:0;right:0;bottom:0;z-index:1;background:radial-gradient(120% 90% at 50% 45%,rgba(0,0,0,0) 40%,rgba(0,0,0,.55) 100%),linear-gradient(180deg,rgba(0,0,0,.6) 0%,rgba(0,0,0,.28) 32%,rgba(0,0,0,.32) 62%,rgba(0,0,0,.82) 100%)}
@@ -271,7 +272,6 @@ section .mx-twinkle{color:var(--acc) !important}
 .mx-dir-link:focus-visible{outline:2px solid #fff;outline-offset:4px;border-radius:3px}
 @media (max-width: 760px){.mx-dir{grid-template-columns:minmax(0,1fr)}.mx-dir-col{padding-top:22px;border-top:1px solid rgba(255,255,255,.1)}.mx-dir-col h3{margin:0 0 14px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.42)}}
 @media (prefers-reduced-motion: reduce){.mx-hw,.mx-hero-actions,.mx-hero-belt{animation:none;opacity:1;transform:none;filter:none}.mx-hero-caps{display:none}.mx-belt-track,.mx-reel-fallback,.mx-grain{animation:none}.is-opening .mx-site,.is-open .mx-site{animation:none}}
-.mx-light-mode>.mx-intro{filter:none !important}
 .mx-intro{position:fixed;top:0;left:0;right:0;bottom:0;z-index:200;overflow:hidden;pointer-events:auto;animation:mx-intro-end 0s linear 1.4s forwards}
 @keyframes mx-intro-end{to{visibility:hidden;pointer-events:none}}
 .mx-intro-cells{position:absolute;top:0;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}
@@ -1235,8 +1235,7 @@ class Component extends DCLogic {
     this._reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
     this._onResize = () => this.setState({ vh: window.innerHeight, vw: window.innerWidth });
     window.addEventListener('resize', this._onResize);
-    let saved = null;
-    try { saved = window.localStorage.getItem('mx-theme'); } catch (e) { saved = null; }
+    // The light theme was retired, so there is no stored theme to restore: the page is always dark.
     this.setState({ js: true, theme: 'dark', site: 'home' });
     this._raf = requestAnimationFrame(() => this.loop());
     this._cur = null;
@@ -1250,14 +1249,16 @@ class Component extends DCLogic {
     window.addEventListener('pointermove', this._onMove, { passive: true });
     this._onVid = (e) => {
       const box = e.target && e.target.closest ? e.target.closest('.mx-vid') : null;
-      if (!box || (e.target.closest('a'))) return;
+      if (!box || (e.target.closest('a')) || (this.root && !this.root.contains(box))) return;
       const v = box.querySelector('video');
       if (!v) return;
       if (v.paused) {
-        document.querySelectorAll('.mx-vid video').forEach((o) => { if (o !== v && !o.paused) { o.pause(); o.parentNode.classList.remove('is-playing'); } });
+        // one portfolio video at a time
+        (this.root || document).querySelectorAll('.mx-vid video').forEach((o) => { if (o !== v && !o.paused) { o.pause(); o.parentNode.classList.remove('is-playing'); } });
         v.muted = false;
-        const p = v.play(); if (p && p.catch) p.catch(() => { v.muted = true; v.play().catch(() => {}); });
         box.classList.add('is-playing');
+        // sound may be blocked by the browser: retry muted; if that is refused too, show the card as paused again
+        this.safePlay(v, () => { v.muted = true; this.safePlay(v, () => box.classList.remove('is-playing')); });
       } else { v.pause(); box.classList.remove('is-playing'); }
     };
     document.addEventListener('click', this._onVid);
@@ -1267,7 +1268,7 @@ class Component extends DCLogic {
       if (!a) return;
       const id = a.getAttribute('href').slice(1);
       if (!id) return;
-      const el = this.root ? this.root.querySelector('#' + id) : document.getElementById(id);
+      const el = this.byId(id);
       if (!el) return;
       e.preventDefault();
       this.smoothTo(el);
@@ -1290,13 +1291,11 @@ class Component extends DCLogic {
     this.rulerInit();
   }
 
+  // Runs after every render. Each call below is idempotent: it only touches elements it has not set up yet.
   componentDidUpdate() {
     this.observe();
-    const tv = this.root ? this.root.querySelector('.mx-topreel video') : null;
-    if (tv && !tv._mxReady) { tv._mxReady = true; tv.muted = true; if (tv.play) tv.play().catch(() => {}); }
+    this.reelsInit();
     this.quizMount();
-    const v = this.root ? this.root.querySelector('.mx-reel video') : null;
-    if (v && !v._mxReady) { v._mxReady = true; v.muted = true; if (v.play) v.play().catch(() => {}); }
   }
 
   componentWillUnmount() {
@@ -1310,13 +1309,16 @@ class Component extends DCLogic {
     if (this._smoothOff) this._smoothOff();
     document.removeEventListener('scroll', this._onRowScroll, true);
     document.removeEventListener('mouseout', this._onLeave);
-    if (this._io) this._io.disconnect();
-    clearTimeout(this._chatT); clearTimeout(this._chatTease); clearTimeout(this._qzT); cancelAnimationFrame(this._qzRaf);
+    if (this._io) { this._io.disconnect(); this._io = null; }
+    if (this._reelIo) { this._reelIo.disconnect(); this._reelIo = null; }
+    if (this._qzIo) { this._qzIo.disconnect(); this._qzIo = null; }
+    clearTimeout(this._chatT); clearTimeout(this._chatTease); clearTimeout(this._chatTeaseOff); clearTimeout(this._qzT); cancelAnimationFrame(this._qzRaf);
     if (this._chatEl) { this._chatEl.remove(); this._chatEl = null; }
     if (this._hudOff) { this._hudOff(); this._hudOff = null; }
     if (this._rulOff) { this._rulOff(); this._rulOff = null; }
     if (this._chatScrim) { this._chatScrim.remove(); this._chatScrim = null; }
-    if (this._chatVV && window.visualViewport) { window.visualViewport.removeEventListener('resize', this._chatVV); window.visualViewport.removeEventListener('scroll', this._chatVV); }
+    if (this._chatVV && window.visualViewport) { window.visualViewport.removeEventListener('resize', this._chatVV); window.visualViewport.removeEventListener('scroll', this._chatVV); this._chatVV = null; }
+    if (this.root) this.root.querySelectorAll('.mx-reel video, .mx-topreel video, .mx-vid video').forEach((v) => { try { v.pause(); } catch (e) { /* already detached */ } });
   }
 
   rulerInit() {
@@ -1380,7 +1382,7 @@ class Component extends DCLogic {
   observe() {
     const root = this.root;
     if (!root) return;
-    const els = root.querySelectorAll('.mx-rv:not(.is-in)');
+    const els = Array.prototype.filter.call(root.querySelectorAll('.mx-rv:not(.is-in)'), (e) => !e._mxObs);
     if (!('IntersectionObserver' in window) || this._reduce) {
       els.forEach((e) => e.classList.add('is-in'));
       return;
@@ -1392,7 +1394,7 @@ class Component extends DCLogic {
         });
       }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
     }
-    els.forEach((e) => this._io.observe(e));
+    els.forEach((e) => { e._mxObs = true; this._io.observe(e); });
   }
 
   smoothTo(el) {
@@ -1430,13 +1432,14 @@ class Component extends DCLogic {
 
   openSite(id) {
     const jump = () => {
-      const el = id && this.root ? this.root.querySelector('#' + id) : null;
+      if (!this._alive) return;
+      const el = this.byId(id);
       if (el) el.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
     };
     const st = (this.state && this.state.site) || 'home';
-    if (st === 'open') { const el = id && this.root ? this.root.querySelector('#' + id) : null; if (el) this.smoothTo(el); else jump(); return; }
+    if (st === 'open') { const el = this.byId(id); if (el) this.smoothTo(el); else jump(); return; }
     if (st === 'opening') return;
-    if (this._reduce) { this.setState({ site: 'open' }); setTimeout(jump, 30); if (this._chatHello) this._chatHello(1200); return; }
+    if (this._reduce) { this.setState({ site: 'open' }); clearTimeout(this._openT); this._openT = setTimeout(jump, 30); if (this._chatHello) this._chatHello(1200); return; }
     if (this._wiping) return;
     this._wiping = true;
     this.wipe(() => {
@@ -1444,8 +1447,46 @@ class Component extends DCLogic {
       this.setState({ site: 'open' });
       if (this._chatHello) this._chatHello(1600);
       window.scrollTo(0, 0);
-      setTimeout(jump, 40);
+      clearTimeout(this._openT);
+      this._openT = setTimeout(jump, 40);
     }, () => { this._wiping = false; });
+  }
+
+  // An element of this page by id (null when missing); the id is escaped so odd characters cannot break the selector.
+  byId(id) {
+    if (!id || !this.root) return null;
+    const sel = '#' + (window.CSS && CSS.escape ? CSS.escape(id) : String(id).replace(/[^\w-]/g, '\\$&'));
+    try { return this.root.querySelector(sel); } catch (e) { return null; }
+  }
+
+  // video.play() returns a promise that rejects when the browser blocks playback (autoplay rules, detached
+  // element, interrupted load). Those refusals are expected, so they are handled here instead of surfacing as errors.
+  safePlay(v, onFail) {
+    let p;
+    try { p = v.play(); } catch (e) { if (onFail) onFail(e); return; }
+    if (p && p.catch) p.catch((e) => { if (onFail) onFail(e); });
+  }
+
+  // The two muted background reels (landing and site header) play only while they are on screen. A reel that is
+  // hidden or scrolled away is paused, so the browser never decodes the same video twice in the background.
+  reelsInit() {
+    const root = this.root;
+    if (!root) return;
+    const vids = Array.prototype.filter.call(root.querySelectorAll('.mx-reel video, .mx-topreel video'), (v) => !v._mxReady);
+    if (!vids.length) return;
+    if (!this._reelIo && window.IntersectionObserver) {
+      this._reelIo = new IntersectionObserver((entries) => {
+        entries.forEach((en) => {
+          const v = en.target;
+          if (en.isIntersecting) { if (v.paused) this.safePlay(v); } else if (!v.paused) v.pause();
+        });
+      }, { threshold: 0 });
+    }
+    vids.forEach((v) => {
+      v._mxReady = true; v.muted = true;
+      this.safePlay(v);
+      if (this._reelIo) this._reelIo.observe(v);
+    });
   }
 
   // Screen-cover transition: a 3x3 grid of squares, from the centre outwards. Each square flashes white
@@ -1676,15 +1717,7 @@ class Component extends DCLogic {
       waUrl: waUrl,
       hasReel: !!heroVideo,
       belt: ['Short form', 'Podcasts', 'Launch videos', 'YouTube edits', 'Reels', 'TikTok', 'Trailers', 'Brand films'].concat(['Short form', 'Podcasts', 'Launch videos', 'YouTube edits', 'Reels', 'TikTok', 'Trailers', 'Brand films']).map((x) => ({ label: x })),
-      themeClass: st.theme === 'light' ? 'mx-light-mode' : '',
-      isLight: st.theme === 'light',
-      isDark: st.theme !== 'light',
-      themeLabel: st.theme === 'light' ? 'Switch to dark mode' : 'Switch to light mode',
-      toggleTheme: this._toggleTheme || (this._toggleTheme = () => {
-        const next = (this.state && this.state.theme) === 'light' ? 'dark' : 'light';
-        try { window.localStorage.setItem('mx-theme', next); } catch (e) { /* storage unavailable */ }
-        this.setState({ theme: next });
-      }),
+      themeClass: '',
       showDots: this.props.showDots !== false,
       logoA: isNaN(la) ? 0.24 : la,
       heroH: heroH,
@@ -1765,7 +1798,7 @@ class Component extends DCLogic {
     if (need.indexOf('Podcast episodes') > -1) out.push('Podcasting');
     if (need.indexOf('Short-form videos') > -1) out.push("Founder's Brand");
     if (need.indexOf('A launch or product video') > -1) out.push('Launch Video');
-    if (!out.length && need.indexOf('Long-form YouTube videos') > -1) out.push('a custom long-form package');
+    if (need.indexOf('Long-form YouTube videos') > -1) out.push('a custom long-form package');
     return out;
   }
 
@@ -1814,7 +1847,7 @@ class Component extends DCLogic {
       const s = steps[i];
       const pct = Math.round((i / N) * 100);
       let h = '<div class="mx-qz-top"><span>Step <b>' + (i + 1) + '</b> of ' + N + '</span><span>' + esc(s.label) + '</span></div>' +
-        '<div class="mx-qz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + i + '"><i style="width:' + Math.max(pct, 4) + '%"></i></div>' +
+        '<div class="mx-qz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="' + N + '" aria-valuenow="' + i + '" aria-valuetext="Step ' + (i + 1) + ' of ' + N + '"><i style="width:' + Math.max(pct, 4) + '%"></i></div>' +
         '<div class="mx-qz-body' + (qz.dir < 0 ? ' back' : '') + '"><h3 class="mx-qz-q" tabindex="-1">' + esc(s.q) + '</h3>' + (s.sub ? '<p class="mx-qz-sub">' + esc(s.sub) + '</p>' : '') +
         '<div class="mx-qz-opts" role="group" aria-label="' + esc(s.q) + '">';
       s.opts.forEach((o, k) => {
@@ -2068,8 +2101,9 @@ class Component extends DCLogic {
       ctx.putImageData(img, 0, 0);
     };
     if (window.IntersectionObserver) {
-      const io = new IntersectionObserver((en) => { this._qzSkyHidden = !en[0].isIntersecting; }, { threshold: 0 });
-      io.observe(canvas);
+      if (this._qzIo) this._qzIo.disconnect();
+      this._qzIo = new IntersectionObserver((en) => { this._qzSkyHidden = !en[0].isIntersecting; }, { threshold: 0 });
+      this._qzIo.observe(canvas);
     }
     cancelAnimationFrame(this._qzRaf);
     this._qzRaf = requestAnimationFrame(frame);
@@ -2293,6 +2327,8 @@ class Component extends DCLogic {
     let misses = 0, busy = false, lastQ = '';
     const save = () => { try { if (store) store.setItem('mx-chat', JSON.stringify(hist.slice(-40))); } catch (e) {} };
     const scroll = () => { log.scrollTop = log.scrollHeight; };
+    // https and mailto links, or paths on this site (downloads); any other scheme (javascript:, data:) is dropped
+    const safeHref = (u) => typeof u === 'string' && !/^\s*\/\//.test(u) && (/^(https:|mailto:)/i.test(u) || !/^\s*[a-z][a-z0-9+.-]*:/i.test(u));
     const waLink = (q) => kbAll.WA + '?text=' + encodeURIComponent(q ? 'Hi Moxify! ' + q : 'Hi Moxify! I have a question about editing.');
     const draw = (m) => {
       const b = document.createElement('div');
@@ -2301,11 +2337,13 @@ class Component extends DCLogic {
       if (!m.me && ((m.acts && m.acts.length) || m.wa || (m.links && m.links.length))) {
         const row = document.createElement('div'); row.className = 'mx-chat-acts';
         (m.acts || []).forEach((a) => {
+          if (!a || typeof a[1] !== 'string') return;
           const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'mx-chat-act'; btn.textContent = a[0] + ' →';
           btn.addEventListener('click', () => { if (window.innerWidth < 720) toggle(false); this.openSite(a[1]); });
           row.appendChild(btn);
         });
         (m.links || []).forEach((l) => {
+          if (!safeHref(l[1])) return;
           const a = document.createElement('a'); a.className = 'mx-chat-act'; a.href = l[1]; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.textContent = l[0] + ' ↗';
           row.appendChild(a);
         });
