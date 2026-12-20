@@ -9,11 +9,15 @@
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#000000">
 <meta property="og:site_name" content="Moxify">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://moxifystudio.com/blog/">
 <meta property="og:title" content="Video Editing Blog | Tips for Podcasts, Short Form and Launch Videos | Moxify">
 <meta property="og:description" content="Practical video editing guides from Moxify: how to edit podcasts for YouTube, short form videos for Reels, Shorts and TikTok, and launch videos that make people care.">
-<meta property="og:image" content="https://moxifystudio.com/og-image.jpg">
+<meta property="og:image" content="https://moxifystudio.com/blog/img/podcast-hero.jpg">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@moxifystudio">
+<meta name="twitter:image" content="https://moxifystudio.com/blog/img/podcast-hero.jpg">
+<link rel="alternate" type="application/rss+xml" title="Moxify Blog" href="https://moxifystudio.com/blog/feed.xml">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
@@ -22,7 +26,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-59FQMC3023"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-59FQMC3023');</script>
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Moxify Blog", "url": "https://moxifystudio.com/blog/", "publisher": {"@type": "Organization", "name": "Moxify", "url": "https://moxifystudio.com/", "logo": "https://moxifystudio.com/apple-touch-icon.png"}, "blogPost": [{"@type": "BlogPosting", "headline": "How to Edit a Podcast for YouTube: A Step-by-Step Guide", "url": "https://moxifystudio.com/blog/how-to-edit-a-podcast-for-youtube/", "datePublished": "2026-12-20"}, {"@type": "BlogPosting", "headline": "Short Form Video Editing for Founders: Turn One Recording Into a Month of Content", "url": "https://moxifystudio.com/blog/short-form-video-editing-for-founders/", "datePublished": "2026-12-20"}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "Blog", "name": "Moxify Blog", "url": "https://moxifystudio.com/blog/", "description": "Practical video editing guides from Moxify: how to edit podcasts for YouTube, short form videos for Reels, Shorts and TikTok, and launch videos that make people care.", "publisher": {"@type": "Organization", "name": "Moxify", "url": "https://moxifystudio.com/", "logo": "https://moxifystudio.com/apple-touch-icon.png"}, "blogPost": [{"@type": "BlogPosting", "headline": "How to Edit a Podcast for YouTube: A Step-by-Step Guide", "url": "https://moxifystudio.com/blog/how-to-edit-a-podcast-for-youtube/", "datePublished": "2026-12-20", "image": "https://moxifystudio.com/blog/img/podcast-hero.jpg", "author": {"@type": "Person", "name": "Mahdi Sadeghi"}}, {"@type": "BlogPosting", "headline": "Short Form Video Editing for Founders: Turn One Recording Into a Month of Content", "url": "https://moxifystudio.com/blog/short-form-video-editing-for-founders/", "datePublished": "2026-12-20", "image": "https://moxifystudio.com/blog/img/short-form-hero.jpg", "author": {"@type": "Person", "name": "Mahdi Sadeghi"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Moxify", "item": "https://moxifystudio.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://moxifystudio.com/blog/"}]}</script>
 <style>
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;background:#000;color:#fafafa;font-family:'Inter Tight',system-ui,-apple-system,'Segoe UI',sans-serif;-webkit-font-smoothing:antialiased}
@@ -90,26 +95,96 @@ details p{margin:14px 0 0;color:#a3a3a3;font-size:16px;line-height:1.6;max-width
 .foot{border-top:1px solid #1a1a1a;padding:40px 0 50px;font-size:14px;color:#8a8a8a}
 .foot .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px}.foot a{text-decoration:none;color:#cfcfcf}
 .foot nav{display:flex;flex-wrap:wrap;gap:18px}
+.links{align-items:center}.links a.on{opacity:1;color:#25D366}
+.dd{position:relative;display:inline-flex}.dd::after{content:"";position:absolute;left:-30px;right:-30px;top:100%;height:22px}
+.ddm{position:absolute;top:calc(100% + 18px);left:50%;width:372px;display:flex;flex-direction:column;gap:2px;padding:10px;border-radius:24px;background:linear-gradient(160deg,rgba(255,255,255,.08),rgba(255,255,255,0) 45%),#0c0c0c;border:1px solid rgba(255,255,255,.1);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 30px 70px -24px rgba(0,0,0,.9);opacity:0;visibility:hidden;transform:translate(-50%,10px) scale(.98);transform-origin:50% 0;transition:opacity .28s cubic-bezier(.2,.7,.2,1),transform .28s cubic-bezier(.2,.7,.2,1),visibility .28s;z-index:60}
+.ddm::before{content:"";position:absolute;top:-6px;left:50%;width:11px;height:11px;transform:translateX(-50%) rotate(45deg);background:#1a1a1a;border-left:1px solid rgba(255,255,255,.12);border-top:1px solid rgba(255,255,255,.12)}
+.dd:hover .ddm,.dd:focus-within .ddm{opacity:1;visibility:visible;transform:translate(-50%,0) scale(1)}
+.ddh{display:flex;justify-content:space-between;padding:6px 12px 10px;font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#6e6e6e}
+.links .ddm a{opacity:1}
+.ddi{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:16px;text-decoration:none;transition:background .25s}
+.ddi:hover,.ddi:focus-visible{background:rgba(255,255,255,.06)}
+.ddic{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:13px;color:var(--c);background:radial-gradient(120% 120% at 30% 20%,color-mix(in srgb,var(--c) 30%,transparent),color-mix(in srgb,var(--c) 8%,transparent));border:1px solid color-mix(in srgb,var(--c) 35%,transparent);transition:transform .3s cubic-bezier(.2,.7,.2,1)}
+.ddi:hover .ddic{transform:scale(1.07) rotate(-4deg)}
+.ddt{flex:1;display:flex;flex-direction:column;gap:3px}.ddt b,.ddf b{font-weight:500;font-size:15px;line-height:1.2}
+.ddm small{display:block;margin:0;font-size:12.5px;color:#8a8a8a;line-height:1.3}
+.ddgo{flex:none;opacity:0;transform:translateX(-6px);transition:opacity .25s,transform .25s;color:#bdbdbd}
+.ddm a:hover .ddgo,.ddm a:focus-visible .ddgo{opacity:1;transform:none}
+.ddf{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:8px;padding:14px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);text-decoration:none;transition:background .25s,border-color .25s}
+.ddf span{display:flex;flex-direction:column;gap:3px}.ddf:hover{background:rgba(37,211,102,.08);border-color:rgba(37,211,102,.3)}
+.mm{display:none;position:relative;border:0!important;padding:0!important}.mm summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.18);display:grid;place-items:center;font-size:0}
+.mm summary::-webkit-details-marker{display:none}.mm summary:after{content:none}
+.mm[open] summary{background:#fafafa;color:#000}
+.mmp{position:absolute;right:0;top:56px;width:min(320px,calc(100vw - 32px));padding:10px;border-radius:22px;background:#0d0d0d;border:1px solid #262626;box-shadow:0 30px 60px -20px rgba(0,0,0,.9);display:flex;flex-direction:column;gap:2px}
+.mmp a{display:flex;align-items:center;gap:12px;padding:12px;border-radius:14px;text-decoration:none;font-size:16px}.mmp a:active{background:rgba(255,255,255,.06)}
+.mmp hr{border:0;border-top:1px solid #222;margin:6px 4px}
+.mmp .ddic{width:36px;height:36px;border-radius:11px}
+@media (max-width:900px){.mm{display:block}.nav{gap:10px}.nav>.btn.sm{margin-left:auto}}
+@media (prefers-reduced-motion:reduce){.ddm{transition:none}}
 @media (max-width:900px){.hero .grid{grid-template-columns:1fr}.shot{aspect-ratio:16/10}.cards{grid-template-columns:1fr 1fr}.steps{grid-template-columns:1fr 1fr}.links{display:none}.nav{padding:0 16px;min-height:66px}}
 @media (max-width:600px){.cards,.steps,.others{grid-template-columns:1fr}section{padding:90px 0}.hero{padding:40px 0 100px}.btn{height:50px}.work.h{grid-template-columns:1fr}}
 
+.bar{position:fixed;top:0;left:0;height:3px;width:100%;background:#25D366;transform-origin:0 50%;transform:scaleX(0);z-index:30}
 .art{max-width:760px;margin:0 auto;padding:30px 20px 110px}
 .art h1{font-size:clamp(36px,5vw,62px)}
-.meta{margin-top:18px;font-size:14px;color:#8a8a8a}
-.art .intro{margin:28px 0 0;font-size:20px;line-height:1.6;color:#d4d4d4}
-.art h2{font-size:clamp(26px,3vw,34px);margin:54px 0 0;letter-spacing:-.03em;line-height:1.15}
-.art p{font-size:18px;line-height:1.75;color:#cfcfcf;margin:16px 0 0}
-.art .box{margin-top:60px;border-radius:24px;padding:30px;background:#0f0f0f;border:1px solid #232323}
+.meta{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px;color:#8a8a8a}
+.meta .av{width:34px;height:34px;border-radius:50%;background:#25D366;color:#000;display:grid;place-items:center;font-size:12px;font-weight:600}
+.meta b{color:#e5e5e5;font-weight:500}.meta i{font-style:normal;opacity:.5}
+.cover{margin:36px 0 0}.cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:24px;border:1px solid #1f1f1f;background:#111}
+figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#7a7a7a}figcaption a{color:#a3a3a3}
+.art .intro{margin:34px 0 0;font-size:20px;line-height:1.6;color:#e0e0e0}
+.tk{margin-top:34px;border-radius:24px;padding:26px 28px;background:linear-gradient(160deg,rgba(37,211,102,.1),rgba(37,211,102,.02));border:1px solid rgba(37,211,102,.28)}
+.tk h2{margin:0!important;font-size:13px!important;letter-spacing:.16em!important;text-transform:uppercase;color:#25D366;font-family:'Geist Mono',ui-monospace,monospace;font-weight:500}
+.tk ul{margin:14px 0 0;padding-left:20px}.tk li{margin:8px 0;font-size:16.5px;line-height:1.6;color:#e0e0e0}
+.toc{margin-top:22px;border-radius:20px;background:#0f0f0f;border:1px solid #232323;padding:0 22px}
+.toc summary{font-size:15px;padding:18px 0}.toc ol{margin:0;padding:0 0 18px 22px}.toc li{margin:7px 0;font-size:15px;color:#a3a3a3}
+.toc a{text-decoration:none;color:#cfcfcf}.toc a:hover{color:#25D366}
+.art h2{font-size:clamp(26px,3vw,34px);margin:60px 0 0;letter-spacing:-.03em;line-height:1.15;scroll-margin-top:100px}
+.art p,.art li{font-size:18px;line-height:1.75;color:#cfcfcf}.art p{margin:16px 0 0}
+.art p a,.art li a,.src a{color:#25D366;text-decoration:none}.art p a:hover{text-decoration:underline}
+.art ul.l,.art ol.l{margin:16px 0 0;padding-left:22px}.art ul.l li,.art ol.l li{margin:8px 0}
+.art ul.l li::marker{color:#25D366}.art ol.l li::marker{color:#25D366;font-family:'Geist Mono',monospace;font-size:15px}
+.fig{margin:30px 0 0}.fig img{width:100%;height:auto;border-radius:20px;border:1px solid #1f1f1f;background:#111;aspect-ratio:3/2;object-fit:cover}
+.fig.vid{max-width:340px}.fig.vid.h{max-width:none}
+.fig video{width:100%;border-radius:20px;border:1px solid #1f1f1f;background:#000;aspect-ratio:9/16;object-fit:cover}.fig.h video{aspect-ratio:16/9}
+.fq{margin-top:20px}.fq details p{font-size:16.5px}
+.src{margin-top:60px;padding-top:26px;border-top:1px solid #1f1f1f}.src h2{font-size:20px!important;margin:0!important}
+.src ol{margin:14px 0 0;padding-left:22px}.src li{font-size:14.5px;line-height:1.6;color:#8a8a8a;margin:6px 0}
+.author{margin-top:50px;display:flex;gap:18px;align-items:flex-start;border-radius:24px;padding:26px;background:#0f0f0f;border:1px solid #232323}
+.author .av{flex:none;width:56px;height:56px;border-radius:50%;background:#25D366;color:#000;display:grid;place-items:center;font-weight:600}
+.author p{margin:6px 0 0!important;font-size:15.5px!important;line-height:1.6!important;color:#a3a3a3!important}.author b{font-size:17px;font-weight:500}
+.author small{color:#8a8a8a;font-size:13px;margin-left:8px}.author a{color:#25D366;text-decoration:none;font-size:14px}
+.share{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.share span{font-size:13px;color:#8a8a8a;margin-right:4px}
+.share a,.share button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #2a2a2a;background:#0f0f0f;color:#e5e5e5;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
+.share a:hover,.share button:hover{border-color:#25D366}
+.art .box{margin-top:50px;border-radius:24px;padding:30px;background:#0f0f0f;border:1px solid #232323}
 .art .box p{margin:0 0 22px}
-.list{display:grid;gap:16px;margin-top:50px}
-.post{display:block;border-radius:24px;padding:30px;background:#0f0f0f;border:1px solid #232323;text-decoration:none;transition:border-color .2s}
-.post:hover{border-color:#25D366}.post h2{margin:14px 0 10px;font-size:clamp(24px,2.6vw,32px);letter-spacing:-.03em;line-height:1.15}
-.post p{margin:0;color:#a3a3a3;font-size:16px;line-height:1.6}
+.rel{margin-top:60px}.rel h2{margin:0!important;font-size:26px!important}
+.list{display:grid;gap:18px;margin-top:40px}
+.post{display:grid;grid-template-columns:1fr;border-radius:24px;overflow:hidden;background:#0f0f0f;border:1px solid #232323;text-decoration:none;transition:border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.post:hover{border-color:#25D366;transform:translateY(-3px)}
+.post img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;background:#111}
+.post .pt{padding:24px 26px 28px}.post h2,.post h3{margin:14px 0 10px;font-size:clamp(22px,2.4vw,30px);font-weight:500;letter-spacing:-.03em;line-height:1.15}
+.post p{margin:0;color:#a3a3a3;font-size:16px;line-height:1.6}.post .pm{margin-top:14px;font-size:13px;color:#7a7a7a}
+.list.two{grid-template-columns:1fr}
+@media (min-width:700px){.list.two .post{grid-template-columns:280px 1fr}.list.two .post img{height:100%!important;aspect-ratio:auto;min-height:200px}}
+@media (min-width:900px){.list.feat .post{grid-template-columns:1.1fr 1fr;align-items:center}.list.feat .post img{height:100%!important;aspect-ratio:auto;min-height:340px}}
+.toc-side{display:none}
+@media (min-width:1280px){
+ .artwrap{display:grid;grid-template-columns:1fr 760px 1fr;gap:40px;max-width:1400px;margin:0 auto}
+ .artwrap .art{grid-column:2;margin:0;padding-left:0;padding-right:0}
+ .toc-side{display:block;grid-column:3;align-self:start;position:sticky;top:110px;margin-top:300px;max-width:240px}
+ .toc-side h2{font-family:'Geist Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:#6e6e6e;margin:0 0 12px;font-weight:500}
+ .toc-side a{display:block;padding:6px 0 6px 14px;border-left:1px solid #262626;font-size:14px;line-height:1.4;color:#8a8a8a;text-decoration:none;transition:color .2s,border-color .2s}
+ .toc-side a:hover,.toc-side a.on{color:#fafafa;border-color:#25D366}
+ .art .toc{display:none}
+}
+@media (max-width:600px){.art p,.art li{font-size:17px}.art .intro{font-size:18.5px}.author{flex-direction:column}.tk{padding:22px}}
 </style>
 </head>
 <body>
-<header><div class="nav"><a class="logo" href="/"><img src="/assets/b/959e2935e246aa4d9b37709bbb1b0455.svg" alt="">MOXIFY</a><nav class="links" aria-label="Main"><a href="/#work"><small>01</small>Work</a><a href="/#method"><small>02</small>Method</a><a href="/#reviews"><small>03</small>Reviews</a><a href="/#services"><small>04</small>Services</a></nav><a class="btn sm" href="https://wa.me/989102864873" target="_blank" rel="noopener noreferrer">Let's talk<span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a></div></header>
-<main><div class="art" style="max-width:980px"><div class="crumbs"><a href="/">Moxify</a> / Blog</div><span class="tag"><i></i>Blog</span><h1>Editing, <span class="serif">explained.</span></h1><p class="intro">Practical guides from our editing team on podcasts, short form and launch videos.</p><div class="list"><a class="post" href="/blog/how-to-edit-a-podcast-for-youtube/"><span class="tag"><i></i>Podcast editing</span><h2>How to Edit a Podcast for YouTube: A Step-by-Step Guide</h2><p>A practical, step-by-step guide to editing a video podcast for YouTube: structure, cuts, audio, captions, chapters, thumbnails and clips that bring new listeners in.</p></a><a class="post" href="/blog/short-form-video-editing-for-founders/"><span class="tag"><i></i>Short form editing</span><h2>Short Form Video Editing for Founders: Turn One Recording Into a Month of Content</h2><p>How founders can turn one filming session into weeks of short form videos for Reels, Shorts, TikTok and LinkedIn: what to film, how to edit hooks, captions and pacing.</p></a></div></div></main>
-<footer class="foot"><div class="wrap"><span>© Moxify. Video editing studio.</span><nav><a href="/podcast-editing/">Podcast editing</a><a href="/short-form-editing/">Short form editing</a><a href="/launch-video-editing/">Launch video editing</a><a href="/blog/">Blog</a><a href="/">Home</a></nav></div></footer>
+<header><div class="nav"><a class="logo" href="/"><img src="/assets/b/959e2935e246aa4d9b37709bbb1b0455.svg" alt="">MOXIFY</a><nav class="links" aria-label="Main"><a href="/#work"><small>01</small>Work</a><a href="/#method"><small>02</small>Method</a><a href="/#reviews"><small>03</small>Reviews</a><div class="dd"><a href="/#services"><small>04</small>Services</a><div class="ddm" role="menu" aria-label="Services"><div class="ddh"><span>Services</span><span>03</span></div><a role="menuitem" class="ddi" href="/podcast-editing/"><span class="ddic" style="--c:#25D366" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span><span class="ddt"><b>Podcast editing</b><small>Full episodes, trailers and clips</small></span><svg class="ddgo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a role="menuitem" class="ddi" href="/short-form-editing/"><span class="ddic" style="--c:#5B8CFF" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 6h2M10.5 10.5v4l3.5-2z"/></svg></span><span class="ddt"><b>Short form editing</b><small>Reels, Shorts and TikToks</small></span><svg class="ddgo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a role="menuitem" class="ddi" href="/launch-video-editing/"><span class="ddic" style="--c:#FF8A3D" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4c3-1.5 5.5-1 6-.5.5.5 1 3-.5 6L13 16l-5-5z"/><path d="M8 11l-3.5.5L3 14l4 1M13 16l-.5 3.5L10 21l-1-4"/><circle cx="15.5" cy="8.5" r="1.4"/><path d="M6 18l-2 2"/></svg></span><span class="ddt"><b>Launch video editing</b><small>Launches and announcements</small></span><svg class="ddgo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a role="menuitem" class="ddf" href="/blog/"><span><b>From the blog</b><small>Editing guides for creators and founders</small></span><svg class="ddgo" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div></div><a href="/blog/" class="on"><small>05</small>Blog</a></nav><a class="btn sm" href="https://wa.me/989102864873" target="_blank" rel="noopener noreferrer">Let's talk<span class="ar" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a><details class="mm"><summary aria-label="Menu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></summary><nav class="mmp" aria-label="Mobile"><a href="/podcast-editing/"><span class="ddic" style="--c:#25D366" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></svg></span>Podcast editing</a><a href="/short-form-editing/"><span class="ddic" style="--c:#5B8CFF" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 6h2M10.5 10.5v4l3.5-2z"/></svg></span>Short form editing</a><a href="/launch-video-editing/"><span class="ddic" style="--c:#FF8A3D" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4c3-1.5 5.5-1 6-.5.5.5 1 3-.5 6L13 16l-5-5z"/><path d="M8 11l-3.5.5L3 14l4 1M13 16l-.5 3.5L10 21l-1-4"/><circle cx="15.5" cy="8.5" r="1.4"/><path d="M6 18l-2 2"/></svg></span>Launch video editing</a><hr><a href="/blog/">Blog</a><a href="/">Home</a><a href="https://wa.me/989102864873" target="_blank" rel="noopener noreferrer">Let's talk on WhatsApp</a></nav></details></div></header>
+<main><div class="art" style="max-width:1100px"><div class="crumbs"><a href="/">Moxify</a> / Blog</div><span class="tag"><i></i>Blog</span><h1>Editing, <span class="serif">explained.</span></h1><p class="intro" style="max-width:640px">Practical guides from our editing team on podcasts, short form and launch videos. No fluff, just what we do every week for clients.</p><div class="list feat"><a class="post" href="/blog/how-to-edit-a-podcast-for-youtube/"><img src="/blog/img/podcast-hero.jpg" alt="Two people in headphones recording a video podcast at a wooden desk with microphones and a studio light" width="1600" height="900" loading="lazy" decoding="async"><div class="pt"><span class="tag"><i></i>Podcast editing</span><h2>How to Edit a Podcast for YouTube: A Step-by-Step Guide</h2><p>How to edit a video podcast for YouTube, step by step: story, cold open, pacing, camera cuts, audio, captions, chapters and clips. From an editing team that does it every week.</p><div class="pm">December 20, 2026 · 5 min read</div></div></a><a class="post" href="/blog/short-form-video-editing-for-founders/"><img src="/blog/img/short-form-hero.jpg" alt="A simple video setup with a gimbal, a softbox light and wireless microphones on a table in front of a sofa" width="1600" height="900" loading="lazy" decoding="async"><div class="pt"><span class="tag"><i></i>Short form editing</span><h2>Short Form Video Editing for Founders: Turn One Recording Into a Month of Content</h2><p>How founders can turn one filming session into a month of short form videos for Reels, Shorts, TikTok and LinkedIn: what to film, and how to edit hooks, captions and pacing.</p><div class="pm">December 20, 2026 · 4 min read</div></div></a></div></div></main>
+<footer class="foot"><div class="wrap"><span>© Moxify. Video editing studio.</span><nav><a href="/podcast-editing/">Podcast editing</a><a href="/short-form-editing/">Short form editing</a><a href="/launch-video-editing/">Launch video editing</a><a href="/blog/">Blog</a><a href="/blog/feed.xml">RSS</a><a href="/">Home</a></nav></div></footer>
 </body>
 </html>
