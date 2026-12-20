@@ -1051,7 +1051,7 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
           <article class="mx-tier" style="height: 100%; box-sizing: border-box; border-radius: 24px; padding: 24px; display: flex; flex-direction: column; gap: 16px; background: {{t.bg}}; color: {{t.fg}}; border: 1px solid {{t.border}}">
             <div style="display: flex; align-items: center; gap: 12px">
               <span aria-hidden="true" style="flex: none; width: 40px; height: 40px; border-radius: 50%; background: var(--acc); color: #ffffff; display: flex; align-items: center; justify-content: center"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path dcx-d="{{t.icon}}"></path></svg></span>
-              <div style="line-height: 1.2"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em">{{t.title}}</h3><p style="margin: 3px 0 0; font-size: 13px; color: {{t.muted}}">{{t.sub}}</p></div>
+              <div style="line-height: 1.2"><h3 style="margin: 0; font-size: 22px; font-weight: 500; letter-spacing: -0.02em"><a dcx-href="{{t.href}}" style="color: inherit; text-decoration: none">{{t.title}}</a></h3><p style="margin: 3px 0 0; font-size: 13px; color: {{t.muted}}">{{t.sub}}</p></div>
             </div>
             <p style="margin: 0; font-size: 15px; line-height: 1.55; color: {{t.muted}}">{{t.text}}</p>
             <div class="mx-shot" style="position: relative; aspect-ratio: 16 / 10; border-radius: 16px; overflow: hidden; background: #0a0a0a">
@@ -2482,17 +2482,17 @@ class Component extends DCLogic {
 
   tierList() {
     const base = [
-      { title: 'Podcasting', sub: 'End-to-end podcast editing', tag: 'Podcast', per: '/episode', cta: "Let's talk",
+      { title: 'Podcasting', href: 'https://moxifystudio.com/podcast-editing/', sub: 'End-to-end podcast editing', tag: 'Podcast', per: '/episode', cta: "Let's talk",
         img: 'assets/b/1696276a79e6fcd2ea302d11d2d77628.jpg', alt: 'Podcast microphone and headphones in a recording studio',
         icon: 'M9 3h6v11H9zM5 11a7 7 0 0 0 14 0M12 18v3',
         text: 'We turn raw recordings into episodes people finish: story-first cuts, clean audio, sound design, captions and visuals, plus trailers and clips from every episode.',
         items: ['Story edit', 'Sound design', 'Trailers', 'Clips'] },
-      { title: "Founder's Brand", sub: 'Short-form edits for founders', tag: 'Founder-led', per: '/mo', cta: "Let's talk",
+      { title: "Founder's Brand", href: 'https://moxifystudio.com/short-form-editing/', sub: 'Short-form edits for founders', tag: 'Founder-led', per: '/mo', cta: "Let's talk",
         img: 'assets/b/92aa912b240e6f0542067dec49aa187b.jpg', alt: 'A founder filming himself on a camera with a monitor',
         icon: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c1.5-4.5 4.5-6.5 8-6.5s6.5 2 8 6.5',
         text: 'You film yourself talking. We edit it into sharp short-form videos with hooks, captions and motion graphics that make you look and sound like a brand.',
         items: ['Short-form', 'Storytelling', 'Motion graphics', 'Captions'] },
-      { title: 'Launch Video', sub: 'Launches and announcements', tag: 'Launch day', per: '/video', cta: "Let's talk",
+      { title: 'Launch Video', href: 'https://moxifystudio.com/launch-video-editing/', sub: 'Launches and announcements', tag: 'Launch day', per: '/video', cta: "Let's talk",
         img: 'assets/b/cdaa7017ae2f6aeb19bfe8d3b0dd84e5.jpg', alt: 'Stage lights at a launch event',
         icon: 'M12 2c3 2.5 4.5 6 3.6 10.5H8.4C7.5 8 9 4.5 12 2zM9.5 16 8 20M14.5 16l1.5 4M12 16v5',
         text: 'Product launches and big announcements, edited so the story is clear, sharp and ready to post on launch day.',
