@@ -128,7 +128,8 @@ details p{margin:14px 0 0;color:#a3a3a3;font-size:16px;line-height:1.6;max-width
 .art{max-width:760px;margin:0 auto;padding:30px 20px 110px}
 .art h1{font-size:clamp(36px,5vw,62px)}
 .meta{margin-top:22px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;font-size:14px;color:#8a8a8a}
-.meta .av{width:34px;height:34px;border-radius:50%;background:#25D366;color:#000;display:grid;place-items:center;font-size:12px;font-weight:600}
+.meta .who{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:inherit}.meta .who:hover b{color:#25D366}
+.meta .av{width:38px;height:38px;border-radius:50%;object-fit:cover;border:1px solid #2a2a2a}
 .meta b{color:#e5e5e5;font-weight:500}.meta i{font-style:normal;opacity:.5}
 .cover{margin:36px 0 0}.cover img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:24px;border:1px solid #1f1f1f;background:#111}
 figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#7a7a7a}figcaption a{color:#a3a3a3}
@@ -151,12 +152,24 @@ figcaption{margin-top:10px;font-size:13px;line-height:1.5;color:#7a7a7a}figcapti
 .src{margin-top:60px;padding-top:26px;border-top:1px solid #1f1f1f}.src h2{font-size:20px!important;margin:0!important}
 .src ol{margin:14px 0 0;padding-left:22px}.src li{font-size:14.5px;line-height:1.6;color:#8a8a8a;margin:6px 0}
 .author{margin-top:50px;display:flex;gap:18px;align-items:flex-start;border-radius:24px;padding:26px;background:#0f0f0f;border:1px solid #232323}
-.author .av{flex:none;width:56px;height:56px;border-radius:50%;background:#25D366;color:#000;display:grid;place-items:center;font-weight:600}
+.author .av{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;border:1px solid #2a2a2a;transition:transform .3s}.author>a:hover .av{transform:scale(1.05)}
+.author b a{text-decoration:none;color:inherit}.author b a:hover{color:#25D366}
 .author p{margin:6px 0 0!important;font-size:15.5px!important;line-height:1.6!important;color:#a3a3a3!important}.author b{font-size:17px;font-weight:500}
 .author small{color:#8a8a8a;font-size:13px;margin-left:8px}.author a{color:#25D366;text-decoration:none;font-size:14px}
 .share{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}.share span{font-size:13px;color:#8a8a8a;margin-right:4px}
 .share a,.share button{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 16px;border-radius:999px;border:1px solid #2a2a2a;background:#0f0f0f;color:#e5e5e5;font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
 .share a:hover,.share button:hover{border-color:#25D366}
+.ai{margin-top:26px;display:flex;flex-wrap:wrap;align-items:center;gap:8px}.ai>span{font-size:13px;color:#8a8a8a;margin-right:6px}
+.ai a{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px 0 10px;border-radius:999px;border:1px solid #2a2a2a;background:#0f0f0f;color:#e5e5e5;font-size:13.5px;text-decoration:none;transition:border-color .2s,background .2s}
+.ai a:hover{border-color:#25D366;background:#111}.ai svg{flex:none}
+.share.top{margin-top:14px}.share.top a,.share.top button{height:34px;font-size:13px;padding:0 13px}
+.mid{margin:44px 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:18px;border-radius:24px;padding:26px 28px;background:radial-gradient(120% 140% at 0% 0%,rgba(37,211,102,.16),rgba(37,211,102,0) 60%),#0f0f0f;border:1px solid #232323}
+.mid b{display:block;font-size:21px;font-weight:500;letter-spacing:-.02em}.mid span{display:block;margin-top:6px;color:#a3a3a3;font-size:15px}
+.svcs{margin-top:60px}.svcs h2{margin:0!important;font-size:26px!important}
+.svcg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:22px}
+.svcc{display:flex;flex-direction:column;gap:12px;border-radius:20px;padding:20px;background:#0f0f0f;border:1px solid #232323;text-decoration:none;transition:border-color .25s,transform .35s cubic-bezier(.2,.7,.2,1)}
+.svcc:hover{border-color:#25D366;transform:translateY(-3px)}.svcc b{font-size:17px;font-weight:500}.svcc small{font-size:13.5px;color:#8a8a8a;line-height:1.45}
+@media (max-width:700px){.svcg{grid-template-columns:1fr}}
 .art .box{margin-top:50px;border-radius:24px;padding:30px;background:#0f0f0f;border:1px solid #232323}
 .art .box p{margin:0 0 22px}
 .rel{margin-top:60px}.rel h2{margin:0!important;font-size:26px!important}
