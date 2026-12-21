@@ -170,7 +170,7 @@ details p{margin:14px 0 0;color:#a3a3a3;font-size:16px;line-height:1.6;max-width
 @media(hover:hover) and (pointer:fine){.item:hover{border-color:#2f2f2f;transform:translateY(-4px)}}
 
 @media(prefers-reduced-motion:reduce){.hero.pf h1 .w>span{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}.js .item.rv video{clip-path:none}.item{transition:none}}
-@media(max-width:640px){.pf-g .work:not(.h){grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pf-g .item p{padding:12px;font-size:13px}}.hero.pf h1{max-width:900px}
+@media(max-width:640px){.pf-g .work{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;-webkit-overflow-scrolling:touch;margin:40px -20px 0;padding:0 20px 8px;scrollbar-width:none}.pf-g .work::-webkit-scrollbar{display:none}.pf-g .item{flex:none;width:64%;scroll-snap-align:start}.pf-g .work.h .item{width:86%}.pf-g .work .item:only-child{width:100%}.pf-g .item p{padding:12px;font-size:13px}.js .pf-g .item.rv{transform:none}}.hero.pf h1{max-width:900px}
 </style>
 </head>
 <body>
