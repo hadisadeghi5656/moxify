@@ -250,6 +250,7 @@ section .mx-twinkle{color:var(--acc) !important}
 .mx-grain{position:absolute;top:-50%;left:-50%;right:-50%;bottom:-50%;z-index:2;pointer-events:none;opacity:.14;mix-blend-mode:overlay;background-image:radial-gradient(rgba(255,255,255,.9) .6px,transparent .9px),radial-gradient(rgba(255,255,255,.6) .5px,transparent .8px);background-size:3px 3px,5px 5px;background-position:0 0,1px 2px;animation:mx-grain .9s steps(5) infinite}
 @keyframes mx-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .mx-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;z-index:1;height:clamp(72px,12vh,140px);background:linear-gradient(rgba(0,0,0,0),#000);pointer-events:none}
+.mx-svclink{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #2a2a2a;color:#e5e5e5;text-decoration:none;font-size:13.5px;font-weight:500;transition:border-color .25s,color .25s,background .25s}.mx-svclink span{color:var(--acc,#25D366);font-size:16px;line-height:1}.mx-svclink:hover{border-color:var(--acc,#25D366);color:#fff;background:rgba(255,255,255,.03)}
 .mx-hero-title{margin:0;font-size:clamp(44px,9.6vw + 6px,120px);font-weight:500;line-height:.96;letter-spacing:-.048em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .mx-hw{display:inline-block;opacity:0;transform:scale(.35);filter:blur(12px);animation:mx-hw .75s cubic-bezier(.2,.7,.1,1) forwards}
 @keyframes mx-hw{to{opacity:1;transform:none;filter:none}}
@@ -916,7 +917,10 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
       <div style="min-width: 0">
         <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #262626">
           <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; line-height: 1; letter-spacing: -0.035em">{{g.title}}</h3>
-          <p style="margin: 0; max-width: 46ch; font-size: 15px; line-height: 1.5; color: #a3a3a3">{{g.text}}</p>
+          <div style="display: grid; justify-items: start; gap: 10px; max-width: 46ch; text-align: left">
+            <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a3a3a3">{{g.text}}</p>
+            <a dcx-href="{{g.href}}" class="mx-svclink">{{g.more}}: see the service<span aria-hidden="true">›</span></a>
+          </div>
         </div>
         <div class="{{g.rowClass}}">
           <sc-for list="{{g.posts}}" as="c" hint-placeholder-count="4">
@@ -1795,7 +1799,7 @@ class Component extends DCLogic {
           ['mx-bg4','Instagram','Moxify','moxify_studio','1d07adfd4b11b90b6b15a30e37ee026e',"Jay Shetty podcast edit styled to match the show's own colour, light and vibe.",'8382a127b2f6560d63fe37d9e298bf91','b563c3bea92118dec749f9be39e2e2b6','https://www.instagram.com/reel/DeHUxTqi-Dt/']
         ]],
         ['Launch videos', 'Launch films edited so the story is clear in seconds and gives people a reason to care.', '16 / 9', 'mx-row-h', 'Launch video', [['mx-bg3','Instagram','Moxify','moxify_studio','1d07adfd4b11b90b6b15a30e37ee026e','Launch film cut with kinetic type and fast pacing, so the story lands in seconds.','9547479d56eeaa2248599ba7ef685e71','dd8dcc09ca3e1c86820fae9468dc1deb','']]]
-      ].map((g) => ({ title: g[0], text: g[1], ratio: g[2], rowClass: g[3], label: g[4], labeled: !!g[4], posts: g[5].map((c) => ({ bg: c[0], platform: c[1], name: c[2] || '[CLIENT NAME]', user: c[3] || '[username]', hasAvatar: !!c[4], noAvatar: !c[4], avatar: c[4] ? __b(c[4]) : '', cap: c[5] || '[CAPTION FROM THE POST]', hasVideo: !!c[6], video: c[6] ? __b(c[6]) : '', poster: c[7] ? __b(c[7]) : '', link: c[8] || (c[3] ? 'https://www.instagram.com/' + c[3] + '/' : '#') })) })),
+      ].map((g, gi) => ({ href: 'https://moxifystudio.com/' + ['short-form-editing', 'podcast-editing', 'launch-video-editing'][gi] + '/', more: ['Short form editing', 'Podcast editing', 'Launch video editing'][gi], title: g[0], text: g[1], ratio: g[2], rowClass: g[3], label: g[4], labeled: !!g[4], posts: g[5].map((c) => ({ bg: c[0], platform: c[1], name: c[2] || '[CLIENT NAME]', user: c[3] || '[username]', hasAvatar: !!c[4], noAvatar: !c[4], avatar: c[4] ? __b(c[4]) : '', cap: c[5] || '[CAPTION FROM THE POST]', hasVideo: !!c[6], video: c[6] ? __b(c[6]) : '', poster: c[7] ? __b(c[7]) : '', link: c[8] || (c[3] ? 'https://www.instagram.com/' + c[3] + '/' : '#') })) })),
       tiers: this.tierList(),
       rolesL: [['Lead editors', 'M4 6h16v12H4zM9 9l6 3-6 3z', -6], ['Motion designers', 'M12 3l2.6 5.6L20 9.5l-4 4 1 5.5-5-2.7-5 2.7 1-5.5-4-4 5.4-.9z', 4], ['Colorists', 'M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4c2.5 0 4.6-2.1 4.6-4.6C22 6 17.5 3 12 3zM7.5 12.5h.01M9.5 8h.01M14.5 8h.01', -3]].map((r, i) => ({ label: r[0], icon: r[1], rot: r[2], delay: i * 120 })),
       rolesR: [['Sound designers', 'M3 12h2M7 8v8M11 5v14M15 9v6M19 7v10M21 12h0', 5], ['Thumbnail designers', 'M4 5h16v14H4zM4 15l5-5 4 4 3-3 4 4M15 9h.01', -4], ['Project managers', 'M9 4h6v3H9zM6 6h12v15H6zM9 12l2 2 4-4', 6]].map((r, i) => ({ label: r[0], icon: r[1], rot: r[2], delay: i * 120 + 60 }))
