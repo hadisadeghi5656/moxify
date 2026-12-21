@@ -33,7 +33,7 @@ a{color:inherit}img,video{display:block;max-width:100%}
 .serif{font-family:'Instrument Serif',Georgia,serif;font-style:italic;font-weight:400;letter-spacing:-.01em;color:#25D366}
 .mono{font-family:'Geist Mono',ui-monospace,monospace}
 .wrap{max-width:1180px;margin:0 auto;padding:0 20px}
-header{position:sticky;top:0;z-index:20}header .nav{position:relative}header::before,header::after{height:180px;bottom:auto !important}header::before{content:'';display:block !important;position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:-2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.8) 45%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.3) 74%,rgba(0,0,0,.12) 86%,rgba(0,0,0,.03) 95%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.8) 45%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.3) 74%,rgba(0,0,0,.12) 86%,rgba(0,0,0,.03) 95%,transparent 100%)}header::after{content:'';display:block !important;position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.74) 12%,rgba(0,0,0,.62) 24%,rgba(0,0,0,.48) 36%,rgba(0,0,0,.35) 48%,rgba(0,0,0,.23) 60%,rgba(0,0,0,.13) 72%,rgba(0,0,0,.06) 84%,rgba(0,0,0,.02) 93%,rgba(0,0,0,0) 100%)}@media(max-width:760px){header::before,header::after{height:124px}header::before{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
+header{position:sticky;top:0;z-index:20}header:has(.dd:hover),header:has(.dd:focus-within){z-index:30}header .nav{position:relative}header::before,header::after{height:180px;bottom:auto !important}header::before{content:'';display:block !important;position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:-2;-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.8) 45%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.3) 74%,rgba(0,0,0,.12) 86%,rgba(0,0,0,.03) 95%,transparent 100%);mask-image:linear-gradient(180deg,#000 0%,#000 30%,rgba(0,0,0,.8) 45%,rgba(0,0,0,.55) 60%,rgba(0,0,0,.3) 74%,rgba(0,0,0,.12) 86%,rgba(0,0,0,.03) 95%,transparent 100%)}header::after{content:'';display:block !important;position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.82) 0%,rgba(0,0,0,.74) 12%,rgba(0,0,0,.62) 24%,rgba(0,0,0,.48) 36%,rgba(0,0,0,.35) 48%,rgba(0,0,0,.23) 60%,rgba(0,0,0,.13) 72%,rgba(0,0,0,.06) 84%,rgba(0,0,0,.02) 93%,rgba(0,0,0,0) 100%)}@media(max-width:760px){header::before,header::after{height:124px}header::before{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:84px;padding:0 34px}
 .logo{display:inline-flex;align-items:center;gap:10px;font-weight:600;letter-spacing:.15em;font-size:15px;text-decoration:none}
 .logo img{height:28px;width:auto}
@@ -154,7 +154,7 @@ details p{margin:14px 0 0;color:#a3a3a3;font-size:16px;line-height:1.6;max-width
 .pf-nav a.on{border-color:#25D366;color:#fff;background:rgba(37,211,102,.08)}
 .pf-nav a:focus-visible,.item video:focus-visible,.pf-more:focus-visible{outline:2px solid #25D366;outline-offset:3px}
 .pf-nav a i{font-style:normal;font-family:'Geist Mono',monospace;font-size:11px;color:#6b6b6b;margin-left:8px}
-@media(min-width:900px){.hero.pf{padding-bottom:110px}.pf-navw{position:sticky;top:0;z-index:15;margin-top:-84px;padding:96px 0 26px;background:none;pointer-events:none}
+@media(min-width:900px){.hero.pf{padding-bottom:110px}.pf-navw{position:sticky;top:0;z-index:25;margin-top:-84px;padding:96px 0 26px;background:none;pointer-events:none}
 .pf-nav{display:inline-flex;margin-left:max(20px,calc((100% - 1180px)/2 + 20px));padding:7px;border-radius:999px;pointer-events:auto;
  background:linear-gradient(135deg,rgba(255,255,255,.12),rgba(255,255,255,.03));border:1px solid rgba(255,255,255,.14);
  box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.12);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%)}
@@ -169,7 +169,7 @@ details p{margin:14px 0 0;color:#a3a3a3;font-size:16px;line-height:1.6;max-width
 .item{position:relative;transition:border-color .3s,transform .45s cubic-bezier(.2,.7,.2,1)}
 @media(hover:hover) and (pointer:fine){.item:hover{border-color:#2f2f2f;transform:translateY(-4px)}}
 
-@media(prefers-reduced-motion:reduce){.hero.pf h1 .w>span{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}.js .item.rv video{clip-path:none}.item{transition:none}}
+@media(prefers-reduced-motion:reduce),(max-width:640px){.hero.pf h1 .w>span{animation:none;transform:none}.js .rv{opacity:1;transform:none;transition:none}.js .item.rv video{clip-path:none}.item{transition:none}}
 @media(max-width:640px){.pf-g .work{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:20px;-webkit-overflow-scrolling:touch;margin:40px -20px 0;padding:0 20px 8px;scrollbar-width:none}.pf-g .work::-webkit-scrollbar{display:none}.pf-g .item{flex:none;width:64%;scroll-snap-align:start}.pf-g .work.h .item{width:86%}.pf-g .work .item:only-child{width:100%}.pf-g .item p{padding:12px;font-size:13px}.js .pf-g .item.rv{transform:none}}.hero.pf h1{max-width:900px}
 </style>
 </head>
@@ -187,7 +187,7 @@ details p{margin:14px 0 0;color:#a3a3a3;font-size:16px;line-height:1.6;max-width
 <footer class="foot"><div class="wrap"><span>© Moxify. Video editing studio.</span><nav><a href="/podcast-editing/">Podcast editing</a><a href="/short-form-editing/">Short form editing</a><a href="/launch-video-editing/">Launch video editing</a><a href="/work/">Portfolio</a><a href="/blog/">Blog</a><a href="/">Home</a></nav></div></footer>
 <script>
 (function(){
-var d=document,R=matchMedia('(prefers-reduced-motion: reduce)').matches;d.documentElement.classList.add('js');
+var d=document,R=matchMedia('(prefers-reduced-motion: reduce),(max-width:640px)').matches;d.documentElement.classList.add('js');
 // staggered reveals
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
 d.querySelectorAll('.rv').forEach(function(el){R?el.classList.add('in'):io.observe(el)});
