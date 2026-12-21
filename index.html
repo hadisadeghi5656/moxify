@@ -638,6 +638,8 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
 /* header layout in the vareno style (full width, no pill, numbered nav); fonts and buttons stay Moxify's own */
 .mx-root .mx-navbar{width:100% !important;max-width:none !important;margin-top:0 !important;min-height:84px !important;padding:0 34px !important;border:0 !important;border-radius:0 !important;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,.45) 60%,rgba(0,0,0,0)) !important;box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important}
 .mx-root .mx-navbar::before,.mx-root .mx-navbar::after{display:none !important}
+.mx-root .mx-navbar{-webkit-backdrop-filter:blur(16px) saturate(150%) !important;backdrop-filter:blur(16px) saturate(150%) !important;-webkit-mask-image:linear-gradient(180deg,#000 72%,transparent);mask-image:linear-gradient(180deg,#000 72%,transparent)}
+@media (max-width:760px){.mx-root .mx-navbar{-webkit-backdrop-filter:blur(10px) !important;backdrop-filter:blur(10px) !important}}
 .mx-root .mx-navbar .mx-roll{gap:7px}
 .mx-navnum{font-size:11px;color:#6e6e6e;font-variant-numeric:tabular-nums}
 @media (max-width:760px){.mx-root .mx-navbar{min-height:64px !important;padding:0 14px !important}}
