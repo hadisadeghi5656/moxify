@@ -252,6 +252,7 @@ section .mx-twinkle{color:var(--acc) !important}
 @keyframes mx-grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 .mx-hero::after{content:'';position:absolute;left:0;right:0;bottom:0;z-index:1;height:clamp(72px,12vh,140px);background:linear-gradient(rgba(0,0,0,0),#000);pointer-events:none}
 .mx-svclink{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid #2a2a2a;color:#e5e5e5;text-decoration:none;font-size:13.5px;font-weight:500;transition:border-color .25s,color .25s,background .25s}.mx-svclink span{color:var(--acc,#25D366);font-size:16px;line-height:1}.mx-svclink:hover{border-color:var(--acc,#25D366);color:#fff;background:rgba(255,255,255,.03)}
+.mx-svc-m{display:none}@media (max-width:767px){.mx-svc-d{display:none}.mx-svc-m{display:inline-flex}}@media (min-width:768px){.mx-reel-t{font-size:clamp(32px,3.4vw,46px)!important}}
 .mx-hero-title{margin:0;font-size:clamp(44px,9.6vw + 6px,120px);font-weight:500;line-height:.96;letter-spacing:-.048em;text-shadow:0 2px 30px rgba(0,0,0,.25)}
 .mx-hw{display:inline-block;opacity:0;transform:scale(.35);filter:blur(12px);animation:mx-hw .75s cubic-bezier(.2,.7,.1,1) forwards}
 @keyframes mx-hw{to{opacity:1;transform:none;filter:none}}
@@ -917,10 +918,13 @@ h2[id$="-h"]{font-size:36px !important;line-height:1.02 !important}
     <sc-for list="{{reel}}" as="g" hint-placeholder-count="3">
       <div style="min-width: 0">
         <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 22px; padding-bottom: 16px; border-bottom: 1px solid #262626">
-          <h3 style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; line-height: 1; letter-spacing: -0.035em">{{g.title}}</h3>
+          <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px">
+            <h3 class="mx-reel-t" style="margin: 0; font-size: clamp(24px, 2.6vw, 32px); font-weight: 500; line-height: 1; letter-spacing: -0.035em">{{g.title}}</h3>
+            <a dcx-href="{{g.href}}" class="mx-svclink mx-svc-d">{{g.more}}: see the service<span aria-hidden="true">›</span></a>
+          </div>
           <div style="display: grid; justify-items: start; gap: 10px; max-width: 46ch; text-align: left">
             <p style="margin: 0; font-size: 15px; line-height: 1.5; color: #a3a3a3">{{g.text}}</p>
-            <a dcx-href="{{g.href}}" class="mx-svclink">{{g.more}}: see the service<span aria-hidden="true">›</span></a>
+            <a dcx-href="{{g.href}}" class="mx-svclink mx-svc-m">{{g.more}}: see the service<span aria-hidden="true">›</span></a>
           </div>
         </div>
         <div class="{{g.rowClass}}">
